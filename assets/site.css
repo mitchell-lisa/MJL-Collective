@@ -213,7 +213,6 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .plate.p:has(img[src*="arden-top-p"]) { --cap: #2f3c33; }
 .plate.p:has(img[src*="loftus-build-p"]) { --cap: #191d20; }
 .plate.p:has(img[src*="simos-door-p"]) { --cap: #0b0809; }
-.plate.p:has(img[src*="tiger-team-p"]) { --cap: #ebe7e2; }
 .plate.p:has(img[src*="marie-home-p"]) { --cap: #00191c; }
 .plate.p:has(img[src*="aspen-home-p"]) { --cap: #4a585a; }
 .plate.p::after {

@@ -18,7 +18,6 @@ CLIENTS = [
   ("Lewiston Design &amp; Build", "https://lewistondesignbuild.com", "/assets/logos/lewiston.webp?v=20261010", 520, 520, "stack"),
   ("Simo&rsquo;s Barbering", "https://www.simosbarbering.com", "/assets/logos/simos.webp?v=20261010", 1046, 571, "wide"),
   ("George Gravenstine Insurance Agency", "https://georgeinsurance.agency", "/assets/logos/george.webp?v=20261010", 799, 409, "wide"),
-  ("Tiger Digital", "https://www.tigerdigital.marketing", "/assets/logos/tiger.webp?v=20261010", 574, 574, "stack"),
   ("BlueThreadz", "https://www.bluethreadz.com", "/assets/logos/bluethreadz.webp?v=20261010", 1024, 156, "wide"),
   ("Dorothy&rsquo;s Flower Shop", "https://www.dorothysflower.shop", "/assets/logos/dorothy.webp", 700, 1337, "stack"),
 ]
@@ -365,10 +364,6 @@ loftus_ba = ba("Loftus Construction",
     shotpic("loftus-old-d", "The Loftus Construction website before: a dark header with the wordmark, a train photo in a slider, and three columns of text", ROOM_SIZES),
     shotpic("loftus-live-d", "The new Loftus Construction website: Difficult heavy construction, since 1994, over the Brownsville Road bridge, with its build sequence from the old bridge to the new span", ROOM_SIZES),
     'loftusconstruction.com, from the <a href="https://web.archive.org/web/20260513061451/http://loftusconstruction.com/" target="_blank" rel="noopener">Wayback Machine, May 2026</a>', "the new site I built them")
-tiger_ba = ba("Tiger Digital mark",
-    mark("/assets/brand-work/tiger-before.webp", "The old Tiger Digital mark", 126, 174),
-    mark("/assets/brand-work/tiger-seal.webp", "The Tiger Digital seal I drew", 160, 160),
-    "the old mark", "the seal I drew", "mark")
 blue_ba = ba("BlueThreadz logo",
     mark("/assets/brand-work/bluethreadz-before.webp", "The old BlueThreadz logo", 760, 250),
     mark("/assets/brand-work/bluethreadz-wordmark.webp?v=20261010", "The BlueThreadz wordmark I redrew", 614, 93),
@@ -382,12 +377,11 @@ work = glass_head('''<h1>The work.</h1>
       {room("Lewiston Design &amp; Build", L, "Every house has its plans, and buyers try the finishes before they call.", "lewiston-projects-d", "The Lewiston projects page: three houses, each with its plans", "lewiston-top-p", "The Lewiston home page on a phone: Custom homes in Middle Tennessee", side='<div class="marks">' + mark("/assets/brand-work/lewiston-badge.webp", "The Lewiston lion badge, which I cut down into the favicon", 160, 160, "tall") + mark("/assets/brand-work/lewiston-fav-32.png", "The Lewiston favicon at 32 pixels", 32, 32, "px") + '</div>')}
       {room("Simo&rsquo;s Barbering", "https://www.simosbarbering.com", "The shop&rsquo;s first website, live a week after I met John.", "simos-top-d", "The top of the Simo&rsquo;s site: the price board under the Simo&rsquo;s wordmark", "simos-door-p", "Further down the Simo&rsquo;s site on a phone: His name on the door, with John at work", flip=True, side='<div class="marks">' + mark("/assets/brand-work/simos-wordmark.webp?v=20261010", "The Simo&rsquo;s Barbering wordmark, cut out clean for the header", 600, 328, "wide") + '</div>')}
       {room("George Gravenstine Agency", "https://georgeinsurance.agency", "Auto and home quotes right on the site, in three to five minutes.", "george-home-d", "The George Gravenstine home page: Independent auto, home and business insurance", "george-auto-p", "The George Gravenstine auto insurance page on a phone")}
-      {room("Tiger Digital", "https://www.tigerdigital.marketing", "Joe&rsquo;s agency got a new seal and a new site in two days.", "tiger-home-d", "The Tiger Digital home page: Real growth. No fluff. Under the new seal", "tiger-team-p", "The Tiger Digital team page on a phone, with Joe", flip=True, side=tiger_ba, rid="tiger")}
       {room("BlueThreadz", "https://www.bluethreadz.com", "I redrew the logo and rebuilt the catalog so every garment leads to a quote.", "bluethreadz-home-d", "The BlueThreadz home page: Build your brand in style", "bluethreadz-quote-p", "The BlueThreadz quote form on a phone: Tell us about your order", side=blue_ba)}
       {room("Dorothy&rsquo;s Flower Shop", "https://www.dorothysflower.shop", "The old shop sign became the mark, then a line of hats.", "dorothy-home-d", "The Dorothy&rsquo;s Flower Shop home page, a full screen of lilacs", "dorothy-shop-p", "The Dorothy&rsquo;s hat shop on a phone", flip=True, side='<div class="marks">' + mark("/assets/brand-work/dorothy-sign.webp", "The Dorothy&rsquo;s Flower Shop mark, taken from the old shop sign", 160, 160, "tall") + '</div>')}
     </section>'''
 page("work.html", "/work", "Work | MJL Collective",
-     "Client sites by MJL Collective, newest first: Arden Collective, Loftus Construction, Lewiston Design & Build, Simo's Barbering, George Gravenstine Agency, Tiger Digital, BlueThreadz and Dorothy's Flower Shop.", work)
+     "Client sites by MJL Collective, newest first: Arden Collective, Loftus Construction, Lewiston Design & Build, Simo's Barbering, George Gravenstine Agency, BlueThreadz and Dorothy's Flower Shop.", work)
 
 # ------------------------------------------------------------------ partners
 tiles = "\n          ".join(
@@ -415,7 +409,6 @@ services = glass_head('''<h1>The site is where it starts.</h1>
         <div class="words">
           <h2 id="s1">Website and brand</h2>
           <p>The mark, the site, and a clear next step for the customer. Live in days.</p>
-          <a class="link" href="/work#tiger">The Tiger Digital before and after</a>
         </div>
         <div class="shot">{fig("https://www.tigerdigital.marketing", "tiger-services-d", "The Tiger Digital services page: Smarter coverage. Better spend. Real local results.", "Tiger Digital", "A new seal and a new site in two days.")}</div>
       </section>
