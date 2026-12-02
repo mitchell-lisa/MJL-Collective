@@ -2,8 +2,7 @@
 
 Static site for MJL Collective. The design puts the client work first: real
 screenshots, shown whole, on MJL's own palette (poured dark, plaster, cement,
-mortar, ink). The glass-block photograph appears once, on the home page. The
-lockup appears once in the footer. No accent color: the client sites bring the
+mortar, ink). The lockup appears once in the footer. No accent color: the client sites bring the
 color. Each photograph is used once.
 
 ## Editing
