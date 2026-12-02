@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact | MJL Collective</title>
-  <meta name="description" content="Tell Mitchell about the business. He will say what it needs and what it costs, before anyone signs anything.">
+  <meta name="description" content="Tell Mitchell what you are building. He writes back.">
   <link rel="canonical" href="https://mjlcollective.com/contact">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f4f0e9">
   <meta property="og:title" content="Contact | MJL Collective">
-  <meta property="og:description" content="Tell Mitchell about the business. He will say what it needs and what it costs, before anyone signs anything.">
+  <meta property="og:description" content="Tell Mitchell what you are building. He writes back.">
   <meta property="og:url" content="https://mjlcollective.com/contact">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MJL Collective">
@@ -23,11 +23,10 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=m9">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=m9">
   <link rel="manifest" href="/site.webmanifest">
-
+  
   <link rel="preload" href="/assets/fonts/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/SourceSerif4-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261116g">
+  <link rel="stylesheet" href="/assets/site.css?v=20261202c">
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -39,18 +38,8 @@
           <li class="has-sub">
             <a href="/work" aria-haspopup="true" aria-expanded="false">Work</a>
             <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="nav-work-sub" aria-label="Work sections"></button>
-            <ul class="sub" id="nav-work-sub">
-              <li><a href="/businesses">Businesses</a></li>
-              <li><a href="/creators">Creators</a></li>
-              <li><a href="/athletes">Athletes</a></li>
-              <li><a href="/musicians">Musicians</a></li>
-            </ul>
-          </li>
-          <li><a href="/partners">Partners</a></li>
-          <li><a href="/services">Services</a></li>
-          <li><a href="/about">About</a></li>
-          <li><a href="/contact" aria-current="page">Contact</a></li>
-          <li class="sep"><a href="/clients">Client login</a></li>
+            <ul class="sub" id="nav-work-sub"><li><a href="/businesses">Businesses</a></li><li><a href="/creators">Creators</a></li><li><a href="/athletes">Athletes</a></li><li><a href="/musicians">Musicians</a></li></ul>
+          </li><li><a href="/partners">Partners</a></li><li><a href="/services">Services</a></li><li><a href="/about">About</a></li><li><a href="/contact" aria-current="page">Contact</a></li><li class="sep"><a href="/clients">Client login</a></li>
         </ul>
       </nav>
       <div class="tools">
@@ -66,94 +55,60 @@
           <a href="/work">Work</a>
           <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="drawer-work-sub" aria-label="Work sections"></button>
         </div>
-        <ul class="sub" id="drawer-work-sub" hidden>
-          <li><a href="/businesses">Businesses</a></li>
-          <li><a href="/creators">Creators</a></li>
-          <li><a href="/athletes">Athletes</a></li>
-          <li><a href="/musicians">Musicians</a></li>
-        </ul>
+        <ul class="sub" id="drawer-work-sub" hidden><li><a href="/businesses">Businesses</a></li><li><a href="/creators">Creators</a></li><li><a href="/athletes">Athletes</a></li><li><a href="/musicians">Musicians</a></li></ul>
       </li>
-      <li><a href="/partners">Partners</a></li>
-      <li><a href="/services">Services</a></li>
-      <li><a href="/about">About</a></li>
-      <li><a href="/contact" aria-current="page">Contact</a></li>
-      <li><a href="/clients">Client login</a></li>
+      <li><a href="/partners">Partners</a></li><li><a href="/services">Services</a></li><li><a href="/about">About</a></li><li><a href="/contact" aria-current="page">Contact</a></li><li><a href="/clients">Client login</a></li>
     </ul>
     <p class="mail">Or email me at <a href="mailto:mitchell@mjlcollective.com">mitchell@mjlcollective.com</a></p>
   </nav>
-
   <main id="main">
-    <section class="page-hero">
-      <div class="wrap">
-        <h1>Tell me about the business.</h1>
-        <p>I&rsquo;ll tell you what it needs.</p>
-      </div>
-    </section>
-    <section class="meet on-light">
-      <div class="wrap grid">
-        <form class="cf" id="cf" novalidate>
-          <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-          <div class="cf-grid">
-            <label><span>Name</span><input name="name" required maxlength="200" autocomplete="name"></label>
-            <label><span>Business</span><input name="business" maxlength="200" autocomplete="organization"></label>
-            <label><span>Email</span><input name="email" type="email" required maxlength="200" autocomplete="email"></label>
-            <label><span>Phone <em>(optional)</em></span><input name="phone" type="tel" maxlength="60" autocomplete="tel"></label>
-            <label class="full"><span>What do you need help with?</span><textarea name="message" required rows="6" maxlength="4000" placeholder="A new site, a rebuild, updates, or a weekly email."></textarea></label>
-          </div>
-          <div class="cf-foot">
-            <button class="btn" type="submit">Send message</button>
-            <p class="cf-note" hidden>Something went wrong. <a href="mailto:mitchell@mjlcollective.com?subject=MJL%20Collective%20meeting%20request">Email me directly instead</a>.</p>
-          </div>
-          <div class="cf-sent" hidden>
-            <p class="big">Got it.</p>
-            <p>Your message is in my inbox. I will write back soon.</p>
-          </div>
-        </form>
-        <aside>
-          <div class="block">
-            <h2>Email</h2>
-            <p>Your message goes to my inbox. I write back.</p>
-            <a class="link" href="mailto:mitchell@mjlcollective.com">mitchell@mjlcollective.com</a>
-          </div>
-          <div class="block">
-            <h2>Already a client?</h2>
-            <p>Send changes through the client portal.</p>
-            <a class="link" href="/clients">Client login</a>
-          </div>
-        </aside>
-      </div>
-    </section>
+<section class="page-hero"><div class="wrap">
+      <h1>Tell me what you are building.</h1>
+      <p class="lede">I will write back and tell you what it needs.</p>
+    </div></section>
+    <section class="meet"><div class="wrap meet-grid">
+      <form class="cf" id="cf" novalidate>
+        <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+        <div class="cf-grid">
+          <label><span>Name</span><input name="name" required maxlength="200" autocomplete="name"></label>
+          <label><span>Business</span><input name="business" maxlength="200" autocomplete="organization"></label>
+          <label><span>Email</span><input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+          <label><span>Phone <i>(optional)</i></span><input name="phone" type="tel" maxlength="60" autocomplete="tel"></label>
+          <label class="full"><span>What do you need?</span><textarea name="message" required rows="6" maxlength="4000" placeholder="A new site, a rebuild, updates, or a weekly email."></textarea></label>
+        </div>
+        <div class="cf-foot">
+          <button class="btn" type="submit">Send message</button>
+          <p class="cf-note" hidden>Something went wrong. <a href="mailto:mitchell@mjlcollective.com?subject=MJL%20Collective">Email me directly instead</a>.</p>
+        </div>
+        <div class="cf-sent" hidden>
+          <p class="big">Got it.</p>
+          <p>Your message is in my inbox. I will write back soon.</p>
+        </div>
+      </form>
+      <aside>
+        <div class="aside-block">
+          <h2>Email</h2>
+          <p>Your message goes to my inbox. I write back.</p>
+          <a class="link" href="mailto:mitchell@mjlcollective.com">mitchell@mjlcollective.com</a>
+        </div>
+        <div class="aside-block">
+          <h2>Already a client?</h2>
+          <p>Send changes through the client portal.</p>
+          <a class="link" href="/clients">Client login</a>
+        </div>
+      </aside>
+    </div></section>
   </main>
-
-  <footer class="foot slim">
+  <footer class="foot">
     <div class="wrap">
       
-      <a class="sign" href="/" aria-label="MJL Collective, home"><img src="/assets/lockup-ink.svg?v=m9" alt="MJL Collective" width="698" height="163" loading="lazy"></a>
+      <a class="sign" href="/" aria-label="MJL Collective, home"><img src="/assets/lockup-plaster.svg?v=m9" alt="MJL Collective" width="698" height="163" loading="lazy"></a>
       <div class="rows">
-        <ul>
-          <li><a href="/work">Work</a></li>
-          <li><a href="/businesses">Businesses</a></li>
-          <li><a href="/creators">Creators</a></li>
-          <li><a href="/athletes">Athletes</a></li>
-          <li><a href="/musicians">Musicians</a></li>
-          <li><a href="/partners">Partners</a></li>
-          <li><a href="/services">Services</a></li>
-          <li><a href="/about">About</a></li>
-          <li><a href="/contact" aria-current="page">Contact</a></li>
-          <li><a href="/clients">Client login</a></li>
-        </ul>
-        <div class="legal">
-          <span>Lets Link LLC, doing business as MJL Collective</span>
-          <span><a href="/privacy">Privacy</a></span>
-          <span><a href="/terms">Terms</a></span>
-          <span><a href="/cookies">Cookies</a></span>
-          <span><a href="/accessibility">Accessibility</a></span>
-          <span><a href="/sms-alerts">SMS Alerts</a></span>
-        </div>
+        <ul><li><a href="/work">Work</a></li><li><a href="/partners">Partners</a></li><li><a href="/services">Services</a></li><li><a href="/about">About</a></li><li><a href="/contact" aria-current="page">Contact</a></li><li><a href="/clients">Client login</a></li></ul>
+        <div class="legal"><span>Lets Link LLC, doing business as MJL Collective</span><span><a href="/privacy">Privacy</a></span><span><a href="/terms">Terms</a></span><span><a href="/cookies">Cookies</a></span><span><a href="/accessibility">Accessibility</a></span><span><a href="/sms-alerts">SMS Alerts</a></span></div>
       </div>
     </div>
   </footer>
-
-  <script src="/assets/site.js?v=20261116g"></script>
+  <script src="/assets/site.js?v=20261202a"></script>
 </body>
 </html>

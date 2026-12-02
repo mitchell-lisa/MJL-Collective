@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Builds every page from one template so the bar, the footer and the head
-stay identical. Run from the repo root: python3 tools/build.py
+"""STALE. Do not run this. The live HTML is maintained by hand.
+Running it would overwrite the current pages with an older template.
 Privacy and Terms bodies live in tools/content/ and are inserted verbatim."""
 import json, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
