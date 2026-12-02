@@ -410,7 +410,7 @@ services = glass_head('''<h1>The site is where it starts.</h1>
           <h2 id="s1">Website and brand</h2>
           <p>The mark, the site, and a clear next step for the customer. Live in days.</p>
         </div>
-        <div class="shot">{fig("https://www.tigerdigital.marketing", "tiger-services-d", "The Tiger Digital services page: Smarter coverage. Better spend. Real local results.", "Tiger Digital", "A new seal and a new site in two days.")}</div>
+        <div class="shot">{fig("https://ardencollective.co", "arden-home-d", "The Arden Collective home page, with the oval seal: Boutique talent management for social media creators", "Arden Collective", "The oval seal, then the site built from it.")}</div>
       </section>
       <section class="service flip" aria-labelledby="s2">
         <div class="words">
