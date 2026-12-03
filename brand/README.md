@@ -38,6 +38,9 @@ the generator that produced these files.
 | `mjl-collective-on-ink-512.png` / `-2048.png` | Lockup on ink. |
 | `mjl-collective-mark-on-white-512.png` | Monogram on white. |
 | `mjl-collective-mark-on-ink-512.png` | Monogram on ink. |
+| `mjl-collective-horizontal-transparent.png` | Lockup, #111 ink, transparent, 2400px wide. Stripe logo (Checkout, invoices, receipts). |
+| `mjl-collective-icon-white-512.png` | Monogram on white, 512px square with crop-safe margin. Stripe icon. |
+| `mjl-avatar-white-800.png` / `mjl-avatar-transparent-800.png` | Profile pictures (LinkedIn, Studio GM, app avatars): monogram at ~60% width, safe for circular crops. |
 
 Prefer the SVG everywhere it is accepted. Use a PNG only where a vector is not
 allowed, such as an embroidery brief or an email signature.
