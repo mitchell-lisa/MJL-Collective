@@ -48,16 +48,16 @@ def head(path, title, desc, extra=""):
   <meta property="og:url" content="{url}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MJL Collective">
-  <meta property="og:image" content="{SITE}/assets/og.png?v=m10">
+  <meta property="og:image" content="{SITE}/assets/og.png?v=m11">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The MJL Collective mark">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="/assets/monogram-small.svg?v=m10">
-  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png?v=m10">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=m10">
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=m10">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=m10">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=m11">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png?v=m11">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=m11">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=m11">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=m11">
   <link rel="manifest" href="/site.webmanifest">
 
   {ld}<link rel="preload" href="/assets/fonts/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -80,7 +80,7 @@ def bar(cur):
   <a class="skip" href="#main">Skip to the content</a>
   <header class="bar" id="top">
     <div class="wrap">
-      <a class="home" href="/" aria-label="MJL Collective, home"><img src="/assets/lockup-ink.svg?v=m10" alt="MJL Collective" width="634" height="164"></a>
+      <a class="home" href="/" aria-label="MJL Collective, home"><img src="/assets/lockup-ink.svg?v=m11" alt="MJL Collective" width="634" height="164"></a>
       <nav class="nav" aria-label="Main">
         <ul>
           {items}
@@ -116,7 +116,7 @@ def foot(cur, ask=True):
   <footer class="foot{"" if ask else " slim"}">
     <div class="wrap">
       {askblock}
-      <a class="sign" href="/" aria-label="MJL Collective, home"><img src="/assets/lockup-ink.svg?v=m10" alt="MJL Collective" width="634" height="164" loading="lazy"></a>
+      <a class="sign" href="/" aria-label="MJL Collective, home"><img src="/assets/lockup-ink.svg?v=m11" alt="MJL Collective" width="634" height="164" loading="lazy"></a>
       <div class="rows">
         <ul>
           {items}
