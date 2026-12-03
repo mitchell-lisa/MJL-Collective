@@ -2,9 +2,11 @@
 
 ## The mark
 
-A high-contrast serif ligature. The M has a hairline left stem and a heavy
+A high-contrast serif ligature (refined Direction 09, December 2026: one clean
+flat vertex at the base of the M, a teardrop J terminal, and hairlines, serifs
+and divider about 1.5x heavier so it holds at 28px and favicon sizes). The M has a hairline left stem and a heavy
 right leg, and that right leg keeps going below the baseline as the J, ending
-in a small hook with a ball terminal. The L stands beside it on the same
+in a tapered tail with an integrated teardrop terminal. The L stands beside it on the same
 baseline with a hairline foot and a curved upturned end. COLLECTIVE is set in
 widely spaced capitals (Cinzel).
 
