@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Services | MJL Collective</title>
-  <meta name="description" content="The website and brand first, then keeping it current: hosting, fixes, listings, catalogs, a client login for changes, and email and SMS once the base is solid.">
-  <link rel="canonical" href="https://mjlcollective.com/services">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Digital, growth, and partnerships. Websites, identity, email, newsletters, affiliate commerce, and brand partnerships.">
+  <link rel="canonical" href="https://www.mjlcollective.com/services">
+  
+  <meta name="theme-color" content="#f4f0e9">
   <meta property="og:title" content="Services | MJL Collective">
-  <meta property="og:description" content="The website and brand first, then keeping it current: hosting, fixes, listings, catalogs, a client login for changes, and email and SMS once the base is solid.">
-  <meta property="og:url" content="https://mjlcollective.com/services">
+  <meta property="og:description" content="Digital, growth, and partnerships. Websites, identity, email, newsletters, affiliate commerce, and brand partnerships.">
+  <meta property="og:url" content="https://www.mjlcollective.com/services">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MJL Collective">
-  <meta property="og:image" content="https://mjlcollective.com/assets/og.png?v=m11">
+  <meta property="og:image" content="https://www.mjlcollective.com/assets/og.png?v=m11">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The MJL Collective mark">
@@ -23,11 +24,10 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=m13">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=m13">
   <link rel="manifest" href="/site.webmanifest">
-
   <link rel="preload" href="/assets/fonts/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/SourceSerif4-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261203m">
+  <link rel="stylesheet" href="/assets/site.css?v=20261209a">
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -37,20 +37,22 @@
       <nav class="nav" aria-label="Main">
         <ul>
           <li class="has-sub">
-            <a href="/work" aria-haspopup="true" aria-expanded="false">Work</a>
-            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="nav-work-sub" aria-label="Work sections"></button>
-            <ul class="sub" id="nav-work-sub">
-              <li><a href="/businesses">Businesses</a></li>
-              <li><a href="/creators">Creators</a></li>
-              <li><a href="/athletes">Athletes</a></li>
-              <li><a href="/musicians">Musicians</a></li>
-            </ul>
+            <a href="/work" aria-haspopup="true">Work</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="nav-work" aria-label="Work menu"></button>
+            <ul class="sub" id="nav-work"><li><a href="/work">All work</a></li><li><a href="/work/abc-styling">ABC Styling</a></li><li><a href="/work/loftus">Loftus Construction</a></li><li><a href="/work/miranda-parker">Miranda Parker</a></li><li><a href="/work/marie-mccool">Marie McCool</a></li><li><a href="/work/denise-mercedes">Denise Mercedes</a></li><li><a href="/work/arden">Arden Collective</a></li></ul>
           </li>
-          <li><a href="/partners">Partners</a></li>
-          <li><a href="/services" aria-current="page">Services</a></li>
+          <li class="has-sub here">
+            <a href="/services" aria-current="page" aria-haspopup="true">Services</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="nav-services" aria-label="Services menu"></button>
+            <ul class="sub" id="nav-services"><li><a href="/services" aria-current="page">All services</a></li><li><a href="/services/websites">Website development</a></li><li><a href="/services/creator-websites">Creator websites</a></li><li><a href="/services/brand-identity">Brand identity</a></li><li><a href="/services/email">Email marketing</a></li><li><a href="/services/newsletters">Managed newsletters</a></li><li><a href="/services/affiliate">Affiliate commerce</a></li><li><a href="/services/partnerships">Brand partnerships</a></li><li><a href="/services/ongoing">Ongoing management</a></li></ul>
+          </li>
+          <li class="has-sub">
+            <a href="/who" aria-haspopup="true">Who we work with</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="nav-who" aria-label="Who we work with menu"></button>
+            <ul class="sub" id="nav-who"><li><a href="/who">Overview</a></li><li><a href="/businesses">Businesses</a></li><li><a href="/creators">Creators</a></li><li><a href="/athletes">Athletes</a></li><li><a href="/musicians">Musicians</a></li><li><a href="/agencies">Agencies and management</a></li></ul>
+          </li>
           <li><a href="/about">About</a></li>
           <li><a href="/contact">Contact</a></li>
-          <li class="sep"><a href="/clients">Client login</a></li>
         </ul>
       </nav>
       <div class="tools">
@@ -62,96 +64,63 @@
   <nav class="drawer" id="drawer" aria-label="Menu">
     <ul>
       <li class="has-sub">
-        <div class="drawer-row">
-          <a href="/work">Work</a>
-          <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="drawer-work-sub" aria-label="Work sections"></button>
-        </div>
-        <ul class="sub" id="drawer-work-sub" hidden>
-          <li><a href="/businesses">Businesses</a></li>
-          <li><a href="/creators">Creators</a></li>
-          <li><a href="/athletes">Athletes</a></li>
-          <li><a href="/musicians">Musicians</a></li>
-        </ul>
-      </li>
-      <li><a href="/partners">Partners</a></li>
-      <li><a href="/services" aria-current="page">Services</a></li>
-      <li><a href="/about">About</a></li>
-      <li><a href="/contact">Contact</a></li>
-      <li><a href="/clients">Client login</a></li>
+          <div class="drawer-row">
+            <a href="/work">Work</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="drawer-nav-work" aria-label="Work menu"></button>
+          </div>
+          <ul class="sub" id="drawer-nav-work" hidden><li><a href="/work">All work</a></li><li><a href="/work/abc-styling">ABC Styling</a></li><li><a href="/work/loftus">Loftus Construction</a></li><li><a href="/work/miranda-parker">Miranda Parker</a></li><li><a href="/work/marie-mccool">Marie McCool</a></li><li><a href="/work/denise-mercedes">Denise Mercedes</a></li><li><a href="/work/arden">Arden Collective</a></li></ul>
+        </li>
+          <li class="has-sub open">
+          <div class="drawer-row">
+            <a href="/services" aria-current="page">Services</a>
+            <button class="sub-toggle" type="button" aria-expanded="true" aria-controls="drawer-nav-services" aria-label="Services menu"></button>
+          </div>
+          <ul class="sub" id="drawer-nav-services"><li><a href="/services" aria-current="page">All services</a></li><li><a href="/services/websites">Website development</a></li><li><a href="/services/creator-websites">Creator websites</a></li><li><a href="/services/brand-identity">Brand identity</a></li><li><a href="/services/email">Email marketing</a></li><li><a href="/services/newsletters">Managed newsletters</a></li><li><a href="/services/affiliate">Affiliate commerce</a></li><li><a href="/services/partnerships">Brand partnerships</a></li><li><a href="/services/ongoing">Ongoing management</a></li></ul>
+        </li>
+          <li class="has-sub">
+          <div class="drawer-row">
+            <a href="/who">Who we work with</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="drawer-nav-who" aria-label="Who we work with menu"></button>
+          </div>
+          <ul class="sub" id="drawer-nav-who" hidden><li><a href="/who">Overview</a></li><li><a href="/businesses">Businesses</a></li><li><a href="/creators">Creators</a></li><li><a href="/athletes">Athletes</a></li><li><a href="/musicians">Musicians</a></li><li><a href="/agencies">Agencies and management</a></li></ul>
+        </li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/clients">Client login</a></li>
     </ul>
     <p class="mail">Or email me at <a href="mailto:mitchell@mjlcollective.com">mitchell@mjlcollective.com</a></p>
   </nav>
-
   <main id="main">
-    <section class="page-hero">
-      <div class="wrap">
-        <h1>The site, then I keep it current.</h1>
-        <p>One person, start to finish.</p>
-      </div>
-    </section>
-    <div class="wrap">
-      <section class="service" aria-labelledby="s1">
-        <div class="words">
-          <h2 id="s1">Website and brand</h2>
-          <p>The mark, the site, and a clear next step. Live in days.</p>
-        </div>
-        <div class="shot"><figure><a class="plate d focus" href="https://ardencollective.co" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="/assets/shots/arden-home-d-1200.avif 1200w, /assets/shots/arden-home-d-1800.avif 1800w, /assets/shots/arden-home-d-2880.avif 2880w" sizes="(min-width: 900px) min(56vw, 800px), 100vw"><img src="/assets/shots/arden-home-d-1800.webp" srcset="/assets/shots/arden-home-d-1200.webp 1200w, /assets/shots/arden-home-d-1800.webp 1800w, /assets/shots/arden-home-d-2880.webp 2880w" sizes="(min-width: 900px) min(56vw, 800px), 100vw" alt="The Arden Collective home page, with the oval seal: Boutique talent management for social media creators" width="1440" height="900" loading="lazy" decoding="async"></picture></a><figcaption><strong>Arden Collective.</strong></figcaption></figure></div>
-      </section>
-      <section class="service flip" aria-labelledby="s2">
-        <div class="words">
-          <h2 id="s2">Keep it current</h2>
-          <p>Text a change and it ships.</p>
-        </div>
-        <div class="shot"><figure><a class="plate d focus" href="https://georgeinsurance.agency/team" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="/assets/shots/george-team-d-1200.avif 1200w, /assets/shots/george-team-d-1800.avif 1800w, /assets/shots/george-team-d-2880.avif 2880w" sizes="(min-width: 900px) min(56vw, 800px), 100vw"><img src="/assets/shots/george-team-d-1800.webp" srcset="/assets/shots/george-team-d-1200.webp 1200w, /assets/shots/george-team-d-1800.webp 1800w, /assets/shots/george-team-d-2880.webp 2880w" sizes="(min-width: 900px) min(56vw, 800px), 100vw" alt="The George Gravenstine team page" width="1440" height="900" loading="lazy" decoding="async"></picture></a><figcaption><strong>George Gravenstine Agency.</strong></figcaption></figure></div>
-      </section>
-      <section class="service" aria-labelledby="s-portal">
-        <div class="words">
-          <h2 id="s-portal">A login of your own</h2>
-          <p>Send a change, see where it stands, and get a note when it&rsquo;s done.</p>
-          <a class="link" href="/clients">Client login</a>
-        </div>
-        <div class="shot"><figure><a class="plate d focus" href="/clients"><picture><source type="image/avif" srcset="/assets/shots/portal-edits-d-1200.avif 1200w, /assets/shots/portal-edits-d-1800.avif 1800w, /assets/shots/portal-edits-d-2880.avif 2880w" sizes="(min-width: 900px) min(56vw, 800px), 100vw"><img src="/assets/shots/portal-edits-d-1800.webp" srcset="/assets/shots/portal-edits-d-1200.webp 1200w, /assets/shots/portal-edits-d-1800.webp 1800w, /assets/shots/portal-edits-d-2880.webp 2880w" sizes="(min-width: 900px) min(56vw, 800px), 100vw" alt="The Edits page in the client portal: a history of requests marked Live or With Mitchell, the thread with MJL&rsquo;s replies, and a box to message MJL" width="1440" height="900" loading="lazy" decoding="async"></picture></a><figcaption><strong>The client portal.</strong></figcaption></figure></div>
-      </section>
-      <section class="service flip" aria-labelledby="s3">
-        <div class="words">
-          <h2 id="s3">Show up where it matters</h2>
-          <p>Listings, catalogs, and a presence that stays true.</p>
-        </div>
-        <div class="shot"><figure><a class="plate d focus" href="https://www.bluethreadz.com/products" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="/assets/shots/bluethreadz-catalog-d-1200.avif 1200w, /assets/shots/bluethreadz-catalog-d-1800.avif 1800w, /assets/shots/bluethreadz-catalog-d-2880.avif 2880w" sizes="(min-width: 900px) min(56vw, 800px), 100vw"><img src="/assets/shots/bluethreadz-catalog-d-1800.webp" srcset="/assets/shots/bluethreadz-catalog-d-1200.webp 1200w, /assets/shots/bluethreadz-catalog-d-1800.webp 1800w, /assets/shots/bluethreadz-catalog-d-2880.webp 2880w" sizes="(min-width: 900px) min(56vw, 800px), 100vw" alt="The BlueThreadz catalog: Pick the garment. We&rsquo;ll put your name on it." width="1440" height="900" loading="lazy" decoding="async"></picture></a><figcaption><strong>BlueThreadz.</strong></figcaption></figure></div>
-      </section>
-      <section class="service text-only" aria-labelledby="s4">
-        <div class="words">
-          <h2 id="s4">Bring people back</h2>
-        </div>
-        <div class="more">
-          <p>Email and SMS once the base is solid.</p>
-          <a class="link" href="/contact">Ask me what your business needs</a>
-        </div>
-      </section>
-    </div>
+    <header class="page-hero"><div class="wrap">
+      <p class="eyebrow">Services</p>
+      <h1>Digital, growth, and partnerships.</h1>
+      <p class="lede">Three disciplines. Each one has its own page, so you can send a direct link. Prices stay in the proposal, not on the site.</p>
+    </div></header>
+    <section class="band" style="border-top:0;padding-top:0"><div class="wrap">
+      <h2>Digital</h2>
+      <a class="discipline" href="/services/websites"><span class="num">01</span><h3>Website development</h3><p>A custom site on the client&rsquo;s domain, built to be changed later.</p><span class="go">Open</span></a>
+      <a class="discipline" href="/services/creator-websites"><span class="num">02</span><h3>Creator websites</h3><p>A digital home for a public name, including shops and affiliate links when they belong.</p><span class="go">Open</span></a>
+      <a class="discipline" href="/services/brand-identity"><span class="num">03</span><h3>Brand identity</h3><p>The name, the mark, and the type, built with the site rather than beside it.</p><span class="go">Open</span></a>
+      <a class="discipline" href="/services/ongoing"><span class="num">04</span><h3>Ongoing management</h3><p>Hosting, maintenance, and a portal for the requests that come after launch.</p><span class="go">Open</span></a>
+      <h2 style="margin-top:48px">Growth</h2>
+      <a class="discipline" href="/services/email"><span class="num">05</span><h3>Email marketing</h3><p>A list the client owns, and mail that has a reason to be sent.</p><span class="go">Open</span></a>
+      <a class="discipline" href="/services/newsletters"><span class="num">06</span><h3>Managed newsletters</h3><p>A weekly letter, including shoppable creator issues. Miranda Parker is the example.</p><span class="go">Open</span></a>
+      <a class="discipline" href="/services/affiliate"><span class="num">07</span><h3>Affiliate commerce</h3><p>LTK and ShopMy, organized on the site or inside the email.</p><span class="go">Open</span></a>
+      <h2 style="margin-top:48px">Partnerships</h2>
+      <a class="discipline" href="/services/partnerships"><span class="num">08</span><h3>Brand partnership management</h3><p>Outreach, introductions, and commission work. No campaign is promised.</p><span class="go">Open</span></a>
+    </div></section>
   </main>
-
   <footer class="foot">
     <div class="wrap">
-      <div class="ask">
-        <h2>Tell me about the business.</h2>
-        <div>
-          <a class="btn" href="/contact">Write to me</a>
-          <a class="mail" href="mailto:mitchell@mjlcollective.com">mitchell@mjlcollective.com</a>
-        </div>
-      </div>
-      <a class="sign" href="/" aria-label="MJL Collective, home"><img src="/assets/lockup-ink.svg?v=m11" alt="MJL Collective" width="634" height="164" loading="lazy"></a>
+      <a class="sign" href="/" aria-label="MJL Collective, home"><img src="/assets/lockup-plaster.svg?v=m11" alt="MJL Collective" width="634" height="164" loading="lazy"></a>
       <div class="rows">
         <ul>
           <li><a href="/work">Work</a></li>
-          <li><a href="/businesses">Businesses</a></li>
-          <li><a href="/creators">Creators</a></li>
-          <li><a href="/athletes">Athletes</a></li>
-          <li><a href="/musicians">Musicians</a></li>
-          <li><a href="/partners">Partners</a></li>
           <li><a href="/services" aria-current="page">Services</a></li>
+          <li><a href="/who">Who we work with</a></li>
           <li><a href="/about">About</a></li>
           <li><a href="/contact">Contact</a></li>
+          <li><a href="/partners">Clients</a></li>
           <li><a href="/clients">Client login</a></li>
         </ul>
         <div class="legal">
@@ -165,7 +134,6 @@
       </div>
     </div>
   </footer>
-
-  <script src="/assets/site.js?v=20261116g"></script>
+  <script src="/assets/site.js?v=20261209a"></script>
 </body>
 </html>

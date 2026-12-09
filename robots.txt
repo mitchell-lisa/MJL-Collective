@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mjlcollective.com/sitemap.xml
+Sitemap: https://www.mjlcollective.com/sitemap.xml
