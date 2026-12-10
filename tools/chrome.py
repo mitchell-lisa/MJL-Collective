@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://www.mjlcollective.com"
-V = "20261210c"
+V = "20261210d"
 EMAIL = "mitchell@mjlcollective.com"
 
 MENUS = [
