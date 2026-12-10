@@ -45,7 +45,7 @@ def paths():
 def home():
     annie = shot("annie-live-d", A_ANNIE, 1440, 900)
     loft = single("/assets/shots/loftus-prod-d-1440.webp", A_LOFT_D, 1440, 1000)
-    mir = single("/assets/shots/miranda-letter-d-1220.webp", "Miranda Parker letter, What I wore, October 28 to 31, with the outfit photo beside the note.", 1138, 640)
+    mir = single("/assets/shots/miranda-look.webp", "Miranda Parker, full length, in the What I wore letter, October 28 to 31.", 454, 800)
     return f'''<main id="main">
     <section class="hero-cols" aria-labelledby="hello">
       <div class="wrap hero-cols-intro">
@@ -220,7 +220,7 @@ def work():
     rows = [
         ("/work/abc-styling", "ABC Styling", "Personal style, translated into a digital identity.", "annie-live-d", A_ANNIE, False, False),
         ("/work/loftus", "Loftus Construction", "The live construction site.", None, A_LOFT_D, True, False),
-        ("/work/miranda-parker", "Miranda Parker", "A weekly letter.", "letter", "Miranda Parker letter, What I wore, October 28 to 31.", False, False),
+        ("/work/miranda-parker", "Miranda Parker", "A weekly letter.", "letter", "Miranda Parker, full length, in the What I wore letter, October 28 to 31.", False, False),
         ("/work/marie-mccool", "Marie McCool", "Her name, her photos, a way to write.", "marie-home-d", A_MAR_D, False, False),
         ("/work/denise-mercedes", "Denise Mercedes", "Looks, a shop, and affiliate links.", "denise-home-d", A_DEN_D, False, False),
         ("/work/arden", "Arden Collective", "A site for a management practice.", "arden-home-d", A_ARD_D, False, False),
@@ -236,31 +236,34 @@ def work():
         if loft:
             img = single("/assets/shots/loftus-prod-d-1440.webp", alt, 1440, 1000)
         elif base == "letter":
-            img = single("/assets/shots/miranda-letter-d-1220.webp", alt, 1138, 640)
+            img = single("/assets/shots/miranda-look.webp", alt, 454, 800)
         else:
             img = shot(base, alt, 1440, 900)
         extra = ' target="_blank" rel="noopener"' if ext else ""
-        bits.append(f'''<a class="work-row" href="{href}"{extra}><span class="shot">{img}</span><span><h3>{name}</h3><p>{text}</p></span></a>''')
+        klass = "work-card tall" if base == "letter" else "work-card"
+        bits.append(f'''<a class="{klass}" href="{href}"{extra}><span class="shot">{img}</span><span class="work-copy"><h3>{name}</h3><p>{text}</p></span></a>''')
     return f'''<main id="main">
     <header class="page-hero"><div class="wrap">
       <h1>Work</h1>
+      <p class="lede">Sites I have designed and launched.</p>
     </div></header>
-    <section class="band" style="border-top:0;padding-top:0"><div class="wrap">{''.join(bits)}</div></section>
+    <section class="band" style="border-top:0;padding-top:8px"><div class="wrap work-grid">{''.join(bits)}</div></section>
   </main>'''
 
 
 def who():
+    loft = single("/assets/shots/loftus-prod-d-1440.webp", A_LOFT_D, 1440, 1000)
     return f'''<main id="main">
     <header class="page-hero"><div class="wrap">
       <h1>Who we work with</h1>
       <p class="lede">Businesses, creators, athletes, musicians, and the people who manage them.</p>
     </div></header>
-    <section class="band" style="border-top:0;padding-top:0"><div class="wrap">
-      <a class="discipline bare" href="/businesses"><h3>Businesses</h3></a>
-      <a class="discipline bare" href="/creators"><h3>Creators</h3></a>
-      <a class="discipline bare" href="/athletes"><h3>Athletes</h3></a>
-      <a class="discipline bare" href="/musicians"><h3>Musicians</h3></a>
-      <a class="discipline bare" href="/agencies"><h3>Agencies and management</h3></a>
+    <section class="band" style="border-top:0;padding-top:8px"><div class="wrap work-grid">
+      <a class="work-card" href="/businesses"><span class="shot">{loft}</span><span class="work-copy"><h3>Businesses</h3><p>A site that looks like the work.</p></span></a>
+      <a class="work-card" href="/creators"><span class="shot">{shot("annie-live-d", A_ANNIE, 1440, 900)}</span><span class="work-copy"><h3>Creators</h3><p>A site, a weekly email, or brand outreach.</p></span></a>
+      <a class="work-card" href="/athletes"><span class="shot">{shot("marie-home-d", A_MAR_D, 1440, 1100)}</span><span class="work-copy"><h3>Athletes</h3><p>A site that holds the career.</p></span></a>
+      <a class="work-card" href="/musicians"><span class="shot">{shot("aspen-home-d", A_ASP_D, 1440, 1100)}</span><span class="work-copy"><h3>Musicians</h3><p>A site that holds the music.</p></span></a>
+      <a class="work-card" href="/agencies"><span class="shot">{shot("arden-home-d", A_ARD_D, 1440, 900)}</span><span class="work-copy"><h3>Agencies</h3><p>MJL works with the manager.</p></span></a>
     </div></section>
   </main>'''
 
@@ -275,7 +278,7 @@ def businesses():
       {actions(("/contact?audience=business&interest=website", "Start a conversation", "btn"), ("/contact?audience=business&interest=preview", "Ask for a website preview", "text"))}
     </div></header>
     <section class="band"><div class="wrap feature">
-      <a class="shot" href="/work/loftus">{loft}</a>
+      <a class="hero-frame" href="/work/loftus">{loft}</a>
       <div>
         <h2>Loftus Construction</h2>
         <p>The homepage leads with the job in the field. The link goes to loftusconstruction.com, the production site.</p>
@@ -300,7 +303,7 @@ def creators():
         {link("/work/abc-styling", "ABC Styling")}
       </section>
       <section>
-        <a class="pick-shot" href="/work/miranda-parker">{single("/assets/shots/miranda-letter-d-1220.webp", "Miranda Parker letter, What I wore, October 28 to 31.", 1138, 640)}</a>
+        <a class="pick-shot" href="/work/miranda-parker">{single("/assets/shots/miranda-look.webp", "Miranda Parker, full length, in the What I wore letter, October 28 to 31.", 454, 800)}</a>
         <h2>Your own audience</h2>
         <p>A weekly letter.</p>
         {link("/work/miranda-parker", "The newsletter")}
@@ -322,8 +325,8 @@ def athletes():
       <p class="lede">Marie McCool. The site holds the career, the shop, and a place for brands to write.</p>
       {actions(("/work/marie-mccool", "See the project", "btn"), ("/contact?audience=athlete&interest=website", "Start a conversation", "text"))}
     </div></header>
-    <section class="band tight"><div class="wrap">
-      {frames(shot("marie-home-d", A_MAR_D, 1440, 1100), shot("marie-home-p", A_MAR_P, 390, 844, "phone"))}
+    <section class="band" style="border-top:0;padding-top:8px"><div class="wrap">
+      <figure class="hero-frame">{shot("marie-home-d", A_MAR_D, 1440, 1100)}</figure>
     </div></section>
   </main>'''
 
@@ -336,8 +339,8 @@ def musicians():
       <p class="lede">Aspen, a Miami DJ. The site holds the music and a way to get in touch.</p>
       {actions(("https://www.aspen-music.com", "See the site", "ext"), ("/contact?audience=musician&interest=website", "Start a conversation", "text"))}
     </div></header>
-    <section class="band tight"><div class="wrap feature">
-      {shot("aspen-home-d", A_ASP_D, 1440, 1100)}
+    <section class="band" style="border-top:0;padding-top:8px"><div class="wrap feature">
+      <figure class="hero-frame">{shot("aspen-home-d", A_ASP_D, 1440, 1100)}</figure>
       <div>
         <h2>Aspen</h2>
         <p>Releases, listening, and contact.</p>
@@ -356,7 +359,7 @@ def agencies():
       {actions(("/contact?audience=agency&interest=agency", "Talk about a roster", "btn"), ("/services/partnerships", "Partnerships", "text"))}
     </div></header>
     <section class="band tight"><div class="wrap feature">
-      <a class="shot" href="/work/arden">{shot("arden-home-d", A_ARD_D, 1440, 900)}</a>
+      <a class="hero-frame" href="/work/arden">{shot("arden-home-d", A_ARD_D, 1440, 900)}</a>
       <div>
         <h2>Arden Collective</h2>
         <p>A client site for a management practice.</p>
@@ -367,11 +370,55 @@ def agencies():
 
 
 def services():
+    loft = single("/assets/shots/loftus-prod-d-1440.webp", A_LOFT_D, 1440, 1000)
+    look = single("/assets/shots/miranda-look.webp", "Miranda Parker, full length, in the What I wore letter, October 28 to 31.", 454, 800)
     return f'''<main id="main">
     <header class="page-hero"><div class="wrap">
       <h1>Services</h1>
-      <p>{link("/services#packages", "See packages")}</p>
+      <p class="lede">Sites, email, and brand outreach.</p>
     </div></header>
+    <section class="offer"><div class="wrap offer-row">
+      <a class="offer-shot frame" href="/work/loftus">{loft}</a>
+      <div>
+        <h2>Digital</h2>
+        <p>A site that shows the work and takes an inquiry.</p>
+        <p>I design it, build it, and keep it editable after launch.</p>
+        <ul>
+          <li>Website</li>
+          <li>Brand identity</li>
+          <li>Ongoing management</li>
+        </ul>
+        {link("/services/websites", "Website development")}
+      </div>
+    </div></section>
+    <section class="offer"><div class="wrap offer-row">
+      <a class="offer-shot" href="/work/miranda-parker">{look}</a>
+      <div>
+        <h2>Growth</h2>
+        <p>Mail from a list the client owns.</p>
+        <p>The example is Miranda Parker&rsquo;s weekly letter.</p>
+        <ul>
+          <li>Email</li>
+          <li>Newsletter</li>
+          <li>Affiliate links</li>
+        </ul>
+        {link("/services/newsletters", "Managed newsletters")}
+      </div>
+    </div></section>
+    <section class="offer"><div class="wrap offer-row">
+      <a class="offer-shot frame" href="/work/abc-styling">{shot("annie-live-d", A_ANNIE, 1440, 900)}</a>
+      <div>
+        <h2>Partnerships</h2>
+        <p>MJL reaches out to brands and keeps the thread.</p>
+        <p>The site is where a brand can see the person and write.</p>
+        <ul>
+          <li>Outreach</li>
+          <li>Introductions</li>
+          <li>A shared thread</li>
+        </ul>
+        {link("/services/partnerships", "Brand partnerships")}
+      </div>
+    </div></section>
     <section class="band" id="packages" aria-labelledby="pkg">
       <div class="wrap">
         <h2 id="pkg">Packages</h2>
@@ -383,6 +430,7 @@ def services():
               <li>Website</li>
               <li>Launch</li>
             </ul>
+            <a class="btn" href="/contact?interest=website">Inquire</a>
           </article>
           <article>
             <h3>Mid</h3>
@@ -392,6 +440,7 @@ def services():
               <li>Ongoing management</li>
               <li>Email</li>
             </ul>
+            <a class="btn" href="/contact?interest=email">Inquire</a>
           </article>
           <article>
             <h3>Full</h3>
@@ -403,24 +452,12 @@ def services():
               <li>Affiliate setup</li>
               <li>Brand partnership outreach</li>
             </ul>
+            <a class="btn" href="/contact?interest=general">Inquire</a>
           </article>
         </div>
-        <p style="margin-top:28px">{link("/contact?interest=general", "Custom inquiry")}</p>
+        <p class="pkg-more">{link("/contact?interest=general", "Custom inquiry")}</p>
       </div>
     </section>
-    <section class="band"><div class="wrap">
-      <h2>Digital</h2>
-      <a class="discipline bare" href="/services/websites"><h3>Website development</h3></a>
-      <a class="discipline bare" href="/services/creator-websites"><h3>Creator websites</h3></a>
-      <a class="discipline bare" href="/services/brand-identity"><h3>Brand identity</h3></a>
-      <a class="discipline bare" href="/services/ongoing"><h3>Ongoing management</h3></a>
-      <h2 style="margin-top:48px">Growth</h2>
-      <a class="discipline bare" href="/services/email"><h3>Email marketing</h3></a>
-      <a class="discipline bare" href="/services/newsletters"><h3>Managed newsletters</h3></a>
-      <a class="discipline bare" href="/services/affiliate"><h3>Affiliate commerce</h3></a>
-      <h2 style="margin-top:48px">Partnerships</h2>
-      <a class="discipline bare" href="/services/partnerships"><h3>Brand partnership management</h3></a>
-    </div></section>
   </main>'''
 
 
@@ -544,7 +581,7 @@ def email_page():
             ("Set the tool", "The sending platform, the from address, and the template."),
             ("Send on a rhythm", "Or stop, if there is nothing worth sending."),
         ],
-        f'''<article class="card"><a class="shot" href="/work/miranda-parker">{single("/assets/shots/miranda-letter-d-1220.webp", "Miranda Parker letter, What I wore, October 28 to 31.", 1138, 640)}</a><h3>Miranda Parker</h3></article>''',
+        f'''<article class="card"><a class="shot" href="/work/miranda-parker">{single("/assets/shots/miranda-look.webp", "Miranda Parker, full length, in the What I wore letter, October 28 to 31.", 454, 800)}</a><h3>Miranda Parker</h3></article>''',
         ("/contact?interest=email", "Ask about email"),
         ("/services/newsletters", "Managed newsletters"),
     )
@@ -567,7 +604,7 @@ def newsletters():
             ("Build the first issue", "So the format is real before it is a habit."),
             ("Keep the approval", "Nothing sends on a guess."),
         ],
-        f'<figure class="shot">{single("/assets/shots/miranda-letter-d-1220.webp", "Miranda Parker letter, What I wore, October 28 to 31.", 1138, 640)}</figure>',
+        f'<figure class="hero-frame">{single("/assets/shots/miranda-look.webp", "Miranda Parker, full length, in the What I wore letter, October 28 to 31.", 454, 800)}</figure>',
         ("/contact?audience=creator&interest=newsletters", "Ask about a newsletter"),
         ("/work/miranda-parker", "Read the project"),
     )
@@ -592,7 +629,7 @@ def affiliate():
         ],
         f'''<div class="pair">
           <article class="card"><a class="shot" href="/work/denise-mercedes">{shot("denise-home-d", A_DEN_D, 1440, 900)}</a><h3>Denise Mercedes</h3></article>
-          <article class="card"><a class="shot" href="/work/miranda-parker">{single("/assets/shots/miranda-letter-d-1220.webp", "Miranda Parker letter, What I wore, October 28 to 31.", 1138, 640)}</a><h3>Miranda Parker</h3></article>
+          <article class="card"><a class="shot" href="/work/miranda-parker">{single("/assets/shots/miranda-look.webp", "Miranda Parker, full length, in the What I wore letter, October 28 to 31.", 454, 800)}</a><h3>Miranda Parker</h3></article>
         </div>''',
         ("/contact?interest=affiliate", "Ask about affiliate setup"),
         ("/work/denise-mercedes", "Denise Mercedes"),
@@ -616,7 +653,7 @@ def partnerships():
             ("A short list", "Brands worth a note. Not a hundred."),
             ("Commission", "If a paid partnership is agreed, the terms are in writing. If nothing is agreed, nothing is owed a story."),
         ],
-        f'<p class="measure">The offer also sits on the creators page, for people who arrive there first.</p><p>{link("/creators#brand-partnerships", "Creators: commercial opportunity")}</p>',
+        f'''<article class="card"><a class="shot" href="/work/abc-styling">{shot("annie-live-d", A_ANNIE, 1440, 900)}</a><h3>ABC Styling</h3></article>''',
         ("/contact?interest=partnerships", "Ask about partnerships"),
     )
 
@@ -682,7 +719,7 @@ def abc():
         """<section><h2>Overview</h2><p>The photographs lead. The wordmark and the color sit with them, not on top of a generic layout. A visitor can see the work and find the services without a tour.</p></section>
         <section><h2>Approach</h2><p>Keep the pages few. Let the styling pictures be the design. Put the offer in plain language.</p></section>
         <section><h2>Deliverables</h2><p>The website, the wordmark as it appears on the site, and the service pages. Fees for Annie&rsquo;s own sessions stay on her site. They are not listed here.</p></section>""",
-        frames(shot("annie-live-d", A_ANNIE, 1440, 900), shot("annie-home-p", "The ABC Styling homepage on a phone, from the top.", 390, 844, "phone")),
+        f'<figure class="hero-frame">{shot("annie-live-d", A_ANNIE, 1440, 900)}</figure>',
         [("/services/creator-websites", "Creator websites"), ("/services/brand-identity", "Brand identity"), ("/work/denise-mercedes", "Denise Mercedes")],
     )
 
@@ -703,10 +740,7 @@ def loftus():
         ],
         """<section class="layout-side"><div><h2>Overview</h2><p>The homepage leads with a job in the field and a line of dates. Projects, capabilities, and contact are the structure. An earlier concept preview is not linked, and it is not shown.</p></section>
         <div><h2>Approach</h2><p>Treat the work as the record. Name the road, the phase, and the crew. Do not wrap a contractor in a brochure layout.</p><h2 style="margin-top:28px">Deliverables</h2><p>The website, as it is live now. Desktop and phone, captured from loftusconstruction.com.</p></div></section>""",
-        frames(
-            single("/assets/shots/loftus-prod-d-1440.webp", A_LOFT_D, 1440, 1000),
-            single("/assets/shots/loftus-prod-p-390.webp", A_LOFT_P, 390, 844),
-        ),
+        f'<figure class="hero-frame">{single("/assets/shots/loftus-prod-d-1440.webp", A_LOFT_D, 1440, 1000)}</figure>',
         [("/services/websites", "Website development"), ("/businesses", "For businesses"), ("/work/abc-styling", "ABC Styling")],
     )
 
@@ -728,7 +762,7 @@ def miranda():
         """<section><h2>Overview</h2><p>Posts and outfits from the week become the email. Products and affiliate links sit with the look they belong to, not in a separate pile. Miranda approves the issue before it sends. The list is an audience she owns.</p></section>
         <section><h2>Approach</h2><p>One issue, one week, a clear order. No open rates and no revenue on this page. A second issue is not in the asset library yet.</p></section>
         <section><h2>Deliverables</h2><p>The managed email: gathering the looks, placing the links, the approval, and the send. This is not presented as a finished newsletter product for every creator. It is this engagement.</p></section>""",
-        f'<figure class="shot">{single("/assets/shots/miranda-letter-d-1220.webp", "Miranda Parker letter, What I wore, October 28 to 31.", 1138, 640)}</figure>',
+        f'<figure class="hero-frame">{single("/assets/shots/miranda-look.webp", "Miranda Parker, full length, in the What I wore letter, October 28 to 31.", 454, 800)}</figure>',
         [("/services/newsletters", "Managed newsletters"), ("/services/affiliate", "Affiliate commerce"), ("/creators", "For creators")],
     )
 
@@ -750,7 +784,7 @@ def marie():
         """<section><h2>Overview</h2><p>A social profile scrolls away. A link in bio is a list. This is a site. It can hold the career, the shop, and a way for a brand to write.</p></section>
         <section><h2>Approach</h2><p>Use her name, her photographs, and a short set of pages. Do not imply representation. MJL did not secure sponsorships, and the project page does not claim any.</p></section>
         <section><h2>Deliverables</h2><p>The website: home, the career, looks, and a partnerships page that is hers to receive inquiries. Not an agent agreement.</p></section>""",
-        frames(shot("marie-home-d", A_MAR_D, 1440, 1100), shot("marie-home-p", A_MAR_P, 390, 844, "phone")),
+        f'<figure class="hero-frame">{shot("marie-home-d", A_MAR_D, 1440, 1100)}</figure>',
         [("/athletes", "For athletes"), ("/services/creator-websites", "Creator websites"), ("/agencies", "Agencies and management")],
     )
 
@@ -772,7 +806,7 @@ def denise():
         """<section><h2>Overview</h2><p>The homepage is a photograph and a way into the looks. Shop, lookbook, about, and a way to work with her. Affiliate destinations are linked, not buried.</p></section>
         <section><h2>Approach</h2><p>Let the pictures carry it. Keep the shop findable on a phone. Do not add a newsletter story that has not shipped.</p></section>
         <section><h2>Deliverables</h2><p>The website and the affiliate presentation. No managed newsletter is claimed for this project.</p></section>""",
-        frames(shot("denise-home-d", A_DEN_D, 1440, 900), shot("denise-home-p", A_DEN_P, 390, 844, "phone")),
+        f'<figure class="hero-frame">{shot("denise-home-d", A_DEN_D, 1440, 900)}</figure>',
         [("/services/affiliate", "Affiliate commerce"), ("/services/creator-websites", "Creator websites"), ("/work/abc-styling", "ABC Styling")],
     )
 
@@ -794,7 +828,7 @@ def arden():
         """<section><h2>Overview</h2><p>The seal, a short statement, and a list of what the practice actually does. It reads as a studio, not as a staffing page.</p></section>
         <section><h2>Approach</h2><p>Editorial type, a small number of sections, and language taken from the work. MJL built the site. MJL does not manage Arden&rsquo;s roster.</p></section>
         <section><h2>Deliverables</h2><p>The website, including the seal as it appears there, and a contact path.</p></section>""",
-        frames(shot("arden-home-d", A_ARD_D, 1440, 900), shot("arden-top-p", "The Arden Collective homepage on a phone, from the top.", 390, 844, "phone")),
+        f'<figure class="hero-frame">{shot("arden-home-d", A_ARD_D, 1440, 900)}</figure>',
         [("/agencies", "Agencies and management"), ("/services/brand-identity", "Brand identity"), ("/services/websites", "Website development")],
     )
 
@@ -803,6 +837,7 @@ def about():
     return f'''<main id="main">
     <header class="page-hero"><div class="wrap">
       <h1>Independent by design.</h1>
+      <p class="lede">You work with me, from the first conversation through the work after launch.</p>
     </div></header>
     <section class="band tight"><div class="wrap split">
       <figure class="portrait">

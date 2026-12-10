@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://www.mjlcollective.com"
-V = "20261210h"
+V = "20261210i"
 EMAIL = "mitchell@mjlcollective.com"
 
 MENUS = [
@@ -76,7 +76,13 @@ def nav(current, drawer=False):
         active = here(current, href, children)
         parent_cur = ' aria-current="page"' if current == href else ""
         subs = []
-        for clabel, chref in children:
+        seq = list(children)
+        if href == "/work" and seq and seq[0][1] == "/work":
+            clabel, chref = seq.pop(0)
+            cur = ' aria-current="page"' if current == chref else ""
+            subs.append(f'<li class="sub-main"><a href="{chref}"{cur}>{clabel}</a></li>')
+            subs.append('<li class="sub-kicker"><span>Featured</span></li>')
+        for clabel, chref in seq:
             cur = ' aria-current="page"' if current == chref else ""
             subs.append(f'<li><a href="{chref}"{cur}>{clabel}</a></li>')
         sub_html = "".join(subs)
@@ -125,7 +131,7 @@ def shot(base, alt, w, h, kind="desk", loading="lazy"):
 
 
 def single(src, alt, w, h, loading="lazy"):
-    klass = ' class="letter"' if "miranda-letter" in src else ""
+    klass = ' class="letter"' if "miranda-look" in src else ""
     return (
         f'<img src="{src}?v={V}" alt="{esc(alt)}" width="{w}" height="{h}"{klass} '
         f'loading="{loading}" decoding="async">'
