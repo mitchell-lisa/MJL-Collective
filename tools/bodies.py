@@ -42,12 +42,7 @@ def paths():
     return '<div class="paths">' + "".join(bits) + "</div>"
 
 
-def home():
-    annie = shot("annie-live-d", A_ANNIE, 1440, 900)
-    loft = single("/assets/shots/loftus-prod-d-1440.webp", A_LOFT_D, 1440, 1000)
-    mir = single("/assets/shots/miranda-email-card.webp", "Miranda Parker's What I wore letter, October 28 to 31, on a phone.", 1600, 1000)
-    return f'''<main id="main">
-    <section class="hero-cols" aria-labelledby="hello">
+OPENING = '''    <section class="hero-cols" aria-labelledby="hello">
       <div class="wrap hero-cols-intro">
         <h1 id="hello">A digital studio for businesses and public figures.</h1>
       </div>
@@ -142,6 +137,14 @@ def home():
         </div>
       </div>
     </section>
+'''
+
+def home():
+    annie = shot("annie-live-d", A_ANNIE, 1440, 900)
+    loft = single("/assets/shots/loftus-prod-d-1440.webp", A_LOFT_D, 1440, 1000)
+    mir = single("/assets/shots/miranda-email-card.webp", "Miranda Parker's What I wore letter, October 28 to 31, on a phone.", 1600, 1000)
+    return f'''<main id="main">
+    {OPENING}
     <section class="band" aria-label="Digital, Growth, and Partnerships">
       <div class="wrap">
         <a class="discipline bare" href="/services/websites"><h3>Digital</h3></a>
@@ -211,6 +214,85 @@ def home():
       <h2>Write to me.</h2>
       <p class="lede">Tell me the name, who it is for, and what you need. I read every note.</p>
       {actions(("/contact", "Start a conversation", "btn"), (f"mailto:mitchell@mjlcollective.com", "mitchell@mjlcollective.com", "text"))}
+    </div></section>
+  </main>'''
+
+
+def direction():
+    loft = single("/assets/shots/loftus-prod-d-1440.webp", A_LOFT_D, 1440, 1000)
+    marie = shot("marie-home-d", A_MAR_D, 1440, 1100)
+    denise = shot("denise-home-d", A_DEN_D, 1440, 900)
+    annie = shot("annie-live-d", A_ANNIE, 1440, 900)
+    aspen = shot("aspen-home-d", A_ASP_D, 1440, 1100)
+    letter = single("/assets/shots/miranda-email-card.webp", "Miranda Parker's What I wore letter, October 28 to 31, on a phone.", 1600, 1000)
+    return f'''<main id="main" class="world">
+    {OPENING}
+    <section class="piece">
+      <a class="bleed" href="/work/loftus">{loft}</a>
+      <div class="wrap cap"><p>Loftus Construction</p><p>The live site.</p></div>
+    </section>
+    <section class="piece split">
+      <a href="/work/marie-mccool">{marie}<span class="cap"><p>Marie McCool</p><p>The career, on the site.</p></span></a>
+      <a href="/work/denise-mercedes">{denise}<span class="cap"><p>Denise Mercedes</p><p>Looks and a shop.</p></span></a>
+    </section>
+    <section class="piece">
+      <a class="bleed" href="/work/miranda-parker">{letter}</a>
+      <div class="wrap cap"><p>Miranda Parker</p><p>A weekly letter.</p></div>
+    </section>
+    <section class="piece">
+      <a class="bleed" href="/work/abc-styling">{annie}</a>
+      <div class="wrap cap"><p>ABC Styling</p><p>Personal style, on the site.</p></div>
+    </section>
+    <section class="piece">
+      <a class="bleed" href="https://www.aspen-music.com" target="_blank" rel="noopener">{aspen}</a>
+      <div class="wrap cap"><p>Aspen</p><p>The music, on the site.</p></div>
+    </section>
+    <section class="stories" aria-label="Stories">
+      <div class="wrap">
+        <article class="story">
+          <a href="/work/loftus">{loft}</a>
+          <div>
+            <h2>Loftus Construction</h2>
+            <p>The homepage leads with the job in the field. What you see is the site that is live.</p>
+            {link("/work/loftus", "Read the project")}
+          </div>
+        </article>
+        <article class="story">
+          <a href="/work/miranda-parker">{letter}</a>
+          <div>
+            <h2>Miranda Parker</h2>
+            <p>What I wore, October 28 to 31. The letter holds the look and a way to shop it.</p>
+            {link("/work/miranda-parker", "Read the project")}
+          </div>
+        </article>
+        <article class="story">
+          <a href="/work/abc-styling">{annie}</a>
+          <div>
+            <h2>ABC Styling</h2>
+            <p>The photographs lead. The wordmark sits with them, and the services are easy to find.</p>
+            {link("/work/abc-styling", "Read the project")}
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="journal" aria-labelledby="journal">
+      <div class="wrap">
+        <h2 id="journal">Journal</h2>
+        <div class="slots">
+          <article>
+            <div class="slot"><span>Studio photograph</span></div>
+            <h3>The Daybook</h3>
+            <p>Notes from the studio, when there is something to say.</p>
+          </article>
+          <article>
+            <div class="slot"><span>Studio photograph</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="close"><div class="wrap">
+      <h2>Write to me.</h2>
+      {link("/contact", "Start a conversation")}
     </div></section>
   </main>'''
 

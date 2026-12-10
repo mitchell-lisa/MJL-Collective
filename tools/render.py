@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from tools.bodies import PAGES, missing  # noqa: E402
+from tools.bodies import PAGES, direction, missing  # noqa: E402
 from tools.chrome import V, document, write_page  # noqa: E402
 
 LEGAL = ["privacy.html", "terms.html", "cookies.html", "accessibility.html", "sms-alerts.html"]
@@ -84,6 +84,13 @@ def main():
         dest = write_page(path, title, desc, fn(), home=is_home)
         written.append(dest)
         urls.append(path if path == "/" else path)
+    written.append(write_page(
+        "/direction",
+        "Direction | MJL Collective",
+        "A homepage direction, for comparison. Not linked from the site.",
+        direction(),
+        noindex=True,
+    ))
     missing_path = ROOT / "404.html"
     missing_path.write_text(document(
         "/404",
