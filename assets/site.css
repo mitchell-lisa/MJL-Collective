@@ -621,7 +621,7 @@ figcaption strong { font: 400 21px/1.2 var(--display); color: var(--ink); margin
   filter: grayscale(1) sepia(.12) contrast(1.12) brightness(1.03);
   transition: filter .55s cubic-bezier(.22, 1, .36, 1), transform 1.1s cubic-bezier(.22, 1, .36, 1);
 }
-.hero-col.businesses img { object-position: 30% 50%; }
+.hero-col.businesses img { object-position: 18% 42%; }
 .hero-col.creators img { object-position: 52% 30%; }
 .hero-col.athletes img { object-position: 46% 20%; }
 .hero-col.musicians img { object-position: 50% 60%; }
@@ -753,7 +753,7 @@ figcaption strong { font: 400 21px/1.2 var(--display); color: var(--ink); margin
     height: 48%;
     background: linear-gradient(to top, rgba(17, 17, 17, .78) 0%, rgba(17, 17, 17, .48) 32%, rgba(17, 17, 17, .16) 68%, rgba(17, 17, 17, 0) 100%);
   }
-  .hero-col.businesses img { object-position: 34% 40%; }
+  .hero-col.businesses img { object-position: 10% 36%; }
   .hero-col.creators img { object-position: 52% 22%; }
   .hero-col.athletes img { object-position: 45% 18%; }
   .hero-col.musicians img { object-position: 62% 68%; }
