@@ -45,7 +45,7 @@ def paths():
 def home():
     annie = shot("annie-live-d", A_ANNIE, 1440, 900)
     loft = single("/assets/shots/loftus-prod-d-1440.webp", A_LOFT_D, 1440, 1000)
-    mir = single("/assets/shots/miranda-look.webp", "Miranda Parker, full length, in the What I wore letter, October 28 to 31.", 454, 800)
+    mir = single("/assets/shots/miranda-email-card.webp", "Miranda Parker's What I wore letter, October 28 to 31, on a phone.", 1600, 1000)
     return f'''<main id="main">
     <section class="hero-cols" aria-labelledby="hello">
       <div class="wrap hero-cols-intro">
@@ -220,7 +220,7 @@ def work():
     rows = [
         ("/work/abc-styling", "ABC Styling", "Personal style, translated into a digital identity.", "annie-live-d", A_ANNIE, False, False),
         ("/work/loftus", "Loftus Construction", "The live construction site.", None, A_LOFT_D, True, False),
-        ("/work/miranda-parker", "Miranda Parker", "A weekly letter.", "letter", "Miranda Parker, full length, in the What I wore letter, October 28 to 31.", False, False),
+        ("/work/miranda-parker", "Miranda Parker", "A weekly letter.", "letter", "Miranda Parker's What I wore letter, October 28 to 31, on a phone.", False, False),
         ("/work/marie-mccool", "Marie McCool", "Her name, her photos, a way to write.", "marie-home-d", A_MAR_D, False, False),
         ("/work/denise-mercedes", "Denise Mercedes", "Looks, a shop, and affiliate links.", "denise-home-d", A_DEN_D, False, False),
         ("/work/arden", "Arden Collective", "A site for a management practice.", "arden-home-d", A_ARD_D, False, False),
@@ -236,11 +236,11 @@ def work():
         if loft:
             img = single("/assets/shots/loftus-prod-d-1440.webp", alt, 1440, 1000)
         elif base == "letter":
-            img = single("/assets/shots/miranda-look.webp", alt, 454, 800)
+            img = single("/assets/shots/miranda-email-card.webp", alt, 1600, 1000)
         else:
             img = shot(base, alt, 1440, 900)
         extra = ' target="_blank" rel="noopener"' if ext else ""
-        klass = "work-card tall" if base == "letter" else "work-card"
+        klass = "work-card"
         bits.append(f'''<a class="{klass}" href="{href}"{extra}><span class="shot">{img}</span><span class="work-copy"><h3>{name}</h3><p>{text}</p></span></a>''')
     return f'''<main id="main">
     <header class="page-hero"><div class="wrap">
@@ -303,7 +303,7 @@ def creators():
         {link("/work/abc-styling", "ABC Styling")}
       </section>
       <section>
-        <a class="pick-shot" href="/work/miranda-parker">{single("/assets/shots/miranda-look.webp", "Miranda Parker, full length, in the What I wore letter, October 28 to 31.", 454, 800)}</a>
+        <a class="pick-shot" href="/work/miranda-parker">{single("/assets/shots/miranda-email-card.webp", "Miranda Parker's What I wore letter, October 28 to 31, on a phone.", 1600, 1000)}</a>
         <h2>Your own audience</h2>
         <p>A weekly letter.</p>
         {link("/work/miranda-parker", "The newsletter")}
@@ -371,7 +371,7 @@ def agencies():
 
 def services():
     loft = single("/assets/shots/loftus-prod-d-1440.webp", A_LOFT_D, 1440, 1000)
-    look = single("/assets/shots/miranda-look.webp", "Miranda Parker, full length, in the What I wore letter, October 28 to 31.", 454, 800)
+    look = single("/assets/shots/miranda-email-card.webp", "Miranda Parker's What I wore letter, October 28 to 31, on a phone.", 1600, 1000)
     return f'''<main id="main">
     <header class="page-hero"><div class="wrap">
       <h1>Services</h1>
@@ -392,7 +392,7 @@ def services():
       </div>
     </div></section>
     <section class="offer"><div class="wrap offer-row">
-      <a class="offer-shot" href="/work/miranda-parker">{look}</a>
+      <a class="offer-shot frame" href="/work/miranda-parker">{look}</a>
       <div>
         <h2>Growth</h2>
         <p>Mail from a list the client owns.</p>
@@ -581,7 +581,7 @@ def email_page():
             ("Set the tool", "The sending platform, the from address, and the template."),
             ("Send on a rhythm", "Or stop, if there is nothing worth sending."),
         ],
-        f'''<article class="card"><a class="shot" href="/work/miranda-parker">{single("/assets/shots/miranda-look.webp", "Miranda Parker, full length, in the What I wore letter, October 28 to 31.", 454, 800)}</a><h3>Miranda Parker</h3></article>''',
+        f'''<article class="card"><a class="shot" href="/work/miranda-parker">{single("/assets/shots/miranda-email-card.webp", "Miranda Parker's What I wore letter, October 28 to 31, on a phone.", 1600, 1000)}</a><h3>Miranda Parker</h3></article>''',
         ("/contact?interest=email", "Ask about email"),
         ("/services/newsletters", "Managed newsletters"),
     )
@@ -604,7 +604,7 @@ def newsletters():
             ("Build the first issue", "So the format is real before it is a habit."),
             ("Keep the approval", "Nothing sends on a guess."),
         ],
-        f'<figure class="hero-frame">{single("/assets/shots/miranda-look.webp", "Miranda Parker, full length, in the What I wore letter, October 28 to 31.", 454, 800)}</figure>',
+        f'<figure class="hero-frame">{single("/assets/shots/miranda-email-card.webp", "Miranda Parker's What I wore letter, October 28 to 31, on a phone.", 1600, 1000)}</figure>',
         ("/contact?audience=creator&interest=newsletters", "Ask about a newsletter"),
         ("/work/miranda-parker", "Read the project"),
     )
@@ -629,7 +629,7 @@ def affiliate():
         ],
         f'''<div class="pair">
           <article class="card"><a class="shot" href="/work/denise-mercedes">{shot("denise-home-d", A_DEN_D, 1440, 900)}</a><h3>Denise Mercedes</h3></article>
-          <article class="card"><a class="shot" href="/work/miranda-parker">{single("/assets/shots/miranda-look.webp", "Miranda Parker, full length, in the What I wore letter, October 28 to 31.", 454, 800)}</a><h3>Miranda Parker</h3></article>
+          <article class="card"><a class="shot" href="/work/miranda-parker">{single("/assets/shots/miranda-email-card.webp", "Miranda Parker's What I wore letter, October 28 to 31, on a phone.", 1600, 1000)}</a><h3>Miranda Parker</h3></article>
         </div>''',
         ("/contact?interest=affiliate", "Ask about affiliate setup"),
         ("/work/denise-mercedes", "Denise Mercedes"),
@@ -762,7 +762,7 @@ def miranda():
         """<section><h2>Overview</h2><p>Posts and outfits from the week become the email. Products and affiliate links sit with the look they belong to, not in a separate pile. Miranda approves the issue before it sends. The list is an audience she owns.</p></section>
         <section><h2>Approach</h2><p>One issue, one week, a clear order. No open rates and no revenue on this page. A second issue is not in the asset library yet.</p></section>
         <section><h2>Deliverables</h2><p>The managed email: gathering the looks, placing the links, the approval, and the send. This is not presented as a finished newsletter product for every creator. It is this engagement.</p></section>""",
-        f'<figure class="hero-frame">{single("/assets/shots/miranda-look.webp", "Miranda Parker, full length, in the What I wore letter, October 28 to 31.", 454, 800)}</figure>',
+        f'<figure class="hero-frame">{single("/assets/shots/miranda-email-card.webp", "Miranda Parker's What I wore letter, October 28 to 31, on a phone.", 1600, 1000)}</figure>',
         [("/services/newsletters", "Managed newsletters"), ("/services/affiliate", "Affiliate commerce"), ("/creators", "For creators")],
     )
 
