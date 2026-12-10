@@ -624,7 +624,7 @@ figcaption strong { font: 400 21px/1.2 var(--display); color: var(--ink); margin
 .hero-col.businesses img { object-position: 18% 42%; }
 .hero-col.creators img { object-position: 52% 30%; }
 .hero-col.athletes img { object-position: 46% 20%; }
-.hero-col.musicians img { object-position: 50% 60%; }
+.hero-col.musicians img { object-position: 50% 42%; }
 .hero-col:hover img,
 .hero-col:focus-visible img,
 .hero-col:active img { transform: scale(1.035); filter: grayscale(0) sepia(0) contrast(1.02) brightness(1); }
@@ -756,7 +756,7 @@ figcaption strong { font: 400 21px/1.2 var(--display); color: var(--ink); margin
   .hero-col.businesses img { object-position: 10% 36%; }
   .hero-col.creators img { object-position: 52% 22%; }
   .hero-col.athletes img { object-position: 45% 18%; }
-  .hero-col.musicians img { object-position: 62% 68%; }
+  .hero-col.musicians img { object-position: 50% 36%; }
   .hero-col-name { gap: 0; padding: 0 14px 14px; }
   .hero-col-t { font-size: 20px; letter-spacing: -0.01em; }
   .hero-col-t::after { bottom: -5px; }
