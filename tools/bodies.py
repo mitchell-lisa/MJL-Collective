@@ -152,23 +152,21 @@ def home():
     <section class="band" aria-labelledby="sel">
       <div class="wrap">
         <h2 id="sel">Selected work</h2>
-        <article class="feature">
-          <a class="shot" href="/work/abc-styling">{annie}</a>
-          <div>
+        <div class="picks">
+          <article class="pick">
+            <a class="pick-shot" href="/work/abc-styling">{annie}</a>
             <h3>ABC Styling</h3>
             <p>Personal style, translated into a digital identity.</p>
             {link("/work/abc-styling", "Read the project")}
-          </div>
-        </article>
-        <div class="pair">
-          <article class="card">
-            <a class="shot" href="/work/loftus">{loft}</a>
+          </article>
+          <article class="pick">
+            <a class="pick-shot" href="/work/loftus">{loft}</a>
             <h3>Loftus Construction</h3>
             <p>Heavy civil work, on the live site.</p>
             {link("/work/loftus", "Read the project")}
           </article>
-          <article class="card">
-            <a class="shot" href="/work/miranda-parker">{mir}</a>
+          <article class="pick">
+            <a class="pick-shot" href="/work/miranda-parker">{mir}</a>
             <h3>Miranda Parker</h3>
             <p>A weekly email.</p>
             {link("/work/miranda-parker", "Read the project")}

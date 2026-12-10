@@ -304,6 +304,13 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 @media (min-width: 900px) { .pair { grid-template-columns: 1fr 1fr; gap: 32px; } }
 .card h3 { font-size: clamp(28px, 3vw, 40px); margin: 14px 0 8px; }
 .card p { color: var(--ink-2); max-width: 42ch; }
+.picks { display: grid; gap: 36px; }
+@media (min-width: 900px) { .picks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; } }
+.pick-shot { display: block; aspect-ratio: 4 / 3; overflow: hidden; border: 0; background: transparent; }
+.pick-shot picture { display: block; width: 100%; height: 100%; }
+.pick-shot img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: top center; }
+.pick h3 { font-size: clamp(26px, 2vw, 32px); margin: 16px 0 8px; }
+.pick p { margin: 0; color: var(--ink-2); }
 
 .frames { display: grid; gap: 16px; align-items: start; }
 @media (min-width: 800px) { .frames { grid-template-columns: minmax(0, 1fr) 200px; align-items: end; } }
