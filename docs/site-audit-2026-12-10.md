@@ -1,6 +1,28 @@
 # Site audit, 10 December 2026
 
-Preview branch only. Reviewed at 1440px and 390px. No page was changed for this pass. The local server does not serve `404.html`. That file was read on its own. On Vercel it is the real missing page.
+Preview branch only. Reviewed at 1440px and 390px. The fixes below were applied on the preview branch and checked again at 1440px and 390px.
+
+## Status
+
+- `/creators`. Done. Headline, subline, one photo on the site column, the letter on the email column, one link each, and the partnerships line.
+- Service pages. Done. The bare label lists are gone. Each page has one image and the project name, except partnerships, which stays text only because there is no real campaign capture.
+- `/work`. Done. Wide top crops and one short line under each name.
+- `/partners`. Done. Each logo has its own box. Empty tan cells are gone.
+- Athletes, musicians, agencies. Done. The opening line says what the page is, and the photo sits closer to the buttons.
+- Homepage Digital, Growth, Partnerships. Done. Short list, same three links.
+- Homepage selected work. Done. Miranda is the letter, with the inbox chrome cropped out. ABC and Loftus stay the top of the live sites.
+- Homepage client row. Done. The row stays paused until it is fully on screen. Logos, order, and the line "People I work with." are unchanged.
+- `/who`. Done. One line under the headline.
+- `/about`. Done. Photo and paragraph in one row, buttons under the paragraph.
+- `/services` packages. Done. Packages sit above the list, with "See packages" under the headline. Still "Price on request."
+- Links. Done. Secondary links are a normal underline. On a phone they stack.
+- Case studies. Done. Facts are one line under the headline. ABC and Arden phones are the top of the same site. Miranda is the letter once, full width, because there is no separate phone capture of that letter without the mail app.
+- Homepage photos and cards. Not changed. The original top half stays as it is.
+- `/contact`. Done. The aside sits under the form. Fields are the same.
+- `404.html`. Done. Copy unchanged. The designed page is the file Vercel serves for a missing URL.
+- Footer. Done. The legal name is on its own line. Privacy, Terms, Cookies, Accessibility, and SMS Alerts are on the next.
+
+The portal, legal page copy, Stripe, and Mercury were not touched.
 
 ## Top 10
 

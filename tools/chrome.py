@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://www.mjlcollective.com"
-V = "20261210g"
+V = "20261210h"
 EMAIL = "mitchell@mjlcollective.com"
 
 MENUS = [
@@ -125,8 +125,9 @@ def shot(base, alt, w, h, kind="desk", loading="lazy"):
 
 
 def single(src, alt, w, h, loading="lazy"):
+    klass = ' class="letter"' if "miranda-letter" in src else ""
     return (
-        f'<img src="{src}?v={V}" alt="{esc(alt)}" width="{w}" height="{h}" '
+        f'<img src="{src}?v={V}" alt="{esc(alt)}" width="{w}" height="{h}"{klass} '
         f'loading="{loading}" decoding="async">'
     )
 

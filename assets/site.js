@@ -250,3 +250,18 @@
     });
   });
 })();
+
+/* Pause the client row until it is fully on screen, so it does not slide under the bar. */
+(function () {
+  var track = document.querySelector(".trusted-track");
+  var view = document.querySelector(".trusted-view");
+  if (!track || !view || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  track.style.animationPlayState = "paused";
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      track.style.animationPlayState = entry.intersectionRatio > 0.98 ? "running" : "paused";
+    });
+  }, { threshold: [0, 0.98, 1] });
+  io.observe(view);
+})();

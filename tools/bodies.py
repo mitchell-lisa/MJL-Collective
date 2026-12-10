@@ -45,7 +45,7 @@ def paths():
 def home():
     annie = shot("annie-live-d", A_ANNIE, 1440, 900)
     loft = single("/assets/shots/loftus-prod-d-1440.webp", A_LOFT_D, 1440, 1000)
-    mir = shot("miranda-email-d", A_MIR_D, 1440, 828)
+    mir = single("/assets/shots/miranda-letter-d-1220.webp", "Miranda Parker letter, What I wore, October 28 to 31, with the outfit photo beside the note.", 1138, 640)
     return f'''<main id="main">
     <section class="hero-cols" aria-labelledby="hello">
       <div class="wrap hero-cols-intro">
@@ -219,21 +219,26 @@ def work():
     # Same names as the live site, flagships first. Dorothy's is an MJL venture.
     rows = [
         ("/work/abc-styling", "ABC Styling", "Personal style, translated into a digital identity.", "annie-live-d", A_ANNIE, False, False),
-        ("/work/loftus", "Loftus Construction", "loftusconstruction.com", None, A_LOFT_D, True, False),
-        ("/work/miranda-parker", "Miranda Parker", "Weekly email.", "miranda-email-d", A_MIR_D, False, False),
-        ("/work/marie-mccool", "Marie McCool", "mariemccool.com", "marie-home-d", A_MAR_D, False, False),
-        ("/work/denise-mercedes", "Denise Mercedes", "denisemmercedes.com", "denise-home-d", A_DEN_D, False, False),
-        ("/work/arden", "Arden Collective", "ardencollective.co", "arden-home-d", A_ARD_D, False, False),
-        ("https://lewistondesignbuild.com", "Lewiston Design &amp; Build", "lewistondesignbuild.com", "lewiston-projects-d", A_LEW_D, False, True),
-        ("https://georgeinsurance.agency", "George Gravenstine Agency", "georgeinsurance.agency", "george-team-d", A_GEO_D, False, True),
-        ("https://www.simosbarbering.com", "Simo&rsquo;s Barbering", "simosbarbering.com", "simos-top-d", A_SIM_D, False, True),
-        ("https://www.bluethreadz.com", "BlueThreadz", "bluethreadz.com", "bluethreadz-home-d", A_BLU_D, False, True),
-        ("https://www.aspen-music.com", "Aspen", "aspen-music.com", "aspen-home-d", A_ASP_D, False, True),
+        ("/work/loftus", "Loftus Construction", "The live construction site.", None, A_LOFT_D, True, False),
+        ("/work/miranda-parker", "Miranda Parker", "A weekly letter.", "letter", "Miranda Parker letter, What I wore, October 28 to 31.", False, False),
+        ("/work/marie-mccool", "Marie McCool", "Her name, her photos, a way to write.", "marie-home-d", A_MAR_D, False, False),
+        ("/work/denise-mercedes", "Denise Mercedes", "Looks, a shop, and affiliate links.", "denise-home-d", A_DEN_D, False, False),
+        ("/work/arden", "Arden Collective", "A site for a management practice.", "arden-home-d", A_ARD_D, False, False),
+        ("https://lewistondesignbuild.com", "Lewiston Design &amp; Build", "Custom homes in Tennessee.", "lewiston-projects-d", A_LEW_D, False, True),
+        ("https://georgeinsurance.agency", "George Gravenstine Agency", "An insurance agency in New Jersey.", "george-team-d", A_GEO_D, False, True),
+        ("https://www.simosbarbering.com", "Simo&rsquo;s Barbering", "A barbershop in Pennsylvania.", "simos-top-d", A_SIM_D, False, True),
+        ("https://www.bluethreadz.com", "BlueThreadz", "Custom embroidery and printing.", "bluethreadz-home-d", A_BLU_D, False, True),
+        ("https://www.aspen-music.com", "Aspen", "Music, releases, and a way to write.", "aspen-home-d", A_ASP_D, False, True),
         ("https://www.dorothysflower.shop", "Dorothy&rsquo;s Flower Shop", "An MJL venture.", "dorothy-home-d", A_DOR_D, False, True),
     ]
     bits = []
     for href, name, text, base, alt, loft, ext in rows:
-        img = single("/assets/shots/loftus-prod-d-1440.webp", alt, 1440, 1000) if loft else shot(base, alt, 1440, 900)
+        if loft:
+            img = single("/assets/shots/loftus-prod-d-1440.webp", alt, 1440, 1000)
+        elif base == "letter":
+            img = single("/assets/shots/miranda-letter-d-1220.webp", alt, 1138, 640)
+        else:
+            img = shot(base, alt, 1440, 900)
         extra = ' target="_blank" rel="noopener"' if ext else ""
         bits.append(f'''<a class="work-row" href="{href}"{extra}><span class="shot">{img}</span><span><h3>{name}</h3><p>{text}</p></span></a>''')
     return f'''<main id="main">
@@ -248,6 +253,7 @@ def who():
     return f'''<main id="main">
     <header class="page-hero"><div class="wrap">
       <h1>Who we work with</h1>
+      <p class="lede">Businesses, creators, athletes, musicians, and the people who manage them.</p>
     </div></header>
     <section class="band" style="border-top:0;padding-top:0"><div class="wrap">
       <a class="discipline bare" href="/businesses"><h3>Businesses</h3></a>
@@ -283,24 +289,26 @@ def creators():
     return f'''<main id="main">
     <header class="page-hero"><div class="wrap">
       <p class="crumbs"><a href="/who">Who we work with</a> / Creators</p>
-      <h1>Three paths.</h1>
-      <p class="lede">A site, a list you own, or commercial outreach.</p>
+      <h1>For creators.</h1>
+      <p class="lede">A site, a weekly email, or brand outreach.</p>
     </div></header>
     <section class="band" style="border-top:0;padding-top:0"><div class="wrap trio">
       <section>
+        <a class="pick-shot" href="/work/abc-styling">{shot("annie-live-d", A_ANNIE, 1440, 900)}</a>
         <h2>Your own digital home</h2>
-        <p>Annie Culbertson. Denise Mercedes for the shop.</p>
-        {actions(("/work/abc-styling", "ABC Styling", "text"), ("/contact?audience=creator&interest=website", "Start a website", "text"), ("/contact?audience=creator&interest=preview", "Website preview", "text"))}
+        <p>Annie Culbertson, ABC Styling.</p>
+        {link("/work/abc-styling", "ABC Styling")}
       </section>
       <section>
+        <a class="pick-shot" href="/work/miranda-parker">{single("/assets/shots/miranda-letter-d-1220.webp", "Miranda Parker letter, What I wore, October 28 to 31.", 1138, 640)}</a>
         <h2>Your own audience</h2>
-        <p>Miranda Parker, weekly email.</p>
-        {actions(("/work/miranda-parker", "The newsletter", "text"), ("/contact?audience=creator&interest=newsletters", "Ask about email", "text"))}
+        <p>A weekly letter.</p>
+        {link("/work/miranda-parker", "The newsletter")}
       </section>
       <section id="brand-partnerships">
         <h2>Your next commercial opportunity</h2>
-        <p>Commission based. A campaign is not promised. This does not replace a manager.</p>
-        {actions(("/services/partnerships", "Brand partnerships", "text"), ("/contact?audience=creator&interest=partnerships", "Ask about partnerships", "text"))}
+        <p>MJL reaches out to brands and keeps the thread. If you already have a manager, MJL works with them.</p>
+        {link("/services/partnerships", "Brand partnerships")}
       </section>
     </div></section>
   </main>'''
@@ -311,10 +319,10 @@ def athletes():
     <header class="page-hero"><div class="wrap">
       <p class="crumbs"><a href="/who">Who we work with</a> / Athletes</p>
       <h1>A site that holds the career.</h1>
-      <p class="lede">Marie McCool. MJL does not represent her.</p>
+      <p class="lede">Marie McCool. The site holds the career, the shop, and a place for brands to write.</p>
       {actions(("/work/marie-mccool", "See the project", "btn"), ("/contact?audience=athlete&interest=website", "Start a conversation", "text"))}
     </div></header>
-    <section class="band"><div class="wrap">
+    <section class="band tight"><div class="wrap">
       {frames(shot("marie-home-d", A_MAR_D, 1440, 1100), shot("marie-home-p", A_MAR_P, 390, 844, "phone"))}
     </div></section>
   </main>'''
@@ -325,10 +333,10 @@ def musicians():
     <header class="page-hero"><div class="wrap">
       <p class="crumbs"><a href="/who">Who we work with</a> / Musicians</p>
       <h1>A site that holds the music.</h1>
-      <p class="lede">Aspen. This part of the practice is early.</p>
+      <p class="lede">Aspen, a Miami DJ. The site holds the music and a way to get in touch.</p>
       {actions(("https://www.aspen-music.com", "See the site", "ext"), ("/contact?audience=musician&interest=website", "Start a conversation", "text"))}
     </div></header>
-    <section class="band"><div class="wrap feature">
+    <section class="band tight"><div class="wrap feature">
       {shot("aspen-home-d", A_ASP_D, 1440, 1100)}
       <div>
         <h2>Aspen</h2>
@@ -344,10 +352,10 @@ def agencies():
     <header class="page-hero"><div class="wrap">
       <p class="crumbs"><a href="/who">Who we work with</a> / Agencies</p>
       <h1>Alongside the manager.</h1>
-      <p class="lede">One talent or a roster. MJL does not replace the manager.</p>
+      <p class="lede">MJL works with the manager on one person or a whole roster.</p>
       {actions(("/contact?audience=agency&interest=agency", "Talk about a roster", "btn"), ("/services/partnerships", "Partnerships", "text"))}
     </div></header>
-    <section class="band"><div class="wrap feature">
+    <section class="band tight"><div class="wrap feature">
       <a class="shot" href="/work/arden">{shot("arden-home-d", A_ARD_D, 1440, 900)}</a>
       <div>
         <h2>Arden Collective</h2>
@@ -362,20 +370,8 @@ def services():
     return f'''<main id="main">
     <header class="page-hero"><div class="wrap">
       <h1>Services</h1>
+      <p>{link("/services#packages", "See packages")}</p>
     </div></header>
-    <section class="band" style="border-top:0;padding-top:0"><div class="wrap">
-      <h2>Digital</h2>
-      <a class="discipline bare" href="/services/websites"><h3>Website development</h3></a>
-      <a class="discipline bare" href="/services/creator-websites"><h3>Creator websites</h3></a>
-      <a class="discipline bare" href="/services/brand-identity"><h3>Brand identity</h3></a>
-      <a class="discipline bare" href="/services/ongoing"><h3>Ongoing management</h3></a>
-      <h2 style="margin-top:48px">Growth</h2>
-      <a class="discipline bare" href="/services/email"><h3>Email marketing</h3></a>
-      <a class="discipline bare" href="/services/newsletters"><h3>Managed newsletters</h3></a>
-      <a class="discipline bare" href="/services/affiliate"><h3>Affiliate commerce</h3></a>
-      <h2 style="margin-top:48px">Partnerships</h2>
-      <a class="discipline bare" href="/services/partnerships"><h3>Brand partnership management</h3></a>
-    </div></section>
     <section class="band" id="packages" aria-labelledby="pkg">
       <div class="wrap">
         <h2 id="pkg">Packages</h2>
@@ -412,12 +408,24 @@ def services():
         <p style="margin-top:28px">{link("/contact?interest=general", "Custom inquiry")}</p>
       </div>
     </section>
+    <section class="band"><div class="wrap">
+      <h2>Digital</h2>
+      <a class="discipline bare" href="/services/websites"><h3>Website development</h3></a>
+      <a class="discipline bare" href="/services/creator-websites"><h3>Creator websites</h3></a>
+      <a class="discipline bare" href="/services/brand-identity"><h3>Brand identity</h3></a>
+      <a class="discipline bare" href="/services/ongoing"><h3>Ongoing management</h3></a>
+      <h2 style="margin-top:48px">Growth</h2>
+      <a class="discipline bare" href="/services/email"><h3>Email marketing</h3></a>
+      <a class="discipline bare" href="/services/newsletters"><h3>Managed newsletters</h3></a>
+      <a class="discipline bare" href="/services/affiliate"><h3>Affiliate commerce</h3></a>
+      <h2 style="margin-top:48px">Partnerships</h2>
+      <a class="discipline bare" href="/services/partnerships"><h3>Brand partnership management</h3></a>
+    </div></section>
   </main>'''
 
 
 def service(kicker, h1, lede, audience, does, handles, process, example, primary, secondary=None, preview=False):
-    del audience, does, process
-    items = "".join(f"<li>{t}</li>" for t, _p in handles)
+    del audience, does, process, handles
     prev = ""
     if preview:
         prev = f'<p>{link(preview, "Ask for a free website preview")}</p>'
@@ -431,8 +439,7 @@ def service(kicker, h1, lede, audience, does, handles, process, example, primary
       <p class="lede">{lede}</p>
       {actions((primary[0], primary[1], "btn"))}
     </div></header>
-    <section class="band"><div class="wrap">
-      <ul class="pkg-list">{items}</ul>
+    <section class="band svc"><div class="wrap svc-col">
       {example}
       {second}
       {prev}
@@ -512,7 +519,7 @@ def identity():
             ("Ship it on the site", "The identity is finished when it is in use."),
         ],
         f'''<div class="pair">
-          <article class="card">{shot("annie-work-d", "ABC Styling lookbook: styled looks, one beside the next.", 1440, 900)}<h3>ABC Styling</h3></article>
+          <article class="card"><a class="shot" href="/work/abc-styling">{shot("annie-live-d", A_ANNIE, 1440, 900)}</a><h3>ABC Styling</h3></article>
           <article class="card">{shot("arden-home-d", A_ARD_D, 1440, 900)}<h3>Arden Collective</h3></article>
         </div>''',
         ("/contact?interest=website", "Start with the site"),
@@ -537,7 +544,7 @@ def email_page():
             ("Set the tool", "The sending platform, the from address, and the template."),
             ("Send on a rhythm", "Or stop, if there is nothing worth sending."),
         ],
-        f'<p>{link("/work/miranda-parker", "Miranda Parker, the newsletter example")}</p><p>{link("/sms-alerts", "SMS Alerts policy")}</p>',
+        f'''<article class="card"><a class="shot" href="/work/miranda-parker">{single("/assets/shots/miranda-letter-d-1220.webp", "Miranda Parker letter, What I wore, October 28 to 31.", 1138, 640)}</a><h3>Miranda Parker</h3></article>''',
         ("/contact?interest=email", "Ask about email"),
         ("/services/newsletters", "Managed newsletters"),
     )
@@ -560,7 +567,7 @@ def newsletters():
             ("Build the first issue", "So the format is real before it is a habit."),
             ("Keep the approval", "Nothing sends on a guess."),
         ],
-        frames(shot("miranda-email-d", A_MIR_D, 1440, 828), shot("miranda-email-p", A_MIR_P, 390, 844, "phone")),
+        f'<figure class="shot">{single("/assets/shots/miranda-letter-d-1220.webp", "Miranda Parker letter, What I wore, October 28 to 31.", 1138, 640)}</figure>',
         ("/contact?audience=creator&interest=newsletters", "Ask about a newsletter"),
         ("/work/miranda-parker", "Read the project"),
     )
@@ -585,7 +592,7 @@ def affiliate():
         ],
         f'''<div class="pair">
           <article class="card"><a class="shot" href="/work/denise-mercedes">{shot("denise-home-d", A_DEN_D, 1440, 900)}</a><h3>Denise Mercedes</h3></article>
-          <article class="card"><a class="shot" href="/work/miranda-parker">{shot("miranda-email-d", A_MIR_D, 1440, 828)}</a><h3>Miranda Parker</h3></article>
+          <article class="card"><a class="shot" href="/work/miranda-parker">{single("/assets/shots/miranda-letter-d-1220.webp", "Miranda Parker letter, What I wore, October 28 to 31.", 1138, 640)}</a><h3>Miranda Parker</h3></article>
         </div>''',
         ("/contact?interest=affiliate", "Ask about affiliate setup"),
         ("/work/denise-mercedes", "Denise Mercedes"),
@@ -596,7 +603,7 @@ def partnerships():
     return service(
         "Partnerships",
         "Brand partnership management",
-        "Outreach, introductions, and the follow through. Commission based. A campaign is not promised.",
+        "MJL reaches out to brands and keeps the thread.",
         "Creators, athletes, and the managers who already represent them. This does not replace that manager.",
         "<p>MJL finds relevant brands, makes the introduction, and keeps the conversation in one place. Paid work, when it happens, is sourced. It is not guaranteed, and it is not listed here as a result. No completed campaign is published on this page yet. That is intentional.</p>",
         [
@@ -647,11 +654,11 @@ def case(klass, crumb, kicker, h1, lede, live, fact_pairs, body, shots, related)
         <p class="crumbs"><a href="/work">Work</a> / {crumb}</p>
         <h1>{h1}</h1>
         <p class="lede">{lede}</p>
+        <p class="facts-line">{". ".join(v for k, v in fact_pairs if k != "Live")}.</p>
         {actions((live[0], live[1], "ext" if str(live[0]).startswith("http") else "btn"))}
       </div></header>
       <div class="wrap stack">
         {shots}
-        {facts(fact_pairs)}
         <div>{rel}</div>
       </div>
     </article>
@@ -675,7 +682,7 @@ def abc():
         """<section><h2>Overview</h2><p>The photographs lead. The wordmark and the color sit with them, not on top of a generic layout. A visitor can see the work and find the services without a tour.</p></section>
         <section><h2>Approach</h2><p>Keep the pages few. Let the styling pictures be the design. Put the offer in plain language.</p></section>
         <section><h2>Deliverables</h2><p>The website, the wordmark as it appears on the site, and the service pages. Fees for Annie&rsquo;s own sessions stay on her site. They are not listed here.</p></section>""",
-        frames(shot("annie-live-d", A_ANNIE, 1440, 900), shot("annie-services-p", A_ANNIE_P, 390, 844, "phone")),
+        frames(shot("annie-live-d", A_ANNIE, 1440, 900), shot("annie-home-p", "The ABC Styling homepage on a phone, from the top.", 390, 844, "phone")),
         [("/services/creator-websites", "Creator websites"), ("/services/brand-identity", "Brand identity"), ("/work/denise-mercedes", "Denise Mercedes")],
     )
 
@@ -721,7 +728,7 @@ def miranda():
         """<section><h2>Overview</h2><p>Posts and outfits from the week become the email. Products and affiliate links sit with the look they belong to, not in a separate pile. Miranda approves the issue before it sends. The list is an audience she owns.</p></section>
         <section><h2>Approach</h2><p>One issue, one week, a clear order. No open rates and no revenue on this page. A second issue is not in the asset library yet.</p></section>
         <section><h2>Deliverables</h2><p>The managed email: gathering the looks, placing the links, the approval, and the send. This is not presented as a finished newsletter product for every creator. It is this engagement.</p></section>""",
-        frames(shot("miranda-email-d", A_MIR_D, 1440, 828), shot("miranda-email-p", A_MIR_P, 390, 844, "phone")),
+        f'<figure class="shot">{single("/assets/shots/miranda-letter-d-1220.webp", "Miranda Parker letter, What I wore, October 28 to 31.", 1138, 640)}</figure>',
         [("/services/newsletters", "Managed newsletters"), ("/services/affiliate", "Affiliate commerce"), ("/creators", "For creators")],
     )
 
@@ -787,7 +794,7 @@ def arden():
         """<section><h2>Overview</h2><p>The seal, a short statement, and a list of what the practice actually does. It reads as a studio, not as a staffing page.</p></section>
         <section><h2>Approach</h2><p>Editorial type, a small number of sections, and language taken from the work. MJL built the site. MJL does not manage Arden&rsquo;s roster.</p></section>
         <section><h2>Deliverables</h2><p>The website, including the seal as it appears there, and a contact path.</p></section>""",
-        frames(shot("arden-home-d", A_ARD_D, 1440, 900), shot("arden-contact-p", A_ARD_P, 390, 844, "phone")),
+        frames(shot("arden-home-d", A_ARD_D, 1440, 900), shot("arden-top-p", "The Arden Collective homepage on a phone, from the top.", 390, 844, "phone")),
         [("/agencies", "Agencies and management"), ("/services/brand-identity", "Brand identity"), ("/services/websites", "Website development")],
     )
 
@@ -796,9 +803,8 @@ def about():
     return f'''<main id="main">
     <header class="page-hero"><div class="wrap">
       <h1>Independent by design.</h1>
-      <p class="lede">MJL Collective was founded by Mitchell Lisa to help businesses and individuals build, manage, and grow a digital presence. The work spans design, technology, marketing, and commercial partnerships. Clients work directly with Mitchell, from the first conversation through launch and the work that follows.</p>
     </div></header>
-    <section class="band"><div class="wrap split">
+    <section class="band tight"><div class="wrap split">
       <figure class="portrait">
         <picture>
           <source type="image/avif" srcset="/assets/mitchell-560.avif?v=h2 560w, /assets/mitchell-840.avif?v=h2 840w, /assets/mitchell-1122.avif?v=h2 1122w" sizes="(min-width: 860px) 40vw, 100vw">
@@ -806,6 +812,7 @@ def about():
         </picture>
       </figure>
       <div class="measure">
+        <p>MJL Collective was founded by Mitchell Lisa to help businesses and individuals build, manage, and grow a digital presence. The work spans design, technology, marketing, and commercial partnerships. Clients work directly with Mitchell, from the first conversation through launch and the work that follows.</p>
         {actions(("/contact", "Start a conversation", "btn"), ("/work", "See the work", "text"))}
       </div>
     </div></section>
@@ -939,9 +946,9 @@ PAGES = [
     ("/who", "Who we work with | MJL Collective", "Businesses, creators, athletes, musicians, and the agencies and managers who work with them.", who, False),
     ("/businesses", "Businesses | MJL Collective", "Websites and ongoing care for businesses. Loftus Construction leads. Industries are not treated as one category.", businesses, False),
     ("/creators", "Creators | MJL Collective", "Three paths for creators: a digital home, an owned audience, and commercial partnerships on commission.", creators, False),
-    ("/athletes", "Athletes | MJL Collective", "A site for an athletic career. Marie McCool is the example. MJL does not offer representation.", athletes, False),
-    ("/musicians", "Musicians | MJL Collective", "A site for the music. Aspen is the project. This part of the practice is early.", musicians, False),
-    ("/agencies", "Agencies and management | MJL Collective", "MJL works alongside managers on a talent or a roster. It does not replace the manager.", agencies, False),
+    ("/athletes", "Athletes | MJL Collective", "A site for an athletic career. Marie McCool is the example.", athletes, False),
+    ("/musicians", "Musicians | MJL Collective", "A site for the music. Aspen is the project.", musicians, False),
+    ("/agencies", "Agencies and management | MJL Collective", "MJL works with the manager on one person or a whole roster.", agencies, False),
     ("/services", "Services | MJL Collective", "Digital, growth, and partnerships. Websites, identity, email, newsletters, affiliate commerce, and brand partnerships.", services, False),
     ("/services/websites", "Website development | MJL Collective", "Custom websites for businesses and public names, including a free website preview on this path only.", websites, False),
     ("/services/creator-websites", "Creator websites | MJL Collective", "A site on your own domain for the work, the shop, and a way to be reached.", creator_sites, False),
@@ -957,7 +964,7 @@ PAGES = [
     ("/work/abc-styling", "ABC Styling | MJL Collective", "Personal style, translated into a digital identity. Annie Culbertson's site, by MJL Collective.", abc, False),
     ("/work/loftus", "Loftus Construction | MJL Collective", "The live Loftus Construction site, heavy civil construction since 1994.", loftus, False),
     ("/work/miranda-parker", "Miranda Parker | MJL Collective", "A weekly What I Wore email. How the outfits, the links, and the approval work.", miranda, False),
-    ("/work/marie-mccool", "Marie McCool | MJL Collective", "An athlete site in Marie McCool's name. Not representation, and not a claim about sponsorships.", marie, False),
+    ("/work/marie-mccool", "Marie McCool | MJL Collective", "An athlete site in Marie McCool's name.", marie, False),
     ("/work/denise-mercedes", "Denise Mercedes | MJL Collective", "Creator commerce and affiliate presentation for Denise Mercedes. Newsletter work is not claimed.", denise, False),
     ("/work/arden", "Arden Collective | MJL Collective", "A client site for a boutique talent management practice.", arden, False),
 ]
