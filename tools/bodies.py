@@ -47,12 +47,102 @@ def home():
     loft = single("/assets/shots/loftus-prod-d-1440.webp", A_LOFT_D, 1440, 1000)
     mir = shot("miranda-email-d", A_MIR_D, 1440, 828)
     return f'''<main id="main">
-    <section class="hero"><div class="wrap">
-      <h1>An independent studio for presence, audience, and partnerships.</h1>
-      <p class="lede">Websites, email, and commercial partnerships.</p>
-      {actions(("/contact", "Start a conversation", "btn"), ("/work", "See the work", "text"))}
-    </div></section>
-    {paths()}
+    <section class="hero-cols" aria-labelledby="hello">
+      <div class="wrap hero-cols-intro">
+        <h1 id="hello">A digital studio for businesses and public figures.</h1>
+        <p class="hero-scope"><span class="hero-scope-line"><span>Websites</span><span>Brand identity</span><span>Commerce</span></span><span class="hero-scope-line"><span>Email &amp; SMS</span><span>Ongoing management</span></span></p>
+      </div>
+      <div class="hero-cols-grid">
+        <a class="hero-col businesses" href="/businesses">
+          <img src="/assets/hero/home-businesses-1600.webp?v=20261203h" srcset="/assets/hero/home-businesses-800.webp?v=20261203h 800w, /assets/hero/home-businesses-1600.webp?v=20261203h 1400w" sizes="(max-width: 700px) 50vw, 25vw" alt="" width="800" height="1234" fetchpriority="high" decoding="async">
+          <span class="hero-col-name"><span class="hero-col-t">Businesses</span></span>
+        </a>
+        <a class="hero-col creators" href="/creators">
+          <img src="/assets/hero/home-creators-1600.webp?v=20261203j" srcset="/assets/hero/home-creators-800.webp?v=20261203j 800w, /assets/hero/home-creators-1600.webp?v=20261203j 1600w" sizes="(max-width: 700px) 50vw, 25vw" alt="" width="800" height="1320" fetchpriority="high" decoding="async">
+          <span class="hero-col-name"><span class="hero-col-t">Creators</span></span>
+        </a>
+        <a class="hero-col athletes" href="/athletes">
+          <img src="/assets/hero/home-athletes-1600.webp?v=20261203h" srcset="/assets/hero/home-athletes-800.webp?v=20261203h 720w, /assets/hero/home-athletes-1600.webp?v=20261203h 1200w" sizes="(max-width: 700px) 50vw, 25vw" alt="" width="720" height="900" decoding="async">
+          <span class="hero-col-name"><span class="hero-col-t">Athletes</span></span>
+        </a>
+        <a class="hero-col musicians" href="/musicians">
+          <img src="/assets/hero/home-musicians-1600.webp?v=20261203h" srcset="/assets/hero/home-musicians-800.webp?v=20261203h 800w, /assets/hero/home-musicians-1600.webp?v=20261203h 1365w" sizes="(max-width: 700px) 50vw, 25vw" alt="" width="800" height="1200" decoding="async">
+          <span class="hero-col-name"><span class="hero-col-t">Musicians</span></span>
+        </a>
+      </div>
+    </section>
+    <section class="paths" aria-label="Who it is for">
+      <div class="wrap">
+        <div class="path-grid">
+          <a class="path" href="/businesses">
+            <span class="k">For businesses</span>
+            <h3>A site and brand that look like the work.</h3>
+            <p>I design it, build it, and keep it running.</p>
+            <span class="go">The business site</span>
+          </a>
+          <a class="path" href="/creators">
+            <span class="k">For creators</span>
+            <h3>One home for everything you post.</h3>
+            <p>Looks, finds and a weekly email.</p>
+            <span class="go">The creator site</span>
+          </a>
+          <a class="path" href="/athletes">
+            <span class="k">For athletes</span>
+            <h3>A site that looks like the career.</h3>
+            <p>Highlights, partners and brand inquiries.</p>
+            <span class="go">The athlete site</span>
+          </a>
+          <a class="path" href="/musicians">
+            <span class="k">For musicians</span>
+            <h3>A site that holds the music.</h3>
+            <p>Music, shows and press.</p>
+            <span class="go">The musician site</span>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="clients" aria-labelledby="clients-h">
+      <div class="wrap">
+        <div class="clients-head">
+          <h2 id="clients-h">People I work with.</h2>
+          <a class="link" href="/partners">See everyone</a>
+        </div>
+        <div class="trusted-row">
+          <div class="trusted-view">
+            <div class="trusted-track">
+              <ul>
+              <li><a href="/creators#weekly"><img class="mark-wide" src="/assets/logos/miranda-parker.svg?v=20261109" width="5460" height="869" alt="Miranda Parker" loading="lazy"></a></li>
+              <li><a href="https://www.anniebculbertson.com" target="_blank" rel="noopener"><img class="mark-wide" src="/assets/logos/abc-styling.svg?v=20261010" width="1011" height="174" alt="ABC Styling" loading="lazy"></a></li>
+              <li><a href="https://www.denisemmercedes.com" target="_blank" rel="noopener"><img class="mark-wide" src="/assets/logos/denise-mercedes.svg?v=20261116" width="1439" height="260" alt="Denise Mercedes" loading="lazy"></a></li>
+              <li><a href="https://mariemccool.com" target="_blank" rel="noopener"><img class="mark-wide" src="/assets/logos/marie-mccool.svg?v=20261116" width="7656" height="792" alt="Marie McCool" loading="lazy"></a></li>
+              <li><a href="https://www.aspen-music.com" target="_blank" rel="noopener"><img class="mark-wide" src="/assets/logos/aspen.webp?v=20261116" width="1400" height="228" alt="Aspen" loading="lazy"></a></li>
+              <li><a href="https://ardencollective.co" target="_blank" rel="noopener"><img class="mark-stack" src="/assets/logos/arden-seal-small.svg" width="827" height="985" alt="Arden Collective" loading="lazy"></a></li>
+              <li><a href="https://loftusconstruction.com" target="_blank" rel="noopener"><img class="mark-wide" src="/assets/logos/loftus.webp?v=20261010" width="1219" height="305" alt="Loftus Construction" loading="lazy"></a></li>
+              <li><a href="https://lewistondesignbuild.com" target="_blank" rel="noopener"><img class="mark-stack" src="/assets/logos/lewiston.webp?v=20261010" width="520" height="520" alt="Lewiston Design &amp; Build" loading="lazy"></a></li>
+              <li><a href="https://www.simosbarbering.com" target="_blank" rel="noopener"><img class="mark-wide" src="/assets/logos/simos.webp?v=20261010" width="1046" height="571" alt="Simo&rsquo;s Barbering" loading="lazy"></a></li>
+              <li><a href="https://georgeinsurance.agency" target="_blank" rel="noopener"><img class="mark-wide" src="/assets/logos/george.webp?v=20261010" width="799" height="409" alt="George Gravenstine Insurance Agency" loading="lazy"></a></li>
+              <li><a href="https://www.bluethreadz.com" target="_blank" rel="noopener"><img class="mark-wide" src="/assets/logos/bluethreadz.webp?v=20261010" width="1024" height="156" alt="BlueThreadz" loading="lazy"></a></li>
+              <li><a href="https://www.dorothysflower.shop" target="_blank" rel="noopener"><img class="mark-stack" src="/assets/logos/dorothy.webp" width="700" height="1337" alt="Dorothy&rsquo;s Flower Shop" loading="lazy"></a></li>
+              </ul>
+              <ul aria-hidden="true">
+              <li><a href="/creators#weekly" tabindex="-1"><img class="mark-wide" src="/assets/logos/miranda-parker.svg?v=20261109" width="5460" height="869" alt="" loading="lazy"></a></li>
+              <li><a href="https://www.anniebculbertson.com" target="_blank" rel="noopener" tabindex="-1"><img class="mark-wide" src="/assets/logos/abc-styling.svg?v=20261010" width="1011" height="174" alt="" loading="lazy"></a></li>
+              <li><a href="https://www.denisemmercedes.com" target="_blank" rel="noopener" tabindex="-1"><img class="mark-wide" src="/assets/logos/denise-mercedes.svg?v=20261116" width="1439" height="260" alt="" loading="lazy"></a></li>
+              <li><a href="https://mariemccool.com" target="_blank" rel="noopener" tabindex="-1"><img class="mark-wide" src="/assets/logos/marie-mccool.svg?v=20261116" width="7656" height="792" alt="" loading="lazy"></a></li>
+              <li><a href="https://www.aspen-music.com" target="_blank" rel="noopener" tabindex="-1"><img class="mark-wide" src="/assets/logos/aspen.webp?v=20261116" width="1400" height="228" alt="" loading="lazy"></a></li>
+              <li><a href="https://ardencollective.co" target="_blank" rel="noopener" tabindex="-1"><img class="mark-stack" src="/assets/logos/arden-seal-small.svg" width="827" height="985" alt="" loading="lazy"></a></li>
+              <li><a href="https://loftusconstruction.com" target="_blank" rel="noopener" tabindex="-1"><img class="mark-wide" src="/assets/logos/loftus.webp?v=20261010" width="1219" height="305" alt="" loading="lazy"></a></li>
+              <li><a href="https://lewistondesignbuild.com" target="_blank" rel="noopener" tabindex="-1"><img class="mark-stack" src="/assets/logos/lewiston.webp?v=20261010" width="520" height="520" alt="" loading="lazy"></a></li>
+              <li><a href="https://www.simosbarbering.com" target="_blank" rel="noopener" tabindex="-1"><img class="mark-wide" src="/assets/logos/simos.webp?v=20261010" width="1046" height="571" alt="" loading="lazy"></a></li>
+              <li><a href="https://georgeinsurance.agency" target="_blank" rel="noopener" tabindex="-1"><img class="mark-wide" src="/assets/logos/george.webp?v=20261010" width="799" height="409" alt="" loading="lazy"></a></li>
+              <li><a href="https://www.bluethreadz.com" target="_blank" rel="noopener" tabindex="-1"><img class="mark-wide" src="/assets/logos/bluethreadz.webp?v=20261010" width="1024" height="156" alt="" loading="lazy"></a></li>
+              <li><a href="https://www.dorothysflower.shop" target="_blank" rel="noopener" tabindex="-1"><img class="mark-stack" src="/assets/logos/dorothy.webp" width="700" height="1337" alt="" loading="lazy"></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="band" aria-label="Digital, Growth, and Partnerships">
       <div class="wrap">
         <a class="discipline bare" href="/services/websites"><h3>Digital</h3></a>
@@ -86,21 +176,6 @@ def home():
           </article>
         </div>
         <p style="margin-top:28px">{link("/work", "All work")}</p>
-      </div>
-    </section>
-    <section class="band" aria-labelledby="clients-h">
-      <div class="wrap">
-        <h2 id="clients-h">Clients</h2>
-        <ul class="logo-grid">
-          <li><a href="/work/abc-styling"><img src="/assets/logos/abc-styling.svg?v=20261010" width="1011" height="174" alt=""><span class="nm">ABC Styling</span></a></li>
-          <li><a href="/work/loftus"><img src="/assets/logos/loftus.webp?v=20261010" width="1219" height="305" alt=""><span class="nm">Loftus Construction</span></a></li>
-          <li><a href="/work/miranda-parker"><img src="/assets/logos/miranda-parker.svg?v=20261109" width="5460" height="869" alt=""><span class="nm">Miranda Parker</span></a></li>
-          <li><a href="/work/marie-mccool"><img src="/assets/logos/marie-mccool.svg?v=20261116" width="7656" height="792" alt=""><span class="nm">Marie McCool</span></a></li>
-          <li><a href="/work/denise-mercedes"><img src="/assets/logos/denise-mercedes.svg?v=20261116" width="1439" height="260" alt=""><span class="nm">Denise Mercedes</span></a></li>
-          <li><a href="/work/arden"><img src="/assets/logos/arden-seal-small.svg" width="827" height="985" alt=""><span class="nm">Arden Collective</span></a></li>
-          <li><a href="https://www.aspen-music.com" target="_blank" rel="noopener"><img src="/assets/logos/aspen.webp?v=20261116" width="1400" height="228" alt=""><span class="nm">Aspen</span></a></li>
-          <li><a href="/partners"><span class="nm">All clients</span></a></li>
-        </ul>
       </div>
     </section>
     <section class="band" aria-labelledby="ongoing">
@@ -543,26 +618,28 @@ def partnerships():
 
 
 def ongoing():
-    return service(
-        "Digital",
-        "Ongoing website management",
-        "Requests, edits, and hosting after launch.",
-        "Clients with a site MJL built, and people who already have a site that needs a keeper. You do not have to start with a new build.",
-        "<p>You send a change in a sentence. I reply in the same thread. The portal is where the request, the file, and the status live. The picture on this page is a demonstration with sample text. It is not a client&rsquo;s inbox.</p>",
-        [
-            ("Requests", "A note, a file, or a question, in the portal."),
-            ("The change", "Copy, images, a page, a fix. Scoped before it is a surprise."),
-            ("Care", "Hosting, updates, and a check that the site still does its job."),
-        ],
-        [
-            ("Access", "You get a login. I get the request."),
-            ("The thread", "Status stays visible. You do not have to ask where it went."),
-            ("A rhythm", "Some clients write when something changes. Some want a standing check."),
-        ],
-        f'''<figure class="shot">{shot("portal-edits-d", "The client portal: requests, status, and a message to MJL.", 1440, 900)}</figure>''',
-        ("/contact?interest=ongoing", "Ask about ongoing management"),
-        ("/clients", "Client login"),
-    )
+    return f'''<main id="main">
+    <header class="page-hero"><div class="wrap">
+      <p class="crumbs"><a href="/services">Services</a> / Digital</p>
+      <h1>Ongoing website management</h1>
+      <p class="lede">The site after launch. You send the change. I do it.</p>
+      {actions(("/contact?interest=ongoing", "Ask about ongoing management", "btn"), ("/clients", "Client login", "text"))}
+    </div></header>
+    <section class="band"><div class="wrap split">
+      <div>
+        <h2>What you can do</h2>
+        <h3>Send a request</h3>
+        <p>A sentence is enough. Attach a file when the change needs one.</p>
+        <h3>See the status</h3>
+        <p>Received, in progress, or live.</p>
+        <h3>Write in the thread</h3>
+        <p>The reply stays with the request.</p>
+        <h3>Hosting and edits</h3>
+        <p>MJL keeps the site current, including a site that already exists.</p>
+      </div>
+      <figure class="shot">{shot("portal-edits-d", "The client portal: a list of requests, their status, and a message to MJL.", 1440, 900)}</figure>
+    </div></section>
+  </main>'''
 
 
 def case(klass, crumb, kicker, h1, lede, live, fact_pairs, body, shots, related):
@@ -860,7 +937,7 @@ def missing():
 
 
 PAGES = [
-    ("/", "MJL Collective | Presence, audience, and partnerships", "An independent digital and strategic studio. Websites, email and newsletters, and commercial partnerships. You work with Mitchell Lisa.", home, True),
+    ("/", "MJL Collective | Websites and brands, built to last", "I design websites and shape brands for businesses, then keep it all running after launch.", home, True),
     ("/work", "Work | MJL Collective", "Flagship projects and the archive. ABC Styling, Loftus Construction, Miranda Parker, Marie McCool, Denise Mercedes, and Arden Collective.", work, False),
     ("/who", "Who we work with | MJL Collective", "Businesses, creators, athletes, musicians, and the agencies and managers who work with them.", who, False),
     ("/businesses", "Businesses | MJL Collective", "Websites and ongoing care for businesses. Loftus Construction leads. Industries are not treated as one category.", businesses, False),

@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://www.mjlcollective.com"
-V = "20261210a"
+V = "20261210c"
 EMAIL = "mitchell@mjlcollective.com"
 
 MENUS = [
@@ -223,9 +223,9 @@ def document(path, title, desc, main, crumbs=None, home=False, noindex=False):
     preload_image = ""
     if home:
         preload_image = (
-            f'<link rel="preload" as="image" href="/assets/hero/home-businesses-480.webp?v={V}" '
-            f'imagesrcset="/assets/hero/home-businesses-480.webp?v={V} 480w, /assets/hero/home-businesses-800.webp?v={V} 800w" '
-            f'imagesizes="(max-width: 899px) 50vw, 25vw" fetchpriority="high">\n  '
+            f'<link rel="preload" as="image" href="/assets/hero/home-businesses-1600.webp?v=20261203h" '
+            f'imagesrcset="/assets/hero/home-businesses-800.webp?v=20261203h 800w, /assets/hero/home-businesses-1600.webp?v=20261203h 1400w" '
+            f'imagesizes="(max-width: 700px) 50vw, 25vw" fetchpriority="high">\n  '
         )
     return f'''<!doctype html>
 <html lang="en">
