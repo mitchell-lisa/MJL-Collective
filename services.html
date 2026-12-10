@@ -27,7 +27,7 @@
   <link rel="preload" href="/assets/fonts/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/SourceSerif4-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261210r">
+  <link rel="stylesheet" href="/assets/site.css?v=20261210s">
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -47,7 +47,20 @@
             </ul>
           </li>
           <li><a href="/partners">Partners</a></li>
-          <li><a href="/services" aria-current="page">Services</a></li>
+<li class="has-sub current-section">
+            <a href="/services" aria-current="page" aria-haspopup="true" aria-expanded="false">Services</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="nav-services-sub" aria-label="Service sections"></button>
+            <ul class="sub" id="nav-services-sub">
+    <li><a href="/services">All services</a></li>
+    <li><a href="/services#websites">Websites</a></li>
+    <li><a href="/services#brand-identity">Brand identity</a></li>
+    <li><a href="/services#commerce">Commerce</a></li>
+    <li><a href="/services#email">Email &amp; SMS</a></li>
+    <li><a href="/services#partnerships">Partnerships</a></li>
+    <li><a href="/services#affiliate">Affiliate</a></li>
+    <li><a href="/services#ongoing">Ongoing management</a></li>
+            </ul>
+          </li>
           <li><a href="/about">About</a></li>
           <li><a href="/contact">Contact</a></li>
           <li class="sep"><a href="/clients">Client login</a></li>
@@ -74,7 +87,22 @@
         </ul>
       </li>
       <li><a href="/partners">Partners</a></li>
-      <li><a href="/services" aria-current="page">Services</a></li>
+<li class="has-sub open">
+        <div class="drawer-row">
+          <a href="/services" aria-current="page">Services</a>
+          <button class="sub-toggle" type="button" aria-expanded="true" aria-controls="drawer-services-sub" aria-label="Service sections"></button>
+        </div>
+        <ul class="sub" id="drawer-services-sub">
+    <li><a href="/services">All services</a></li>
+    <li><a href="/services#websites">Websites</a></li>
+    <li><a href="/services#brand-identity">Brand identity</a></li>
+    <li><a href="/services#commerce">Commerce</a></li>
+    <li><a href="/services#email">Email &amp; SMS</a></li>
+    <li><a href="/services#partnerships">Partnerships</a></li>
+    <li><a href="/services#affiliate">Affiliate</a></li>
+    <li><a href="/services#ongoing">Ongoing management</a></li>
+        </ul>
+      </li>
       <li><a href="/about">About</a></li>
       <li><a href="/contact">Contact</a></li>
       <li><a href="/clients">Client login</a></li>
@@ -85,59 +113,59 @@
   <main id="main">
     <section class="page-hero">
       <div class="wrap">
-        <h1>The site, then I keep it current.</h1>
-        <p>One person, start to finish.</p>
+        <h1>Everything your site needs.</h1>
+        <p>Built, launched and kept current, all in one place.</p>
       </div>
     </section>
     <div class="wrap">
-      <section class="service" aria-labelledby="s1">
+      <section class="service" id="websites" aria-labelledby="s1">
         <div class="words">
           <h2 id="s1">Websites</h2>
           <p>I design the site and build it.</p>
         </div>
         <div class="shot"><figure><a class="plate d focus" href="https://www.anniebculbertson.com" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="/assets/shots/annie-work-d-1200.avif 1200w, /assets/shots/annie-work-d-1800.avif 1800w, /assets/shots/annie-work-d-2880.avif 2880w" sizes="(min-width: 900px) min(56vw, 800px), 100vw"><img src="/assets/shots/annie-work-d-1800.webp" srcset="/assets/shots/annie-work-d-1200.webp 1200w, /assets/shots/annie-work-d-1800.webp 1800w, /assets/shots/annie-work-d-2880.webp 2880w" sizes="(min-width: 900px) min(56vw, 800px), 100vw" alt="The ABC Styling lookbook: Annie&rsquo;s styled looks, one beside the next" width="1440" height="900" loading="lazy" decoding="async"></picture></a><figcaption><strong>ABC Styling.</strong></figcaption></figure></div>
       </section>
-      <section class="service flip" aria-labelledby="s2">
+      <section class="service flip" id="brand-identity" aria-labelledby="s2">
         <div class="words">
           <h2 id="s2">Brand identity</h2>
           <p>The mark and the type, made with the site.</p>
         </div>
         <div class="shot"><figure><a class="plate d focus" href="https://ardencollective.co" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="/assets/shots/arden-home-d-1200.avif 1200w, /assets/shots/arden-home-d-1800.avif 1800w, /assets/shots/arden-home-d-2880.avif 2880w" sizes="(min-width: 900px) min(56vw, 800px), 100vw"><img src="/assets/shots/arden-home-d-1800.webp" srcset="/assets/shots/arden-home-d-1200.webp 1200w, /assets/shots/arden-home-d-1800.webp 1800w, /assets/shots/arden-home-d-2880.webp 2880w" sizes="(min-width: 900px) min(56vw, 800px), 100vw" alt="The Arden Collective home page, with the oval seal: Boutique talent management for social media creators" width="1440" height="900" loading="lazy" decoding="async"></picture></a><figcaption><strong>Arden Collective.</strong></figcaption></figure></div>
       </section>
-      <section class="service" aria-labelledby="s3">
+      <section class="service" id="commerce" aria-labelledby="s3">
         <div class="words">
           <h2 id="s3">Commerce</h2>
           <p>A shop or a catalog, so people can find the piece.</p>
         </div>
         <div class="shot"><figure><a class="plate d focus" href="https://www.bluethreadz.com/products" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="/assets/shots/bluethreadz-catalog-d-1200.avif 1200w, /assets/shots/bluethreadz-catalog-d-1800.avif 1800w, /assets/shots/bluethreadz-catalog-d-2880.avif 2880w" sizes="(min-width: 900px) min(56vw, 800px), 100vw"><img src="/assets/shots/bluethreadz-catalog-d-1800.webp" srcset="/assets/shots/bluethreadz-catalog-d-1200.webp 1200w, /assets/shots/bluethreadz-catalog-d-1800.webp 1800w, /assets/shots/bluethreadz-catalog-d-2880.webp 2880w" sizes="(min-width: 900px) min(56vw, 800px), 100vw" alt="The BlueThreadz catalog" width="1440" height="900" loading="lazy" decoding="async"></picture></a><figcaption><strong>BlueThreadz.</strong></figcaption></figure></div>
       </section>
-      <section class="service flip" aria-labelledby="s4">
+      <section class="service flip" id="email" aria-labelledby="s4">
         <div class="words">
           <h2 id="s4">Email &amp; SMS</h2>
           <p>Email, and texts when you want them, once the site is up.</p>
         </div>
         <div class="shot"><figure><a class="plate d focus" href="/creators#weekly"><picture><source type="image/avif" srcset="/assets/shots/miranda-email-d-1200.avif?v=20261103 1200w, /assets/shots/miranda-email-d-1800.avif?v=20261103 1800w, /assets/shots/miranda-email-d-2880.avif?v=20261103 2880w" sizes="(min-width: 900px) min(56vw, 800px), 100vw"><img src="/assets/shots/miranda-email-d-1800.webp?v=20261103" srcset="/assets/shots/miranda-email-d-1200.webp?v=20261103 1200w, /assets/shots/miranda-email-d-1800.webp?v=20261103 1800w, /assets/shots/miranda-email-d-2880.webp?v=20261103 2880w" sizes="(min-width: 900px) min(56vw, 800px), 100vw" alt="Miranda Parker&rsquo;s weekly email: What I wore, Oct 28 to 31" width="1440" height="828" loading="lazy" decoding="async"></picture></a><figcaption><strong>Miranda Parker.</strong></figcaption></figure></div>
       </section>
-      <section class="service" aria-labelledby="s5">
-        <div class="words">
-          <h2 id="s5">Ongoing management</h2>
-          <p>After launch I keep the site current. You send the change. I do it.</p>
-        </div>
-        <div class="shot"><figure><a class="plate d focus" href="/clients"><picture><source type="image/avif" srcset="/assets/shots/portal-edits-d-1200.avif 1200w, /assets/shots/portal-edits-d-1800.avif 1800w, /assets/shots/portal-edits-d-2880.avif 2880w" sizes="(min-width: 900px) min(56vw, 800px), 100vw"><img src="/assets/shots/portal-edits-d-1800.webp" srcset="/assets/shots/portal-edits-d-1200.webp 1200w, /assets/shots/portal-edits-d-1800.webp 1800w, /assets/shots/portal-edits-d-2880.webp 2880w" sizes="(min-width: 900px) min(56vw, 800px), 100vw" alt="The Edits page in the client portal" width="1440" height="900" loading="lazy" decoding="async"></picture></a><figcaption><strong>The client portal.</strong></figcaption></figure></div>
-      </section>
-      <section class="service flip" aria-labelledby="s6">
+      <section class="service" id="partnerships" aria-labelledby="s6">
         <div class="words">
           <h2 id="s6">Partnerships</h2>
           <p>Brand partnerships, in one place on the site.</p>
         </div>
         <div class="shot"><figure><a class="plate d focus" href="https://mariemccool.com" target="_blank" rel="noopener"><picture><img src="/assets/shots/marie-services-d-1800.webp" srcset="/assets/shots/marie-services-d-1200.webp 1200w, /assets/shots/marie-services-d-1800.webp 1800w, /assets/shots/marie-services-d-2880.webp 2880w" sizes="(min-width: 900px) min(56vw, 800px), 100vw" alt="The Marie McCool home page, with Partnerships in the navigation" width="1440" height="900" loading="lazy" decoding="async"></picture></a><figcaption><strong>Marie McCool.</strong></figcaption></figure></div>
       </section>
-      <section class="service" aria-labelledby="s7">
+      <section class="service flip" id="affiliate" aria-labelledby="s7">
         <div class="words">
           <h2 id="s7">Affiliate</h2>
           <p>ShopMy, LTK, and affiliate links, set up and kept current.</p>
         </div>
         <div class="shot"><figure><a class="plate d focus" href="https://www.denisemmercedes.com" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="/assets/shots/denise-home-d-1200.avif 1200w, /assets/shots/denise-home-d-1800.avif 1800w, /assets/shots/denise-home-d-2880.avif 2880w" sizes="(min-width: 900px) min(56vw, 800px), 100vw"><img src="/assets/shots/denise-home-d-1800.webp" srcset="/assets/shots/denise-home-d-1200.webp 1200w, /assets/shots/denise-home-d-1800.webp 1800w, /assets/shots/denise-home-d-2880.webp 2880w" sizes="(min-width: 900px) min(56vw, 800px), 100vw" alt="The Denise Mercedes home page, with Shop my looks" width="1440" height="900" loading="lazy" decoding="async"></picture></a><figcaption><strong>Denise Mercedes.</strong></figcaption></figure></div>
+      </section>
+      <section class="service" id="ongoing" aria-labelledby="s5">
+        <div class="words">
+          <h2 id="s5">Ongoing management</h2>
+          <p>After launch I keep the site current. You send the change. I do it.</p>
+        </div>
+        <div class="shot"><figure><a class="plate d focus" href="/clients"><picture><source type="image/avif" srcset="/assets/shots/portal-edits-d-1200.avif 1200w, /assets/shots/portal-edits-d-1800.avif 1800w, /assets/shots/portal-edits-d-2880.avif 2880w" sizes="(min-width: 900px) min(56vw, 800px), 100vw"><img src="/assets/shots/portal-edits-d-1800.webp" srcset="/assets/shots/portal-edits-d-1200.webp 1200w, /assets/shots/portal-edits-d-1800.webp 1800w, /assets/shots/portal-edits-d-2880.webp 2880w" sizes="(min-width: 900px) min(56vw, 800px), 100vw" alt="The Edits page in the client portal" width="1440" height="900" loading="lazy" decoding="async"></picture></a><figcaption><strong>The client portal.</strong></figcaption></figure></div>
       </section>
     </div>
   </main>

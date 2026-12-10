@@ -380,7 +380,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 
 /* ---------- services ---------- */
 .services { padding-bottom: clamp(40px, 5vw, 80px); }
-.service { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); align-items: start; padding: clamp(72px, 9vw, 140px) 0; border-top: 1px solid var(--mortar); }
+.service { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); align-items: start; padding: clamp(72px, 9vw, 140px) 0; border-top: 1px solid var(--mortar); scroll-margin-top: calc(var(--barh) + 16px); }
 .service:first-child { border-top: 0; }
 .service .words { grid-column: 1 / span 4; position: sticky; top: calc(var(--barh) + 40px); }
 .service .shot { grid-column: 6 / span 7; }
