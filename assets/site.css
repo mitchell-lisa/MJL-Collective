@@ -785,6 +785,13 @@ figcaption strong { font: 400 21px/1.2 var(--display); color: var(--ink); margin
   background: #fff;
 }
 .work-top .page-hero { flex: 0 0 auto; padding-bottom: 20px; }
+.work-top { min-height: 0; }
+.client-grid { display: grid; gap: 28px 20px; padding: 8px 0 clamp(48px, 7vw, 96px); }
+@media (min-width: 720px) { .client-grid { grid-template-columns: 1fr 1fr; } }
+.client { display: block; text-decoration: none; color: inherit; }
+.client img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; display: block; background: var(--cement); }
+.client span { display: block; margin-top: 10px; font-family: var(--sans); font-size: 15px; color: var(--ink-2); }
+.client strong { display: block; font-family: var(--display); font-weight: 400; font-style: normal; font-size: clamp(26px, 2.4vw, 34px); color: var(--ink); margin-bottom: 2px; }
 .work-top .work-cover { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
 .work-top .hero-cols-grid { flex: 1 1 auto; min-height: 480px; }
 @media (max-width: 700px) {
