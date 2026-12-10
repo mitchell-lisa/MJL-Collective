@@ -177,35 +177,77 @@
 })();
 
 // Work sub-pages: a dropdown on the desktop bar, and an expandable group
-// in the phone menu. The Work link itself still goes to the Work page.
+// in the phone menu. The Work link still goes to the Work page once the menu is open.
 (function () {
   function bind(item, isDrawer) {
     var btn = item.querySelector(".sub-toggle");
     var sub = item.querySelector(":scope > .sub");
+    var link = item.querySelector(":scope > a");
     if (!btn || !sub) return;
+    var closeTimer = null;
+    var armed = false;
+    var suppressFocus = false;
     function setOpen(on) {
       item.classList.toggle("open", on);
+      if (!on) armed = false;
       btn.setAttribute("aria-expanded", on ? "true" : "false");
+      if (link) link.setAttribute("aria-expanded", on ? "true" : "false");
       if (isDrawer) {
         if (on) sub.removeAttribute("hidden");
         else sub.setAttribute("hidden", "");
       }
     }
+    function cancelClose() {
+      if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+    }
+    function scheduleClose() {
+      cancelClose();
+      closeTimer = setTimeout(function () { setOpen(false); }, 250);
+    }
     if (isDrawer && item.classList.contains("open")) setOpen(true);
     btn.addEventListener("click", function (e) {
       e.preventDefault();
       e.stopPropagation();
+      cancelClose();
       setOpen(btn.getAttribute("aria-expanded") !== "true");
     });
     if (!isDrawer) {
-      item.addEventListener("mouseenter", function () { setOpen(true); });
-      item.addEventListener("mouseleave", function () { setOpen(false); });
-      item.addEventListener("focusin", function () { setOpen(true); });
-      item.addEventListener("focusout", function (e) {
-        if (!item.contains(e.relatedTarget)) setOpen(false);
+      item.addEventListener("mouseenter", function () { cancelClose(); setOpen(true); });
+      item.addEventListener("mouseleave", function () {
+        if (item.contains(document.activeElement)) return;
+        scheduleClose();
       });
+      item.addEventListener("focusin", function () {
+        if (suppressFocus) return;
+        cancelClose();
+        setOpen(true);
+      });
+      item.addEventListener("focusout", function (e) {
+        if (!item.contains(e.relatedTarget)) scheduleClose();
+      });
+      if (link) {
+        link.addEventListener("click", function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          if (!armed) {
+            e.preventDefault();
+            cancelClose();
+            setOpen(true);
+            armed = true;
+          }
+        });
+      }
       document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") setOpen(false);
+        if (e.key === "Escape" && item.classList.contains("open")) {
+          e.preventDefault();
+          cancelClose();
+          suppressFocus = true;
+          setOpen(false);
+          if (link) link.focus();
+          setTimeout(function () { suppressFocus = false; }, 0);
+        }
+      });
+      document.addEventListener("click", function (e) {
+        if (!item.contains(e.target)) { cancelClose(); setOpen(false); }
       });
     }
   }
