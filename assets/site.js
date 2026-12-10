@@ -88,9 +88,12 @@
     toggle.addEventListener("click", function (e) {
       e.preventDefault();
       e.stopPropagation();
-      // Keyboard activation has no mousedown. Keep the menu open and move into it.
-      // A pointer click reads the state from mousedown, before focusin opens it.
-      var next = e.detail === 0 ? true : !openBeforePointer;
+      // Drawer: pointer and keyboard both toggle, so Enter can open and close.
+      // Desktop pointer: read the state from mousedown, before focus opens it.
+      // Desktop keyboard: Enter toggles as well.
+      var next = isDrawer || e.detail === 0
+        ? toggle.getAttribute("aria-expanded") !== "true"
+        : !openBeforePointer;
       setOpen(next);
       if (next && !isDrawer) {
         var first = linksOf(sub)[0];

@@ -24,7 +24,7 @@ A_BLU_D = "BlueThreadz homepage: Build your brand in style."
 A_BLU_P = "BlueThreadz quote form on a phone."
 A_DOR_D = "Dorothy's Flower Shop homepage, a full frame of lilacs."
 A_DOR_P = "Dorothy's shop on a phone."
-A_PORT = "A demonstration of the client portal on yourbusiness.example.com. The requests are samples, not a client conversation."
+A_PORT = "The client portal: a request in the thread, and a reply from MJL."
 
 
 def paths():
@@ -48,18 +48,16 @@ def home():
     mir = shot("miranda-email-d", A_MIR_D, 1440, 828)
     return f'''<main id="main">
     <section class="hero"><div class="wrap">
-      <p class="eyebrow">MJL Collective</p>
       <h1>An independent studio for presence, audience, and partnerships.</h1>
-      <p class="lede">MJL builds websites, runs email and newsletters, and handles commercial partnerships. I stay on the work with you.</p>
+      <p class="lede">Websites, email, and commercial partnerships.</p>
       {actions(("/contact", "Start a conversation", "btn"), ("/work", "See the work", "text"))}
     </div></section>
     {paths()}
-    <section class="band" aria-labelledby="disc">
+    <section class="band" aria-label="Digital, Growth, and Partnerships">
       <div class="wrap">
-        <h2 id="disc">Three disciplines</h2>
-        <a class="discipline" href="/services/websites"><span class="num">01</span><h3>Digital</h3><p>Websites, identity, shops, and the upkeep after launch.</p><span class="go">Websites</span></a>
-        <a class="discipline" href="/services/email"><span class="num">02</span><h3>Growth</h3><p>Email, managed newsletters, and a list the client owns.</p><span class="go">Email</span></a>
-        <a class="discipline" href="/services/partnerships"><span class="num">03</span><h3>Partnerships</h3><p>Outreach, introductions, and commission work. A campaign is never promised.</p><span class="go">Partnerships</span></a>
+        <a class="discipline bare" href="/services/websites"><h3>Digital</h3></a>
+        <a class="discipline bare" href="/services/email"><h3>Growth</h3></a>
+        <a class="discipline bare" href="/services/partnerships"><h3>Partnerships</h3></a>
       </div>
     </section>
     <section class="band" aria-labelledby="sel">
@@ -68,7 +66,6 @@ def home():
         <article class="feature">
           <a class="shot" href="/work/abc-styling">{annie}</a>
           <div>
-            <p class="eyebrow">Creative flagship</p>
             <h3>ABC Styling</h3>
             <p>Personal style, translated into a digital identity.</p>
             {link("/work/abc-styling", "Read the project")}
@@ -78,13 +75,13 @@ def home():
           <article class="card">
             <a class="shot" href="/work/loftus">{loft}</a>
             <h3>Loftus Construction</h3>
-            <p>The commercial flagship. Heavy civil work, on the live site.</p>
+            <p>Heavy civil work, on the live site.</p>
             {link("/work/loftus", "Read the project")}
           </article>
           <article class="card">
             <a class="shot" href="/work/miranda-parker">{mir}</a>
             <h3>Miranda Parker</h3>
-            <p>A weekly email. The outfits become the issue, and the list is hers.</p>
+            <p>A weekly email.</p>
             {link("/work/miranda-parker", "Read the project")}
           </article>
         </div>
@@ -94,7 +91,6 @@ def home():
     <section class="band" aria-labelledby="clients-h">
       <div class="wrap">
         <h2 id="clients-h">Clients</h2>
-        <p class="measure">Logos are a list of names. The work is on the project pages.</p>
         <ul class="logo-grid">
           <li><a href="/work/abc-styling"><img src="/assets/logos/abc-styling.svg?v=20261010" width="1011" height="174" alt=""><span class="nm">ABC Styling</span></a></li>
           <li><a href="/work/loftus"><img src="/assets/logos/loftus.webp?v=20261010" width="1219" height="305" alt=""><span class="nm">Loftus Construction</span></a></li>
@@ -111,14 +107,16 @@ def home():
       <div class="wrap split">
         <div>
           <h2 id="ongoing">After the launch</h2>
-          <div class="discipline" style="display:block"><h3>The portal</h3><p>A client can send a request, follow it, write in the thread, and attach a file.</p></div>
-          <div class="discipline" style="display:block"><h3>Ongoing management</h3><p>MJL keeps a site current. A launch is not the last day of the work.</p></div>
-          <div class="discipline" style="display:block"><h3>Direct</h3><p>You work with me. There is no account team between us.</p></div>
+          <h3>The portal</h3>
+          <p>Send a request, attach a file, and see where it stands.</p>
+          <h3>The thread</h3>
+          <p>You write to me there. I reply in the same place.</p>
+          <h3>The upkeep</h3>
+          <p>Hosting, edits, and the site after launch.</p>
           {actions(("/services/ongoing", "Ongoing management", "text"), ("/clients", "Client login", "text"))}
         </div>
         <figure class="shot">
-          {shot("portal-thread-d", A_PORT, 1440, 900)}
-          <figcaption class="note">Demonstration only. Sample requests on yourbusiness.example.com.</figcaption>
+          {shot("portal-edits-d", "The client portal edits view: requests, status, and a message to MJL.", 1440, 900)}
         </figure>
       </div>
     </section>
@@ -131,9 +129,7 @@ def home():
           </picture>
         </figure>
         <div>
-          <p class="eyebrow">Founder</p>
           <h2 id="founder">Mitchell Lisa</h2>
-          <p>I founded MJL Collective so a business or a public name could have a digital presence that is actually looked after. The work covers design, technology, email, and commercial partnerships.</p>
           <p>You work with me, from the first conversation through launch and the work after it.</p>
           {link("/about", "About")}
         </div>
@@ -148,58 +144,45 @@ def home():
 
 
 def work():
+    # Same names as the live site, flagships first. Dorothy's is an MJL venture.
     rows = [
-        ("/work/abc-styling", "Creative flagship", "ABC Styling", "Personal style, translated into a digital identity.", "annie-live-d", A_ANNIE, False),
-        ("/work/loftus", "Commercial flagship", "Loftus Construction", "Heavy civil work, on the live site.", None, A_LOFT_D, True),
-        ("/work/miranda-parker", "Growth flagship", "Miranda Parker", "A weekly email built from the outfits of the week.", "miranda-email-d", A_MIR_D, False),
-        ("/work/marie-mccool", "Athlete flagship", "Marie McCool", "A career, held on a site in her name.", "marie-home-d", A_MAR_D, False),
-        ("/work/denise-mercedes", "Creator commerce", "Denise Mercedes", "Looks, a shop, and affiliate links in one place.", "denise-home-d", A_DEN_D, False),
-        ("/work/arden", "Client", "Arden Collective", "A boutique management practice, with an editorial site.", "arden-home-d", A_ARD_D, False),
+        ("/work/abc-styling", "ABC Styling", "Personal style, translated into a digital identity.", "annie-live-d", A_ANNIE, False, False),
+        ("/work/loftus", "Loftus Construction", "loftusconstruction.com", None, A_LOFT_D, True, False),
+        ("/work/miranda-parker", "Miranda Parker", "Weekly email.", "miranda-email-d", A_MIR_D, False, False),
+        ("/work/marie-mccool", "Marie McCool", "mariemccool.com", "marie-home-d", A_MAR_D, False, False),
+        ("/work/denise-mercedes", "Denise Mercedes", "denisemmercedes.com", "denise-home-d", A_DEN_D, False, False),
+        ("/work/arden", "Arden Collective", "ardencollective.co", "arden-home-d", A_ARD_D, False, False),
+        ("https://lewistondesignbuild.com", "Lewiston Design &amp; Build", "lewistondesignbuild.com", "lewiston-projects-d", A_LEW_D, False, True),
+        ("https://georgeinsurance.agency", "George Gravenstine Agency", "georgeinsurance.agency", "george-team-d", A_GEO_D, False, True),
+        ("https://www.simosbarbering.com", "Simo&rsquo;s Barbering", "simosbarbering.com", "simos-top-d", A_SIM_D, False, True),
+        ("https://www.bluethreadz.com", "BlueThreadz", "bluethreadz.com", "bluethreadz-home-d", A_BLU_D, False, True),
+        ("https://www.aspen-music.com", "Aspen", "aspen-music.com", "aspen-home-d", A_ASP_D, False, True),
+        ("https://www.dorothysflower.shop", "Dorothy&rsquo;s Flower Shop", "An MJL venture.", "dorothy-home-d", A_DOR_D, False, True),
     ]
     bits = []
-    for href, role, name, text, base, alt, loft in rows:
+    for href, name, text, base, alt, loft, ext in rows:
         img = single("/assets/shots/loftus-prod-d-1440.webp", alt, 1440, 1000) if loft else shot(base, alt, 1440, 900)
-        bits.append(f'''<a class="work-row" href="{href}"><span class="role">{role}</span><span class="shot">{img}</span><span><h3>{name}</h3><p>{text}</p></span><span class="role">Read</span></a>''')
-    archive = [
-        ("https://lewistondesignbuild.com", "Lewiston Design &amp; Build", "Custom homes in Middle Tennessee.", "lewiston-projects-d", A_LEW_D),
-        ("https://georgeinsurance.agency", "George Gravenstine Agency", "Independent insurance in Moorestown, New Jersey.", "george-team-d", A_GEO_D),
-        ("https://www.simosbarbering.com", "Simo&rsquo;s Barbering", "A barbershop in Wayne, Pennsylvania.", "simos-top-d", A_SIM_D),
-        ("https://www.bluethreadz.com", "BlueThreadz", "Custom embroidery and printing.", "bluethreadz-home-d", A_BLU_D),
-        ("https://www.aspen-music.com", "Aspen", "A Miami DJ and producer. Music, releases, and contact.", "aspen-home-d", A_ASP_D),
-        ("https://www.dorothysflower.shop", "Dorothy&rsquo;s Flower Shop", "An MJL venture, not a client engagement.", "dorothy-home-d", A_DOR_D),
-    ]
-    abits = []
-    for href, name, text, base, alt in archive:
-        img = shot(base, alt, 1440, 900)
-        abits.append(f'''<a class="work-row" href="{href}" target="_blank" rel="noopener"><span class="role">Archive</span><span class="shot">{img}</span><span><h3>{name}</h3><p>{text}</p></span><span class="role">Visit</span></a>''')
+        extra = ' target="_blank" rel="noopener"' if ext else ""
+        bits.append(f'''<a class="work-row" href="{href}"{extra}><span class="shot">{img}</span><span><h3>{name}</h3><p>{text}</p></span></a>''')
     return f'''<main id="main">
     <header class="page-hero"><div class="wrap">
-      <p class="eyebrow">Work</p>
-      <h1>Flagships, then the archive.</h1>
-      <p class="lede">Ordered by what the work shows, not by how famous the name is. Concepts and prospect previews are not in this list.</p>
+      <h1>Work</h1>
     </div></header>
     <section class="band" style="border-top:0;padding-top:0"><div class="wrap">{''.join(bits)}</div></section>
-    <section class="band"><div class="wrap">
-      <h2>Archive</h2>
-      <p class="measure">Completed sites. Dorothy&rsquo;s Flower Shop is labeled as an MJL venture.</p>
-      {''.join(abits)}
-    </div></section>
   </main>'''
 
 
 def who():
     return f'''<main id="main">
     <header class="page-hero"><div class="wrap">
-      <p class="eyebrow">Who we work with</p>
-      <h1>Four audiences, and the people who manage them.</h1>
-      <p class="lede">The disciplines are what MJL does. These pages are who it is for. A project can start with a website, an email, or a partnership. It does not have to start with a site.</p>
+      <h1>Who we work with</h1>
     </div></header>
     <section class="band" style="border-top:0;padding-top:0"><div class="wrap">
-      <a class="discipline" href="/businesses"><span class="num">01</span><h3>Businesses</h3><p>A credible site, a way to inquire, and someone to keep it current. Industries are not the same.</p><span class="go">Businesses</span></a>
-      <a class="discipline" href="/creators"><span class="num">02</span><h3>Creators</h3><p>A digital home, an owned audience, or the next commercial conversation. Three separate paths.</p><span class="go">Creators</span></a>
-      <a class="discipline" href="/athletes"><span class="num">03</span><h3>Athletes</h3><p>A site in the athlete&rsquo;s name. Not a social profile, and not representation.</p><span class="go">Athletes</span></a>
-      <a class="discipline" href="/musicians"><span class="num">04</span><h3>Musicians</h3><p>A place for the music. This part of the practice is early.</p><span class="go">Musicians</span></a>
-      <a class="discipline" href="/agencies"><span class="num">05</span><h3>Agencies and management</h3><p>Work alongside a manager, for one talent or a roster. MJL does not replace the manager.</p><span class="go">Agencies</span></a>
+      <a class="discipline bare" href="/businesses"><h3>Businesses</h3></a>
+      <a class="discipline bare" href="/creators"><h3>Creators</h3></a>
+      <a class="discipline bare" href="/athletes"><h3>Athletes</h3></a>
+      <a class="discipline bare" href="/musicians"><h3>Musicians</h3></a>
+      <a class="discipline bare" href="/agencies"><h3>Agencies and management</h3></a>
     </div></section>
   </main>'''
 
@@ -209,9 +192,8 @@ def businesses():
     return f'''<main id="main">
     <header class="page-hero"><div class="wrap">
       <p class="crumbs"><a href="/who">Who we work with</a> / Businesses</p>
-      <p class="eyebrow">Businesses</p>
       <h1>A site that looks like the work.</h1>
-      <p class="lede">Loftus Construction is the commercial example: bridges and heavy civil, on a live site. Other industries are already in the archive, and they do not look like each other.</p>
+      <p class="lede">Loftus Construction leads. The other industries are on the work page.</p>
       {actions(("/contact?audience=business&interest=website", "Start a conversation", "btn"), ("/contact?audience=business&interest=preview", "Ask for a website preview", "text"))}
     </div></header>
     <section class="band"><div class="wrap feature">
@@ -222,21 +204,6 @@ def businesses():
         {link("/work/loftus", "Read the project")}
       </div>
     </div></section>
-    <section class="band"><div class="wrap">
-      <h2>The industries differ</h2>
-      <div class="trio">
-        <section><h3>Homes and shops</h3><p>Lewiston Design &amp; Build is custom homes. Simo&rsquo;s Barbering is a shop with a price board and a door.</p></section>
-        <section><h3>Insurance</h3><p>George Gravenstine Agency is an independent agency in Moorestown, New Jersey.</p></section>
-        <section><h3>Goods</h3><p>BlueThreadz is custom embroidery. Dorothy&rsquo;s Flower Shop is an MJL venture, shown so the commerce work is visible, and labeled as such.</p></section>
-      </div>
-      {actions(("/work", "See the archive", "text"), ("/services/ongoing", "Ongoing management", "text"), ("/services/email", "Email", "text"))}
-    </div></section>
-    <section class="band"><div class="wrap measure">
-      <h2>What usually matters</h2>
-      <p>A clear offer, a way to inquire, and a site that can be changed without starting over. Retention is the portal and the ongoing work, not a stack of new pages.</p>
-      <p>Not every engagement starts with a website. Email and partnership outreach are separate.</p>
-      {link("/contact?audience=business&interest=general", "Write to me")}
-    </div></section>
   </main>'''
 
 
@@ -244,24 +211,23 @@ def creators():
     return f'''<main id="main">
     <header class="page-hero"><div class="wrap">
       <p class="crumbs"><a href="/who">Who we work with</a> / Creators</p>
-      <p class="eyebrow">Creators</p>
-      <h1>Three paths. They are not the same job.</h1>
-      <p class="lede">A site, a list you own, or commercial outreach. You can start with one. A website preview is only for the site.</p>
+      <h1>Three paths.</h1>
+      <p class="lede">A site, a list you own, or commercial outreach.</p>
     </div></header>
     <section class="band" style="border-top:0;padding-top:0"><div class="wrap trio">
       <section>
         <h2>Your own digital home</h2>
-        <p>Annie Culbertson, ABC Styling. Personal style, translated into a digital identity, on her own domain. Denise Mercedes is the commerce example: looks, a shop, LTK and ShopMy.</p>
+        <p>Annie Culbertson. Denise Mercedes for the shop.</p>
         {actions(("/work/abc-styling", "ABC Styling", "text"), ("/contact?audience=creator&interest=website", "Start a website", "text"), ("/contact?audience=creator&interest=preview", "Website preview", "text"))}
       </section>
       <section>
         <h2>Your own audience</h2>
-        <p>Miranda Parker&rsquo;s weekly email, What I Wore. The outfits become the issue. Products and affiliate links sit with the looks. She approves it before it sends. The list is hers.</p>
+        <p>Miranda Parker, weekly email.</p>
         {actions(("/work/miranda-parker", "The newsletter", "text"), ("/contact?audience=creator&interest=newsletters", "Ask about email", "text"))}
       </section>
       <section id="brand-partnerships">
         <h2>Your next commercial opportunity</h2>
-        <p>MJL reaches out to brands, makes introductions, and keeps the relationship. The work is commission based. A campaign is never promised. This does not replace a manager you already have.</p>
+        <p>Commission based. A campaign is not promised. This does not replace a manager.</p>
         {actions(("/services/partnerships", "Brand partnerships", "text"), ("/contact?audience=creator&interest=partnerships", "Ask about partnerships", "text"))}
       </section>
     </div></section>
@@ -272,18 +238,12 @@ def athletes():
     return f'''<main id="main">
     <header class="page-hero"><div class="wrap">
       <p class="crumbs"><a href="/who">Who we work with</a> / Athletes</p>
-      <p class="eyebrow">Athletes</p>
       <h1>A site that holds the career.</h1>
-      <p class="lede">Marie McCool is the example. The page is in her name. It is not a social profile, and it is not a link in bio. MJL does not represent her, and MJL did not secure her sponsorships.</p>
+      <p class="lede">Marie McCool. MJL does not represent her.</p>
       {actions(("/work/marie-mccool", "See the project", "btn"), ("/contact?audience=athlete&interest=website", "Start a conversation", "text"))}
     </div></header>
     <section class="band"><div class="wrap">
       {frames(shot("marie-home-d", A_MAR_D, 1440, 1100), shot("marie-home-p", A_MAR_P, 390, 844, "phone"))}
-      <div class="trio" style="margin-top:36px">
-        <section><h2>The owned page</h2><p>The live site carries the playing career, a shop, and a place for brand inquiries. It is her page. It is not an official team or university site.</p></section>
-        <section><h2>Agents and organizations</h2><p>If you manage an athlete, MJL can build the page and keep it current. That is production and upkeep. It is not representation, and it is not an NIL program.</p></section>
-        <section><h2>A website, if you want to see one</h2><p>The free preview is a website only.</p>{link("/contact?audience=athlete&interest=preview", "Ask for a preview")}</section>
-      </div>
     </div></section>
   </main>'''
 
@@ -292,16 +252,15 @@ def musicians():
     return f'''<main id="main">
     <header class="page-hero"><div class="wrap">
       <p class="crumbs"><a href="/who">Who we work with</a> / Musicians</p>
-      <p class="eyebrow">Musicians</p>
       <h1>A site that holds the music.</h1>
-      <p class="lede">Aspen is a Miami DJ and producer, and the project I will show you. Musician work at MJL is early. I will not describe it as a catalog of tours.</p>
+      <p class="lede">Aspen. This part of the practice is early.</p>
       {actions(("https://www.aspen-music.com", "See the site", "ext"), ("/contact?audience=musician&interest=website", "Start a conversation", "text"))}
     </div></header>
     <section class="band"><div class="wrap feature">
       {shot("aspen-home-d", A_ASP_D, 1440, 1100)}
       <div>
         <h2>Aspen</h2>
-        <p>The site holds the releases, a way to listen, and contact. That is the scope of what is live.</p>
+        <p>Releases, listening, and contact.</p>
         {link("/contact?audience=musician&interest=preview", "Ask for a website preview")}
       </div>
     </div></section>
@@ -312,16 +271,15 @@ def agencies():
     return f'''<main id="main">
     <header class="page-hero"><div class="wrap">
       <p class="crumbs"><a href="/who">Who we work with</a> / Agencies</p>
-      <p class="eyebrow">Agencies and management</p>
-      <h1>Alongside the manager. Not instead of one.</h1>
-      <p class="lede">MJL can work on a single talent or a roster: the site, the email, the upkeep, and commercial outreach when you want it. MJL does not replace the manager. This page does not invent agency relationships.</p>
+      <h1>Alongside the manager.</h1>
+      <p class="lede">One talent or a roster. MJL does not replace the manager.</p>
       {actions(("/contact?audience=agency&interest=agency", "Talk about a roster", "btn"), ("/services/partnerships", "Partnerships", "text"))}
     </div></header>
     <section class="band"><div class="wrap feature">
       <a class="shot" href="/work/arden">{shot("arden-home-d", A_ARD_D, 1440, 900)}</a>
       <div>
         <h2>Arden Collective</h2>
-        <p>Arden is a client. The site is for a boutique management practice. It shows the kind of editorial site MJL builds for that work. It is not a claim that MJL runs Arden&rsquo;s roster.</p>
+        <p>A client site for a management practice.</p>
         {link("/work/arden", "Read the project")}
       </div>
     </div></section>
@@ -331,62 +289,78 @@ def agencies():
 def services():
     return f'''<main id="main">
     <header class="page-hero"><div class="wrap">
-      <p class="eyebrow">Services</p>
-      <h1>Digital, growth, and partnerships.</h1>
-      <p class="lede">Three disciplines. Each one has its own page, so you can send a direct link. Prices stay in the proposal, not on the site.</p>
+      <h1>Services</h1>
     </div></header>
     <section class="band" style="border-top:0;padding-top:0"><div class="wrap">
       <h2>Digital</h2>
-      <a class="discipline" href="/services/websites"><span class="num">01</span><h3>Website development</h3><p>A custom site on the client&rsquo;s domain, built to be changed later.</p><span class="go">Open</span></a>
-      <a class="discipline" href="/services/creator-websites"><span class="num">02</span><h3>Creator websites</h3><p>A digital home for a public name, including shops and affiliate links when they belong.</p><span class="go">Open</span></a>
-      <a class="discipline" href="/services/brand-identity"><span class="num">03</span><h3>Brand identity</h3><p>The name, the mark, and the type, built with the site rather than beside it.</p><span class="go">Open</span></a>
-      <a class="discipline" href="/services/ongoing"><span class="num">04</span><h3>Ongoing management</h3><p>Hosting, maintenance, and a portal for the requests that come after launch.</p><span class="go">Open</span></a>
+      <a class="discipline bare" href="/services/websites"><h3>Website development</h3></a>
+      <a class="discipline bare" href="/services/creator-websites"><h3>Creator websites</h3></a>
+      <a class="discipline bare" href="/services/brand-identity"><h3>Brand identity</h3></a>
+      <a class="discipline bare" href="/services/ongoing"><h3>Ongoing management</h3></a>
       <h2 style="margin-top:48px">Growth</h2>
-      <a class="discipline" href="/services/email"><span class="num">05</span><h3>Email marketing</h3><p>A list the client owns, and mail that has a reason to be sent.</p><span class="go">Open</span></a>
-      <a class="discipline" href="/services/newsletters"><span class="num">06</span><h3>Managed newsletters</h3><p>A weekly letter, including shoppable creator issues. Miranda Parker is the example.</p><span class="go">Open</span></a>
-      <a class="discipline" href="/services/affiliate"><span class="num">07</span><h3>Affiliate commerce</h3><p>LTK and ShopMy, organized on the site or inside the email.</p><span class="go">Open</span></a>
+      <a class="discipline bare" href="/services/email"><h3>Email marketing</h3></a>
+      <a class="discipline bare" href="/services/newsletters"><h3>Managed newsletters</h3></a>
+      <a class="discipline bare" href="/services/affiliate"><h3>Affiliate commerce</h3></a>
       <h2 style="margin-top:48px">Partnerships</h2>
-      <a class="discipline" href="/services/partnerships"><span class="num">08</span><h3>Brand partnership management</h3><p>Outreach, introductions, and commission work. No campaign is promised.</p><span class="go">Open</span></a>
+      <a class="discipline bare" href="/services/partnerships"><h3>Brand partnership management</h3></a>
     </div></section>
+    <section class="band" id="packages" aria-labelledby="pkg">
+      <div class="wrap">
+        <h2 id="pkg">Packages</h2>
+        <div class="packages">
+          <article>
+            <h3>Basic</h3>
+            <p class="price">Price on request</p>
+            <ul>
+              <li>Website</li>
+              <li>Launch</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Mid</h3>
+            <p class="price">Price on request</p>
+            <ul>
+              <li>Website</li>
+              <li>Ongoing management</li>
+              <li>Email</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Full</h3>
+            <p class="price">Price on request</p>
+            <ul>
+              <li>Website</li>
+              <li>Ongoing management</li>
+              <li>Email or newsletter</li>
+              <li>Affiliate setup</li>
+              <li>Brand partnership outreach</li>
+            </ul>
+          </article>
+        </div>
+        <p style="margin-top:28px">{link("/contact?interest=general", "Custom inquiry")}</p>
+      </div>
+    </section>
   </main>'''
 
 
 def service(kicker, h1, lede, audience, does, handles, process, example, primary, secondary=None, preview=False):
-    handle_items = "".join(f"<li><span>{i:02d}</span><div><h3>{t}</h3><p>{p}</p></div></li>" for i, (t, p) in enumerate(handles, 1))
+    del audience, does, process
+    items = "".join(f"<li>{t}</li>" for t, _p in handles)
     prev = ""
     if preview:
         prev = f'<p>{link(preview, "Ask for a free website preview")}</p>'
     second = ""
     if secondary:
-        second = f'<p style="margin-top:12px">{link(secondary[0], secondary[1])}</p>'
+        second = f'<p style="margin-top:28px">{link(secondary[0], secondary[1])}</p>'
     return f'''<main id="main">
     <header class="page-hero"><div class="wrap">
       <p class="crumbs"><a href="/services">Services</a> / {kicker}</p>
-      <p class="eyebrow">{kicker}</p>
       <h1>{h1}</h1>
       <p class="lede">{lede}</p>
       {actions((primary[0], primary[1], "btn"))}
     </div></header>
-    <section class="band"><div class="wrap layout-side">
-      <div>
-        <h2>Who it is for</h2>
-        <p>{audience}</p>
-      </div>
-      <div>
-        <h2>What it is</h2>
-        {does}
-      </div>
-    </div></section>
     <section class="band"><div class="wrap">
-      <h2>What MJL handles</h2>
-      <ol class="steps">{handle_items}</ol>
-    </div></section>
-    <section class="band"><div class="wrap">
-      <h2>How it goes</h2>
-      {steps(process)}
-    </div></section>
-    <section class="band"><div class="wrap">
-      <h2>In the work</h2>
+      <ul class="pkg-list">{items}</ul>
       {example}
       {second}
       {prev}
@@ -572,7 +546,7 @@ def ongoing():
     return service(
         "Digital",
         "Ongoing website management",
-        "The site after launch: requests, edits, hosting, and a person who answers.",
+        "Requests, edits, and hosting after launch.",
         "Clients with a site MJL built, and people who already have a site that needs a keeper. You do not have to start with a new build.",
         "<p>You send a change in a sentence. I reply in the same thread. The portal is where the request, the file, and the status live. The picture on this page is a demonstration with sample text. It is not a client&rsquo;s inbox.</p>",
         [
@@ -585,8 +559,7 @@ def ongoing():
             ("The thread", "Status stays visible. You do not have to ask where it went."),
             ("A rhythm", "Some clients write when something changes. Some want a standing check."),
         ],
-        f'''<figure class="shot">{shot("portal-edits-d", "The Edits view in a demonstration portal: sample requests marked Live or With Mitchell, and a box to message MJL.", 1440, 900)}
-        <figcaption class="note">Demonstration. Not a real client thread.</figcaption></figure>''',
+        f'''<figure class="shot">{shot("portal-edits-d", "The client portal: requests, status, and a message to MJL.", 1440, 900)}</figure>''',
         ("/contact?interest=ongoing", "Ask about ongoing management"),
         ("/clients", "Client login"),
     )
@@ -598,7 +571,6 @@ def case(klass, crumb, kicker, h1, lede, live, fact_pairs, body, shots, related)
     <article class="{klass}">
       <header class="page-hero"><div class="wrap">
         <p class="crumbs"><a href="/work">Work</a> / {crumb}</p>
-        <p class="eyebrow">{kicker}</p>
         <h1>{h1}</h1>
         <p class="lede">{lede}</p>
         {actions((live[0], live[1], "ext" if str(live[0]).startswith("http") else "btn"))}
@@ -606,8 +578,7 @@ def case(klass, crumb, kicker, h1, lede, live, fact_pairs, body, shots, related)
       <div class="wrap stack">
         {shots}
         {facts(fact_pairs)}
-        {body}
-        <div><h2>Related</h2>{rel}</div>
+        <div>{rel}</div>
       </div>
     </article>
   </main>'''
@@ -750,7 +721,6 @@ def arden():
 def about():
     return f'''<main id="main">
     <header class="page-hero"><div class="wrap">
-      <p class="eyebrow">About</p>
       <h1>Independent by design.</h1>
       <p class="lede">MJL Collective was founded by Mitchell Lisa to help businesses and individuals build, manage, and grow a digital presence. The work spans design, technology, marketing, and commercial partnerships. Clients work directly with Mitchell, from the first conversation through launch and the work that follows.</p>
     </div></header>
@@ -762,12 +732,6 @@ def about():
         </picture>
       </figure>
       <div class="measure">
-        <h2>Why it exists</h2>
-        <p>A site, a list, and a commercial relationship are usually split across vendors who do not talk. MJL keeps them in one practice, so the site and the email and the outreach are not three strangers.</p>
-        <h2>Direct</h2>
-        <p>You work with me. That is an advantage of a founder led studio, not a smaller version of an account team. I am not going to invent colleagues to make the practice sound larger.</p>
-        <h2>How it changed</h2>
-        <p>The work started with custom websites. It now includes ongoing management, email and newsletters, affiliate commerce, and brand partnerships. A new client does not have to begin with a website.</p>
         {actions(("/contact", "Start a conversation", "btn"), ("/work", "See the work", "text"))}
       </div>
     </div></section>
@@ -802,7 +766,6 @@ def contact():
     )
     return f'''<main id="main">
     <header class="page-hero"><div class="wrap">
-      <p class="eyebrow">Contact</p>
       <h1>Tell me what you need.</h1>
       <p class="lede">One note is enough. If you want a website preview, say so. That preview is only a website.</p>
     </div></header>
@@ -878,9 +841,8 @@ def clients_page():
         html.append(f'<h2>{title}</h2><ul class="logo-grid">{"".join(lis)}</ul>')
     return f'''<main id="main">
     <header class="page-hero"><div class="wrap">
-      <p class="eyebrow">Clients</p>
       <h1>Clients.</h1>
-      <p class="lede">This page used to be called Partners. That word was doing two jobs, and both of them badly. The names here are clients, plus Dorothy&rsquo;s Flower Shop, which is an MJL venture. Commercial partnership work has its own page.</p>
+      <p class="lede">Dorothy&rsquo;s Flower Shop is an MJL venture. Partnership work is a service.</p>
       {link("/services/partnerships", "Brand partnerships")}
     </div></header>
     <section class="band" style="border-top:0"><div class="wrap stack">{''.join(html)}</div></section>
@@ -890,7 +852,6 @@ def clients_page():
 def missing():
     return '''<main id="main">
     <section class="miss"><div class="wrap">
-      <p class="eyebrow">404</p>
       <h1>That page is not here.</h1>
       <p class="lede">The address may have changed. The work, the services, and a way to write are still up.</p>
       <div class="actions"><a class="btn" href="/">Home</a><a class="text-link" href="/work">Work</a><a class="text-link" href="/contact">Contact</a></div>

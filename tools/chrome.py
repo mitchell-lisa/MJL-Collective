@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://www.mjlcollective.com"
-V = "20261209a"
+V = "20261210a"
 EMAIL = "mitchell@mjlcollective.com"
 
 MENUS = [
@@ -236,7 +236,7 @@ def document(path, title, desc, main, crumbs=None, home=False, noindex=False):
   <meta name="description" content="{esc(desc)}">
   <link rel="canonical" href="{url}">
   {robots}
-  <meta name="theme-color" content="#f4f0e9">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(desc)}">
   <meta property="og:url" content="{url}">
@@ -283,7 +283,7 @@ def document(path, title, desc, main, crumbs=None, home=False, noindex=False):
   {main}
   <footer class="foot">
     <div class="wrap">
-      <a class="sign" href="/" aria-label="MJL Collective, home"><img src="/assets/lockup-plaster.svg?v=m11" alt="MJL Collective" width="634" height="164" loading="lazy"></a>
+      <a class="sign" href="/" aria-label="MJL Collective, home"><img src="/assets/lockup-ink.svg?v=m11" alt="MJL Collective" width="634" height="164" loading="lazy"></a>
       <div class="rows">
         <ul>
           {footer_links(path)}
