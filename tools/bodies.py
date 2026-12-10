@@ -50,7 +50,6 @@ def home():
     <section class="hero-cols" aria-labelledby="hello">
       <div class="wrap hero-cols-intro">
         <h1 id="hello">A digital studio for businesses and public figures.</h1>
-        <p class="hero-scope"><span class="hero-scope-line"><span>Websites</span><span>Brand identity</span><span>Commerce</span></span><span class="hero-scope-line"><span>Email &amp; SMS</span><span>Ongoing management</span></span></p>
       </div>
       <div class="hero-cols-grid">
         <a class="hero-col businesses" href="/businesses">
