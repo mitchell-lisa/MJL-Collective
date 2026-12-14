@@ -9,7 +9,7 @@
 
 const site = {
   name: "MJL Collective",
-  legalName: "Lets Link LLC, doing business as MJL Collective",
+  legalName: "MJL Collective LLC",
   domain: "mjlcollective.com",
   url: "https://mjlcollective.com",
   email: "mitchell@mjlcollective.com",
