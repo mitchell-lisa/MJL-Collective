@@ -15,7 +15,7 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://mjlcollective.com"
-V = "20261217g"
+V = "20261217i"
 LOCK = "/assets/lockup-ink.svg?v=m11"
 EMAIL = "mitchell@mjlcollective.com"
 
@@ -202,8 +202,9 @@ CAPABILITIES = [
         "title": "Analytics and performance",
         "nav": "Analytics",
         "also": [],
-        "visual": "denise-home-d-1800.webp",
-        "visual_alt": "The Denise Mercedes home page",
+        "visual": None,
+        "visual_card": True,
+        "visual_alt": "A sample client card with made up traffic figures",
         "gloss": "For reporting on the site, the audience, and the campaigns.",
         "items": "The reporting covers website analytics, audience insights, and campaign performance, plus custom reporting and revenue and conversion optimization.",
         "seen": [],
@@ -577,12 +578,47 @@ def upcoming_block():
     </section>"""
 
 
+def sample_card(extra=""):
+    """The analytics visual. Sample figures only. No client name, no payments."""
+    klass = "sample-card" + (f" {extra}" if extra else "")
+    return f"""<div class="{klass}">
+      <div class="sample-head">
+        <span class="sample-mark" aria-hidden="true"><svg viewBox="0 0 36 36" width="36" height="36" focusable="false"><rect width="36" height="36" rx="6" fill="#1c1a17"/><circle cx="18" cy="16" r="5.5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M12.5 26.5c1.6-3.4 3.6-5 5.5-5s3.9 1.6 5.5 5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        <div>
+          <p class="sample-name">Sample client</p>
+          <p class="sample-site">sample.example</p>
+        </div>
+        <span class="sample-pill">Sample</span>
+      </div>
+      <p class="sample-kicker">Website traffic</p>
+      <p class="sample-note">Sample figures. Not a client report.</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Month</th><th scope="col">Visitors</th><th scope="col">Page views</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Oct 2026<span>partial month</span></th><td>100</td><td>160</td></tr>
+          <tr><th scope="row">Nov 2026</th><td>240</td><td>380</td></tr>
+          <tr><th scope="row">Dec 2026<span>month to date</span></th><td>80</td><td>120</td></tr>
+        </tbody>
+      </table>
+      <div class="sample-actions">
+        <span class="sample-btn">Download report</span>
+        <span class="sample-task">Tasks</span>
+      </div>
+    </div>"""
+
+
 def toc():
     rows = []
     for c in CAPABILITIES:
-        fit = " contain-shot" if c.get("visual_fit") == "contain" else ""
+        if c.get("visual_card"):
+            media = sample_card("toc-still")
+        else:
+            fit = " contain-shot" if c.get("visual_fit") == "contain" else ""
+            media = f'<img class="toc-still{fit}" src="/assets/shots/{c["visual"]}" alt="{attr(c["visual_alt"])}" width="1440" height="900">'
         rows.append(
-            f"""<li><a href="/capabilities/{c["id"]}"><span class="num">{c["num"]}</span><span><strong>{c["title"]}</strong><p>{c["gloss"]}</p></span><img class="toc-still{fit}" src="/assets/shots/{c["visual"]}" alt="{attr(c["visual_alt"])}" width="1440" height="900"></a></li>"""
+            f"""<li><a href="/capabilities/{c["id"]}"><span class="num">{c["num"]}</span><span><strong>{c["title"]}</strong><p>{c["gloss"]}</p></span>{media}</a></li>"""
         )
     return '<ol class="toc">' + "".join(rows) + "</ol>"
 
@@ -1105,8 +1141,11 @@ def render_capabilities():
         seen = ""
         if seen_links:
             seen = '<p class="seen">In the work: ' + ", ".join(seen_links) + ".</p>"
-        thumb_fit = " contain-shot" if c.get("visual_fit") == "contain" else ""
-        visual = f'<a href="/capabilities/{c["id"]}"><img class="offer-thumb{thumb_fit}" src="/assets/shots/{c["visual"]}" alt="{attr(c["visual_alt"])}" width="1440" height="900"></a>'
+        if c.get("visual_card"):
+            visual = f'<a href="/capabilities/{c["id"]}">{sample_card("offer-thumb")}</a>'
+        else:
+            thumb_fit = " contain-shot" if c.get("visual_fit") == "contain" else ""
+            visual = f'<a href="/capabilities/{c["id"]}"><img class="offer-thumb{thumb_fit}" src="/assets/shots/{c["visual"]}" alt="{attr(c["visual_alt"])}" width="1440" height="900"></a>'
         rows.append(
             f"""
       <section class="ledger" id="{c["id"]}">
@@ -1148,17 +1187,20 @@ def render_capability(c):
     seen = ""
     if seen_links:
         seen = "<p>In the work: " + ", ".join(seen_links) + ".</p>"
-    shots = c.get("visuals") or [(c["visual"], c["visual_alt"])]
-    figures = []
-    for item in shots:
-        src, alt = item[0], item[1]
-        fit = item[2] if len(item) > 2 else ""
-        if fit == "contain" or "terrain" in src:
-            figures.append(f'<img class="offer-still offer-contain" src="/assets/shots/{src}" alt="{attr(alt)}" width="1800" height="1271">')
-        elif fit == "hero":
-            figures.append(f'<img class="offer-hero" src="/assets/shots/{src}" alt="{attr(alt)}" width="1440" height="760">')
-        else:
-            figures.append(f'<img class="offer-still" src="/assets/shots/{src}" alt="{attr(alt)}" width="1440" height="900">')
+    if c.get("visual_card"):
+        figures = [sample_card("offer-still")]
+    else:
+        shots = c.get("visuals") or [(c["visual"], c["visual_alt"])]
+        figures = []
+        for item in shots:
+            src, alt = item[0], item[1]
+            fit = item[2] if len(item) > 2 else ""
+            if fit == "contain" or "terrain" in src:
+                figures.append(f'<img class="offer-still offer-contain" src="/assets/shots/{src}" alt="{attr(alt)}" width="1800" height="1271">')
+            elif fit == "hero":
+                figures.append(f'<img class="offer-hero" src="/assets/shots/{src}" alt="{attr(alt)}" width="1440" height="760">')
+            else:
+                figures.append(f'<img class="offer-still" src="/assets/shots/{src}" alt="{attr(alt)}" width="1440" height="900">')
     rest = f"""
     <div class="wrap offer-pitch">
       {''.join(figures)}
@@ -1305,6 +1347,7 @@ def redirect_page(target, title):
 </head>
 <body>
   <p><a href="{target}">{title.split(' | ')[0]}</a></p>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
 """
