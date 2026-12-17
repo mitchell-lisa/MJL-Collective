@@ -15,7 +15,7 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://mjlcollective.com"
-V = "20261217f"
+V = "20261217g"
 LOCK = "/assets/lockup-ink.svg?v=m11"
 EMAIL = "mitchell@mjlcollective.com"
 
@@ -75,9 +75,9 @@ WORK = [
         "name": "Ashley, Sweet Southern Prep",
         "summary": "Brand partnership sourcing, management, and strategic commercial opportunities.",
         "client": "Ashley, of Sweet Southern Prep.",
-        "opportunity": "Partnership sourcing, management, and strategic commercial opportunities.",
-        "involvement": "We source brand partnerships, manage those relationships, and develop strategic commercial opportunities.",
-        "holds": "The work is partnership sourcing, management, and strategic commercial opportunities. Her site, sweetsouthernprep.com, is the public home of the brand.",
+        "opportunity": "",
+        "involvement": "",
+        "holds": "Her site, sweetsouthernprep.com, is the public home of the brand.",
         "url": "https://sweetsouthernprep.com/",
         "url_label": "See the site",
         "still": "ashley-home-d-1800.webp",
@@ -93,9 +93,9 @@ WORK = [
         "name": "Dr. Jenn Simmons",
         "summary": "Brand redevelopment and product packaging.",
         "client": "Dr. Jenn Simmons.",
-        "opportunity": "Brand redevelopment and product packaging for Dr. Jenn Simmons.",
-        "involvement": "Brand redevelopment and product packaging.",
-        "holds": "Brand redevelopment and product packaging.",
+        "opportunity": "",
+        "involvement": "",
+        "holds": "",
         "still_fit": "portrait",
         "url": "https://www.perfeqtionimaging.com/",
         "url_label": "See PerfeQTion Imaging",
@@ -112,8 +112,8 @@ WORK = [
         "name": "PerfeQTion Imaging",
         "summary": "Brand redevelopment and product packaging.",
         "client": "PerfeQTion Imaging.",
-        "opportunity": "Brand redevelopment and product packaging for PerfeQTion Imaging.",
-        "involvement": "Brand redevelopment and product packaging.",
+        "opportunity": "",
+        "involvement": "",
         "holds": "The homepage and the Terrain Test box. The homepage carries the PerfeQTion name and the portrait of Dr. Jenn Simmons.",
         "url": "https://www.perfeqtionimaging.com/",
         "url_label": "See the site",
@@ -139,8 +139,8 @@ CAPABILITIES = [
         "also": ["websites", "commerce"],
         "visual": "annie-work-d-1800.webp",
         "visual_alt": "The ABC Styling lookbook",
-        "gloss": "Sites, stores, and the platforms a business runs on.",
-        "items": "Website design and development. Online stores. Custom digital platforms. Website management and optimization.",
+        "gloss": "For the site, the store, and the platform a business runs on.",
+        "items": "We design and develop websites, build online stores, and make custom digital platforms. We also manage and optimize the site once it is up.",
         "seen": ["annie-culbertson", "denise-mercedes"],
     },
     {
@@ -151,8 +151,8 @@ CAPABILITIES = [
         "also": [],
         "visual": "miranda-email-d-1800.webp?v=20261103",
         "visual_alt": "Miranda Parker\u2019s weekly email",
-        "gloss": "Newsletters, campaigns, and the audience around them.",
-        "items": "Newsletter strategy and management. Email campaigns. Shoppable newsletters. Audience development. Marketing automation.",
+        "gloss": "For the newsletter, the campaigns, and the audience around them.",
+        "items": "We handle newsletter strategy and management, email campaigns, and shoppable newsletters, along with audience development and marketing automation.",
         "seen": ["denise-mercedes", "miranda-parker"],
     },
     {
@@ -168,8 +168,8 @@ CAPABILITIES = [
             ("perfeqtion-newest-hero-d-1800.webp", "The newest PerfeQTion Imaging homepage", "hero"),
             ("terrain-test-new-version.png", "The Terrain Test box", "contain"),
         ],
-        "gloss": "Identity, art direction, packaging, and guidelines.",
-        "items": "Brand strategy. Visual identity. Art direction. Product packaging. Brand guidelines. Creative development.",
+        "gloss": "For the identity, the art direction, the packaging, and the guidelines.",
+        "items": "Come for brand strategy, visual identity, and art direction, and for product packaging, brand guidelines, and creative development.",
         "seen": ["jenn-simmons", "perfeqtion-imaging"],
     },
     {
@@ -180,8 +180,8 @@ CAPABILITIES = [
         "also": ["affiliate"],
         "visual": "ashley-home-d-1800.webp",
         "visual_alt": "The Sweet Southern Prep home page",
-        "gloss": "Partnerships, sponsorships, and commercial opportunities.",
-        "items": "Brand partnership sourcing. Partnership management. Sponsorship opportunities. Creator monetization. Affiliate commerce. Strategic collaborations.",
+        "gloss": "For partnerships, sponsorships, and commercial opportunities.",
+        "items": "We source brand partnerships and manage them. The same practice covers sponsorship opportunities, creator monetization, affiliate commerce, and strategic collaborations.",
         "seen": ["sweet-southern-prep"],
     },
     {
@@ -192,8 +192,8 @@ CAPABILITIES = [
         "also": [],
         "visual": "portal-thread-d-1800.webp?v=20261015w",
         "visual_alt": "An edit thread in the client portal",
-        "gloss": "Systems, workflows, and the software behind the operation.",
-        "items": "Custom AI workflows. Business process automation. Internal operating systems. Custom software and integrations. Operational infrastructure.",
+        "gloss": "For the systems, the workflows, and the software behind the operation.",
+        "items": "We build custom AI workflows, automate business processes, and set up internal operating systems. That includes custom software, integrations, and the operational infrastructure.",
         "seen": [],
     },
     {
@@ -204,23 +204,23 @@ CAPABILITIES = [
         "also": [],
         "visual": "denise-home-d-1800.webp",
         "visual_alt": "The Denise Mercedes home page",
-        "gloss": "Reporting on the site, the audience, and the campaigns.",
-        "items": "Website analytics. Audience insights. Campaign performance. Custom reporting. Revenue and conversion optimization.",
+        "gloss": "For reporting on the site, the audience, and the campaigns.",
+        "items": "The reporting covers website analytics, audience insights, and campaign performance, plus custom reporting and revenue and conversion optimization.",
         "seen": [],
     },
 ]
 
 # Published clients already on the live site, outside the selected studies.
 ALSO = [
-    ("Marie McCool", "https://mariemccool.com", "The career, on the site."),
-    ("Aspen", "https://www.aspen-music.com", "Music, on the site."),
-    ("Arden Collective", "https://ardencollective.co", "A management practice, on the site."),
+    ("Marie McCool", "https://mariemccool.com", "Looks, the game, and partnerships."),
+    ("Aspen", "https://www.aspen-music.com", "Miami based DJ and producer."),
+    ("Arden Collective", "https://ardencollective.co", "Boutique talent management for social media creators."),
     ("Loftus Construction", "https://loftus-direction-b-dark.vercel.app", "A preview of the site."),
     ("Lewiston Design & Build", "https://lewistondesignbuild.com", "Custom homes, with the projects on the page."),
-    ("Simo\u2019s Barbering", "https://www.simosbarbering.com", "A barbershop."),
-    ("George Gravenstine Agency", "https://georgeinsurance.agency", "An insurance agency."),
-    ("BlueThreadz", "https://www.bluethreadz.com", "Embroidery and printing."),
-    ("Dorothy\u2019s Flower Shop", "https://www.dorothysflower.shop", "A flower shop."),
+    ("Simo\u2019s Barbering", "https://www.simosbarbering.com", "The menu, and a way to book a chair."),
+    ("George Gravenstine Agency", "https://georgeinsurance.agency", "Auto, home, and business insurance."),
+    ("BlueThreadz", "https://www.bluethreadz.com", "Embroidery, screen print, and custom apparel."),
+    ("Dorothy\u2019s Flower Shop", "https://www.dorothysflower.shop", ""),
 ]
 
 LOGOS = [
@@ -810,18 +810,18 @@ WORK_GRID = [
     ("annie", "Annie Culbertson", "/work/annie-culbertson", False, "annie-work-d-1800.webp", "The ABC Styling lookbook", "Digital experience and website development.", None),
     ("denise", "Denise Mercedes", "/work/denise-mercedes", False, "denise-home-d-1800.webp", "The Denise Mercedes home page", "Digital experience, website development, and weekly email.", None),
     ("miranda", "Miranda Parker", "/work/miranda-parker", False, "miranda-email-d-1800.webp?v=20261103", "Miranda Parker\u2019s weekly email", "A weekly shoppable email.", "weekly"),
-    ("ashley", "Ashley", "/work/sweet-southern-prep", False, "ashley-home-d-1800.webp", "The Sweet Southern Prep home page", "Sweet Southern Prep", None),
+    ("ashley", "Ashley", "/work/sweet-southern-prep", False, "ashley-home-d-1800.webp", "The Sweet Southern Prep home page", "", None),
     ("jenn", "Dr. Jenn Simmons", "/work/jenn-simmons", False, "jenn-portrait-tile-d-1800.webp", "Dr. Jenn Simmons", "Brand redevelopment and product packaging.", None),
     ("perfeqtion", "PerfeQTion Imaging", "/work/perfeqtion-imaging", False, "perfeqtion-newest-hero-d-1800.webp", "The newest PerfeQTion Imaging homepage", "Brand redevelopment and product packaging.", None),
     ("loftus", "Loftus Construction", "https://loftus-direction-b-dark.vercel.app", True, "loftus-live-d-1800.webp", "The Loftus Construction site", "Heavy civil work, on the site.", None),
-    ("marie", "Marie McCool", "https://mariemccool.com", True, "marie-home-d-1800.webp", "The Marie McCool home page", "The career, on the site.", None),
-    ("aspen", "Aspen", "https://www.aspen-music.com", True, "aspen-home-d-1800.webp?v=20261116", "The Aspen home page", "Music, on the site.", None),
-    ("arden", "Arden Collective", "https://ardencollective.co", True, "arden-home-d-1800.webp", "The Arden Collective home page", "A management practice, on the site.", None),
+    ("marie", "Marie McCool", "https://mariemccool.com", True, "marie-home-d-1800.webp", "The Marie McCool home page", "Looks, the game, and partnerships.", None),
+    ("aspen", "Aspen", "https://www.aspen-music.com", True, "aspen-home-d-1800.webp?v=20261116", "The Aspen home page", "Miami based DJ and producer.", None),
+    ("arden", "Arden Collective", "https://ardencollective.co", True, "arden-home-d-1800.webp", "The Arden Collective home page", "Boutique talent management for social media creators.", None),
     ("lewiston", "Lewiston Design & Build", "https://lewistondesignbuild.com", True, "lewiston-projects-d-1800.webp", "The Lewiston projects page", "Custom homes, with the projects on the page.", None),
-    ("simos", "Simo\u2019s Barbering", "https://www.simosbarbering.com", True, "simos-top-d-1800.webp", "The Simo\u2019s site", "A barbershop.", None),
-    ("george", "George Gravenstine Agency", "https://georgeinsurance.agency", True, "george-home-d-1800.webp", "The George Gravenstine home page", "An insurance agency.", None),
-    ("blue", "BlueThreadz", "https://www.bluethreadz.com", True, "bluethreadz-home-d-1800.webp", "The BlueThreadz home page", "Embroidery and printing.", None),
-    ("dorothy", "Dorothy\u2019s Flower Shop", "https://www.dorothysflower.shop", True, "dorothy-home-d-1800.webp", "The Dorothy\u2019s Flower Shop home page", "A flower shop.", None),
+    ("simos", "Simo\u2019s Barbering", "https://www.simosbarbering.com", True, "simos-top-d-1800.webp", "The Simo\u2019s site", "The menu, and a way to book a chair.", None),
+    ("george", "George Gravenstine Agency", "https://georgeinsurance.agency", True, "george-home-d-1800.webp", "The George Gravenstine home page", "Auto, home, and business insurance.", None),
+    ("blue", "BlueThreadz", "https://www.bluethreadz.com", True, "bluethreadz-home-d-1800.webp", "The BlueThreadz home page", "Embroidery, screen print, and custom apparel.", None),
+    ("dorothy", "Dorothy\u2019s Flower Shop", "https://www.dorothysflower.shop", True, "dorothy-home-d-1800.webp", "The Dorothy\u2019s Flower Shop home page", "", None),
 ]
 
 
@@ -835,7 +835,8 @@ def client_card(row, eager=False):
         media = f'<img class="{fit.strip()}" src="/assets/shots/{image}" alt="{attr(alt)}" width="1440" height="900" loading="{loading}" decoding="async">' if fit else f'<img src="/assets/shots/{image}" alt="{attr(alt)}" width="1440" height="900" loading="{loading}" decoding="async">'
     else:
         media = f'<span class="type-tile">{esc(name)}</span>'
-    return f'<a class="client" href="{href}"{extra}{idattr}>{media}<span><strong>{esc(name)}</strong> {esc(line)}</span></a>'
+    caption = f" {esc(line)}" if line else ""
+    return f'<a class="client" href="{href}"{extra}{idattr}>{media}<span><strong>{esc(name)}</strong>{caption}</span></a>'
 
 
 def grid_for(keys, label):
@@ -857,7 +858,7 @@ def render_work():
     <section class="page-hero">
       <div class="wrap">
         <h1>The work</h1>
-        <p class="identity">{IDENTITY} The portfolio is the relationships, and the infrastructure behind them.</p>
+        <p class="identity">The portfolio is the relationships, and the infrastructure behind them.</p>
       </div>
     </section>
     {work_grid()}
@@ -888,7 +889,7 @@ def render_businesses():
     <div class="wrap pitch-actions">
       <div class="actions">
         <a class="btn" href="/contact">Start a project</a>
-        <a class="link" href="/contact">What it costs</a>
+        <a class="link" href="/contact#cost">Before anyone signs</a>
       </div>
     </div>
     {grid_for(["arden", "loftus", "lewiston", "simos", "blue", "dorothy"], "Business work")}
@@ -1049,6 +1050,23 @@ def render_case(w, index, items):
     art_col = f"<div>{art}</div>" if art else ""
     layout = "case-layout" if art else "case-layout solo"
     extra_block = f'<div class="wrap">{extra}</div>' if extra else ""
+
+    def fact(label, text):
+        if not text:
+            return ""
+        return f"""
+          <div>
+            <dt>{label}</dt>
+            <dd>{text}</dd>
+          </div>"""
+
+    facts = (
+        fact("The client", w["client"])
+        + fact("The opportunity", w.get("opportunity") or "")
+        + fact("Our involvement", w.get("involvement") or "")
+        + fact("Disciplines", discipline_links(w["disciplines"]))
+        + fact("What it holds", w.get("holds") or "")
+    )
     body = f"""
   <main id="main">
     <section class="page-hero case-hero">
@@ -1060,27 +1078,7 @@ def render_case(w, index, items):
     <div class="wrap {layout}">
       {art_col}
       <div>
-        <dl class="facts">
-          <div>
-            <dt>The client</dt>
-            <dd>{w["client"]}</dd>
-          </div>
-          <div>
-            <dt>The opportunity</dt>
-            <dd>{w["opportunity"]}</dd>
-          </div>
-          <div>
-            <dt>Our involvement</dt>
-            <dd>{w["involvement"]}</dd>
-          </div>
-          <div>
-            <dt>Disciplines</dt>
-            <dd>{discipline_links(w["disciplines"])}</dd>
-          </div>
-          <div>
-            <dt>What it holds</dt>
-            <dd>{w["holds"]}</dd>
-          </div>
+        <dl class="facts">{facts}
         </dl>
         {external}
         {trail_html}
@@ -1129,7 +1127,7 @@ def render_capabilities():
     <section class="page-hero">
       <div class="wrap">
         <h1>Capabilities</h1>
-        <p class="identity">{IDENTITY} These six disciplines are one practice. A client may need one of them, or several at once.</p>
+        <p class="identity">These six disciplines are one practice. A client may need one of them, or several at once.</p>
       </div>
     </section>
     <div class="wrap">
@@ -1187,13 +1185,13 @@ def render_capability(c):
 
 def render_about():
     title = "About Mitchell Lisa | MJL Collective"
-    desc = "Mitchell Lisa runs MJL Collective, a digital and brand studio for creators, founders, and ambitious businesses."
+    desc = "Mitchell Lisa runs the studio."
     body = f"""
   <main id="main">
     <section class="page-hero">
       <div class="wrap">
         <h1>Mitchell Lisa</h1>
-        <p class="identity">Mitchell Lisa runs MJL Collective, a digital and brand studio for creators, founders, and ambitious businesses.</p>
+        <p class="identity">Mitchell Lisa runs the studio.</p>
       </div>
     </section>
     <section class="founder-body">
@@ -1223,7 +1221,7 @@ def render_contact():
     <section class="page-hero">
       <div class="wrap">
         <h1>Work with us</h1>
-        <p class="identity">{IDENTITY} Tell us what the business needs. We will say what it needs, and what it costs, before anyone signs anything.</p>
+        <p class="identity" id="cost">Tell us what the business needs. We will say what it needs, and what it costs, before anyone signs anything.</p>
       </div>
     </section>
     <section class="meet on-light">
@@ -1273,7 +1271,7 @@ def render_404():
     <section class="page-hero">
       <div class="wrap">
         <h1>This page is not here.</h1>
-        <p class="identity">MJL Collective is a digital and brand studio for creators, founders, and ambitious businesses.</p>
+        <p class="identity">The page you asked for is not on this site.</p>
         <div class="actions">
           <a class="btn" href="/">Back home</a>
           <a class="link" href="/work">Explore Our Work</a>
