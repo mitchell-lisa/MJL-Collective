@@ -265,6 +265,7 @@
   var sent = form.querySelector(".cf-sent");
   var grid = form.querySelector(".cf-grid");
   var foot = form.querySelector(".cf-foot");
+  var label = button.textContent;
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!form.reportValidity()) return;
@@ -274,7 +275,7 @@
     fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
       .then(function (r) { if (!r.ok) throw new Error("send failed"); grid.hidden = true; foot.hidden = true; sent.hidden = false; form.reset(); })
       .catch(function () { note.hidden = false; })
-      .then(function () { button.disabled = false; button.textContent = "Send message"; });
+      .then(function () { button.disabled = false; button.textContent = label; });
   });
 })();
 

@@ -46,8 +46,8 @@ branch create preview deployments.
 
 ## Pages
 
-- `/` home, `/work`, `/capabilities`, `/about`, `/contact`, case studies under `/work/<slug>`, `/privacy`, `/terms`, and `404.html`.
-- `/services` redirects to `/capabilities`. `/partners` redirects to `/work`. `/businesses`, `/creators`, `/athletes`, and `/musicians` are audience pitches.
+- `/` home, `/work`, `/services`, `/about`, `/contact`, case studies under `/work/<slug>`, service pages under `/services/<id>`, `/privacy`, `/terms`, and `404.html`.
+- `/capabilities` and `/capabilities/*` redirect to `/services` and `/services/*`. `/partners` redirects to `/work`. `/businesses`, `/creators`, `/athletes`, and `/musicians` are audience pitches.
 - `/clients` is rewritten to the client portal app (`vercel.json`). Don't remove that rewrite.
 - The homepage logo row is the same set of real client marks. Selected studies are Annie Culbertson, Denise Mercedes, Miranda Parker, and Ashley of Sweet Southern Prep, in that order. Dr. Jenn Simmons and PerfeQTion Imaging stay under Upcoming, with no images, until the work is approved for public release.
 

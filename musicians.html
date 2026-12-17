@@ -26,7 +26,7 @@
   <link rel="preload" href="/assets/fonts/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/SourceSerif4-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261217i">
+  <link rel="stylesheet" href="/assets/site.css?v=20261217j">
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -37,19 +37,19 @@
         <ul>
           <li><a href="/work">Work</a></li>
           <li class="has-sub">
-            <a href="/capabilities" aria-haspopup="true" aria-expanded="false">Capabilities</a>
-            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="nav-cap-sub" aria-label="Capability sections"></button>
-            <ul class="sub" id="nav-cap-sub">
-              <li><a href="/capabilities">All capabilities</a></li><li><a href="/capabilities/digital">Digital experiences</a></li><li><a href="/capabilities/email">Email and audience</a></li><li><a href="/capabilities/brand">Brand and creative</a></li><li><a href="/capabilities/partnerships">Partnerships and commerce</a></li><li><a href="/capabilities/intelligence">Intelligence and automation</a></li><li><a href="/capabilities/analytics">Analytics and performance</a></li>
+            <a href="/services" aria-haspopup="true" aria-expanded="false">Services</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="nav-svc-sub" aria-label="Service sections"></button>
+            <ul class="sub" id="nav-svc-sub">
+              <li><a href="/services">All services</a></li><li><a href="/services/digital">Digital experiences</a></li><li><a href="/services/email">Email and audience</a></li><li><a href="/services/brand">Brand and creative</a></li><li><a href="/services/partnerships">Partnerships and commerce</a></li><li><a href="/services/intelligence">Intelligence and automation</a></li><li><a href="/services/analytics">Analytics and performance</a></li>
             </ul>
           </li>
           <li><a href="/about">About</a></li>
           <li><a href="/contact">Contact</a></li>
-          <li class="sep"><a href="/clients">Client login</a></li>
+          <li class="sep"><a href="/clients">Client Portal</a></li>
         </ul>
       </nav>
       <div class="tools">
-        <a class="login" href="/clients">Client login</a>
+        <a class="login" href="/clients">Client Portal</a>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer">Menu</button>
       </div>
     </div>
@@ -59,16 +59,16 @@
       <li><a href="/work">Work</a></li>
       <li class="has-sub">
         <div class="drawer-row">
-          <a href="/capabilities">Capabilities</a>
-          <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="drawer-cap-sub" aria-label="Capability sections"></button>
+          <a href="/services">Services</a>
+          <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="drawer-svc-sub" aria-label="Service sections"></button>
         </div>
-        <ul class="sub" id="drawer-cap-sub" hidden>
-          <li><a href="/capabilities">All capabilities</a></li><li><a href="/capabilities/digital">Digital experiences</a></li><li><a href="/capabilities/email">Email and audience</a></li><li><a href="/capabilities/brand">Brand and creative</a></li><li><a href="/capabilities/partnerships">Partnerships and commerce</a></li><li><a href="/capabilities/intelligence">Intelligence and automation</a></li><li><a href="/capabilities/analytics">Analytics and performance</a></li>
+        <ul class="sub" id="drawer-svc-sub" hidden>
+          <li><a href="/services">All services</a></li><li><a href="/services/digital">Digital experiences</a></li><li><a href="/services/email">Email and audience</a></li><li><a href="/services/brand">Brand and creative</a></li><li><a href="/services/partnerships">Partnerships and commerce</a></li><li><a href="/services/intelligence">Intelligence and automation</a></li><li><a href="/services/analytics">Analytics and performance</a></li>
         </ul>
       </li>
       <li><a href="/about">About</a></li>
       <li><a href="/contact">Contact</a></li>
-      <li><a href="/clients">Client login</a></li>
+      <li><a href="/clients">Client Portal</a></li>
     </ul>
     <p class="mail">Or email us at <a href="mailto:mitchell@mjlcollective.com">mitchell@mjlcollective.com</a></p>
   </nav>
@@ -83,17 +83,22 @@
     </section>
     
     <div class="wrap pitch-actions">
-      <a class="btn" href="/contact">Start your site</a>
+      <a class="btn" href="/contact">Start a Project</a>
     </div>
-    <section class="client-grid wrap" aria-label="Musician work"><a class="client" href="https://www.aspen-music.com" target="_blank" rel="noopener"><img src="/assets/shots/aspen-home-d-1800.webp?v=20261116" alt="The Aspen home page" width="1440" height="900" loading="eager" decoding="async"><span><strong>Aspen</strong> Miami based DJ and producer.</span></a></section>
+    <div class="folio wrap" aria-label="Musician work"><a class="client landscape" href="https://www.aspen-music.com" target="_blank" rel="noopener"><img class="" src="/assets/shots/aspen-home-d-1800.webp?v=20261116" alt="The Aspen home page" width="1440" height="900" loading="eager" decoding="async"><span class="client-meta"><strong>Aspen</strong><span class="client-line">A site for a Miami based DJ and producer.</span></span></a></div>
     <div class="wrap more-work"><a class="link" href="/work">See all the work</a></div>
     
     <section class="portal-feature" aria-labelledby="portal-h">
       <div class="wrap portal-in">
         <div class="room-words">
-          <h2 id="portal-h">Your own client portal.</h2>
-          <p>Send a change in a sentence. We reply in the same thread.</p>
-          <a class="link" href="/clients">Client login</a>
+          <p class="eyebrow">Client Portal</p>
+          <h2 id="portal-h">Your Brand. Your Projects. One Place.</h2>
+          <p>Current clients use the portal to write the studio directly, request a website or content update, and see the requests already open. Replies stay in that thread, and you can choose an email or a text when the studio responds.</p>
+          <p class="portal-note">The portal is for current clients. It keeps the work in one place. New work starts with a conversation.</p>
+          <div class="actions">
+            <a class="btn" href="/contact">Start a Project</a>
+            <a class="btn ghost" href="/clients">Client Portal</a>
+          </div>
         </div>
         <div class="room-art has-p"><a class="plate d focus" href="/clients"><picture><source type="image/avif" srcset="/assets/shots/portal-thread-d-1200.avif?v=20261015w 1200w, /assets/shots/portal-thread-d-1800.avif?v=20261015w 1800w, /assets/shots/portal-thread-d-2880.avif?v=20261015w 2880w" sizes="(min-width: 901px) min(60vw, 1000px), 100vw"><img src="/assets/shots/portal-thread-d-1800.webp?v=20261015w" srcset="/assets/shots/portal-thread-d-1200.webp?v=20261015w 1200w, /assets/shots/portal-thread-d-1800.webp?v=20261015w 1800w, /assets/shots/portal-thread-d-2880.webp?v=20261015w 2880w" sizes="(min-width: 901px) min(60vw, 1000px), 100vw" alt="An edit thread in the client portal: a request to change Saturday hours, and the reply that it is done" width="1440" height="900" loading="lazy" decoding="async"></picture></a><a class="plate p focus" href="/clients" tabindex="-1"><picture><source type="image/avif" srcset="/assets/shots/portal-alerts-p-360.avif?v=20261015w 360w, /assets/shots/portal-alerts-p-720.avif?v=20261015w 720w, /assets/shots/portal-alerts-p-1080.avif?v=20261015w 1080w" sizes="(min-width: 901px) 240px, calc(0.6 * (100vw - 2 * clamp(20px, 5vw, 72px)))"><img src="/assets/shots/portal-alerts-p-720.webp?v=20261015w" srcset="/assets/shots/portal-alerts-p-360.webp?v=20261015w 360w, /assets/shots/portal-alerts-p-720.webp?v=20261015w 720w, /assets/shots/portal-alerts-p-1080.webp?v=20261015w 1080w" sizes="(min-width: 901px) 240px, calc(0.6 * (100vw - 2 * clamp(20px, 5vw, 72px)))" alt="Alert settings in the client portal on a phone: email and text when MJL replies" width="390" height="844" loading="lazy" decoding="async"></picture></a></div>
       </div>
@@ -129,16 +134,17 @@
   <footer class="foot">
     <div class="wrap">
       <div class="ask">
-        <h2>Tell us what the business needs.</h2>
+        <h2>Start a project.</h2>
         <div>
-          <a class="btn" href="/contact">Work With Us</a>
+          <p>Tell us what you need. We will write back.</p>
+          <a class="btn" href="/contact">Start a Project</a>
           <a class="mail" href="mailto:mitchell@mjlcollective.com">mitchell@mjlcollective.com</a>
         </div>
       </div>
       <a class="sign" href="/" aria-label="MJL Collective, home"><img src="/assets/lockup-ink.svg?v=m11" alt="MJL Collective" width="634" height="164" loading="lazy"></a>
       <div class="rows">
         <ul>
-          <li><a href="/work">Work</a></li><li><a href="/capabilities">Capabilities</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="/clients">Client login</a></li>
+          <li><a href="/services">Services</a></li><li><a href="/work">Work</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="/clients">Client Portal</a></li>
         </ul>
         <div class="legal">
           <span>MJL Collective LLC</span><span><a href="/privacy">Privacy</a></span><span><a href="/terms">Terms</a></span><span><a href="/cookies">Cookies</a></span><span><a href="/accessibility">Accessibility</a></span><span><a href="/sms-alerts">SMS Alerts</a></span>
@@ -147,7 +153,7 @@
     </div>
   </footer>
 
-  <script src="/assets/site.js?v=20261217i"></script>
+  <script src="/assets/site.js?v=20261217j"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

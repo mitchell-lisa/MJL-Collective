@@ -30,8 +30,18 @@
       "permanent": true
     },
     {
-      "source": "/services",
-      "destination": "/capabilities",
+      "source": "/capabilities",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/capabilities/",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/capabilities/:path*",
+      "destination": "/services/:path*",
       "permanent": true
     },
     {

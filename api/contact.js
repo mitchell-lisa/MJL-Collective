@@ -173,6 +173,8 @@ module.exports = async function handler(req, res) {
   const business = field("business", 200);
   const email = field("email", 200);
   const phone = field("phone", 60);
+  const website = field("website", 300);
+  const service = field("service", 200);
   const message = field("message", 4000);
 
   if (!name || !email || !message || !EMAIL_RE.test(email)) {
@@ -189,7 +191,7 @@ module.exports = async function handler(req, res) {
   const send = (payload) => resend(key, payload);
 
   // 1. The notification to Mitchell.
-  const rows = [["Name", name], ["Business", business], ["Email", email], ["Phone", phone]]
+  const rows = [["Name", name], ["Business", business], ["Email", email], ["Phone", phone], ["Website", website], ["Service", service]]
     .filter(([, v]) => v)
     .map(([k, v]) => `<tr>
 <td style="padding:7px 16px 7px 0;font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:0.18em;color:#888b88;vertical-align:top;white-space:nowrap;">${k.toUpperCase()}</td>
@@ -210,6 +212,8 @@ module.exports = async function handler(req, res) {
     business && `Business: ${business}`,
     `Email: ${email}`,
     phone && `Phone: ${phone}`,
+    website && `Website: ${website}`,
+    service && `Service: ${service}`,
     "",
     message,
     "",
