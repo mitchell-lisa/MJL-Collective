@@ -15,7 +15,7 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://mjlcollective.com"
-V = "20261217d"
+V = "20261217e"
 LOCK = "/assets/lockup-ink.svg?v=m11"
 EMAIL = "mitchell@mjlcollective.com"
 
@@ -213,7 +213,7 @@ ALSO = [
     ("Aspen", "https://www.aspen-music.com", "Music, on the site."),
     ("Arden Collective", "https://ardencollective.co", "A management practice, on the site."),
     ("Loftus Construction", "https://loftus-direction-b-dark.vercel.app", "A preview of the site."),
-    ("Lewiston Design &amp; Build", "https://lewistondesignbuild.com", "Custom homes, with the projects on the page."),
+    ("Lewiston Design & Build", "https://lewistondesignbuild.com", "Custom homes, with the projects on the page."),
     ("Simo\u2019s Barbering", "https://www.simosbarbering.com", "A barbershop."),
     ("George Gravenstine Agency", "https://georgeinsurance.agency", "An insurance agency."),
     ("BlueThreadz", "https://www.bluethreadz.com", "Embroidery and printing."),
@@ -228,7 +228,7 @@ LOGOS = [
     ("https://www.aspen-music.com", "/assets/logos/aspen.webp?v=20261116", 1400, 228, "wide", "Aspen", True),
     ("https://ardencollective.co", "/assets/logos/arden-seal-small.svg", 827, 985, "stack", "Arden Collective", True),
     ("https://loftus-direction-b-dark.vercel.app", "/assets/logos/loftus.webp?v=20261010", 1219, 305, "wide", "Loftus Construction", True),
-    ("https://lewistondesignbuild.com", "/assets/logos/lewiston.webp?v=20261010", 520, 520, "stack", "Lewiston Design &amp; Build", True),
+    ("https://lewistondesignbuild.com", "/assets/logos/lewiston.webp?v=20261010", 520, 520, "stack", "Lewiston Design & Build", True),
     ("https://www.simosbarbering.com", "/assets/logos/simos.webp?v=20261010", 1046, 571, "wide", "Simo\u2019s Barbering", True),
     ("https://georgeinsurance.agency", "/assets/logos/george.webp?v=20261010", 799, 409, "wide", "George Gravenstine Insurance Agency", True),
     ("https://www.bluethreadz.com", "/assets/logos/bluethreadz.webp?v=20261010", 1024, 156, "wide", "BlueThreadz", True),
@@ -286,13 +286,12 @@ def cap_by_id(cid):
     raise KeyError(cid)
 
 
+def esc(s):
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
 def attr(s):
-    return (
-        s.replace("&", "&amp;")
-        .replace('"', "&quot;")
-        .replace("<", "&lt;")
-        .replace(">", "&gt;")
-    )
+    return esc(s).replace('"', "&quot;")
 
 
 def srcset(stem, widths, ext, q):
@@ -510,7 +509,7 @@ def discipline_links(ids):
     parts = []
     for cid in ids:
         c = cap_by_id(cid)
-        parts.append(f'<a class="inline" href="/capabilities#{c["id"]}">{c["title"]}</a>')
+        parts.append(f'<a class="inline" href="/capabilities/{c["id"]}">{c["title"]}</a>')
     if len(parts) == 1:
         return parts[0]
     if len(parts) == 2:
@@ -572,7 +571,7 @@ def toc():
     rows = []
     for c in CAPABILITIES:
         rows.append(
-            f"""<li><a href="/capabilities#{c["id"]}"><span class="num">{c["num"]}</span><span><strong>{c["title"]}</strong><p>{c["gloss"]}</p></span></a></li>"""
+            f"""<li><a href="/capabilities/{c["id"]}"><span class="num">{c["num"]}</span><span><strong>{c["title"]}</strong><p>{c["gloss"]}</p></span></a></li>"""
         )
     return '<ol class="toc">' + "".join(rows) + "</ol>"
 
@@ -684,7 +683,7 @@ def also_block():
     items = []
     for name, href, note in ALSO:
         items.append(
-            f'<li><a href="{href}" target="_blank" rel="noopener"><strong>{name}</strong><span>{note}</span></a></li>'
+            f'<li><a href="{href}" target="_blank" rel="noopener"><strong>{esc(name)}</strong><span>{esc(note)}</span></a></li>'
         )
     return f"""
     <section class="band" aria-labelledby="also-h">
@@ -735,13 +734,13 @@ def render_home():
             "athletes",
             "/assets/hero/home-athletes-1600.webp?v=20261203h",
             "/assets/hero/home-athletes-800.webp?v=20261203h 720w, /assets/hero/home-athletes-1600.webp?v=20261203h 1200w",
-            720, 900, "Athletes",
+            720, 900, "Athletes", True,
         ),
         hero_panel(
             "musicians",
             "/assets/hero/home-musicians-1600.webp?v=20261210t",
             "/assets/hero/home-musicians-800.webp?v=20261210t 800w, /assets/hero/home-musicians-1600.webp?v=20261210t 1365w",
-            800, 1200, "Musicians",
+            800, 1200, "Musicians", True,
         ),
     ]
     body = f"""
@@ -754,11 +753,12 @@ def render_home():
         {''.join(panels)}
       </div>
     </section>
-    <section class="band home-lead">
+    <section class="band" id="how">
       <div class="wrap two">
-        <h2>A digital and brand studio.</h2>
+        <h2>How we work</h2>
         <div>
           <p>{LEDE}</p>
+          <p>{HOW}</p>
           <div class="actions">
             <a class="btn" href="/work">Explore Our Work</a>
             <a class="link" href="/contact">Work With Us</a>
@@ -766,7 +766,6 @@ def render_home():
         </div>
       </div>
     </section>
-    {how_block()}
     <section class="band" aria-labelledby="cap-h">
       <div class="wrap">
         <h2 id="cap-h">Capabilities</h2>
@@ -795,7 +794,7 @@ WORK_GRID = [
     ("marie", "Marie McCool", "https://mariemccool.com", True, "marie-home-d-1800.webp", "The Marie McCool home page", "The career, on the site.", None),
     ("aspen", "Aspen", "https://www.aspen-music.com", True, "aspen-home-d-1800.webp?v=20261116", "The Aspen home page", "Music, on the site.", None),
     ("arden", "Arden Collective", "https://ardencollective.co", True, "arden-home-d-1800.webp", "The Arden Collective home page", "A management practice, on the site.", None),
-    ("lewiston", "Lewiston Design &amp; Build", "https://lewistondesignbuild.com", True, "lewiston-projects-d-1800.webp", "The Lewiston projects page", "Custom homes, with the projects on the page.", None),
+    ("lewiston", "Lewiston Design & Build", "https://lewistondesignbuild.com", True, "lewiston-projects-d-1800.webp", "The Lewiston projects page", "Custom homes, with the projects on the page.", None),
     ("simos", "Simo\u2019s Barbering", "https://www.simosbarbering.com", True, "simos-top-d-1800.webp", "The Simo\u2019s site", "A barbershop.", None),
     ("george", "George Gravenstine Agency", "https://georgeinsurance.agency", True, "george-home-d-1800.webp", "The George Gravenstine home page", "An insurance agency.", None),
     ("blue", "BlueThreadz", "https://www.bluethreadz.com", True, "bluethreadz-home-d-1800.webp", "The BlueThreadz home page", "Embroidery and printing.", None),
@@ -811,8 +810,8 @@ def client_card(row, eager=False):
     if image:
         media = f'<img src="/assets/shots/{image}" alt="{attr(alt)}" width="1440" height="900" loading="{loading}" decoding="async">'
     else:
-        media = f'<span class="type-tile">{name}</span>'
-    return f'<a class="client" href="{href}"{extra}{idattr}>{media}<span><strong>{name}</strong> {line}</span></a>'
+        media = f'<span class="type-tile">{esc(name)}</span>'
+    return f'<a class="client" href="{href}"{extra}{idattr}>{media}<span><strong>{esc(name)}</strong> {esc(line)}</span></a>'
 
 
 def grid_for(keys, label):
@@ -852,7 +851,6 @@ def pitch_page(path, title, desc, kicker, headline, lede, body_rest, here="", su
         <p class="kicker">{kicker}</p>
         <h1>{headline}</h1>
         <p class="identity">{lede}</p>
-        <p>{IDENTITY}</p>
       </div>
     </section>
     {body_rest}
