@@ -15,7 +15,7 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://mjlcollective.com"
-V = "20261217c"
+V = "20261217d"
 LOCK = "/assets/lockup-ink.svg?v=m11"
 EMAIL = "mitchell@mjlcollective.com"
 
@@ -116,8 +116,10 @@ WORK = [
         "holds": "The brand is on display at perfeqtionimaging.com, including the portrait of Dr. Jenn Simmons and the PerfeQTion name.",
         "url": "https://www.perfeqtionimaging.com/",
         "url_label": "See the site",
-        "still": "perfeqtion-home-d-1800.webp",
-        "still_alt": "The PerfeQTion Imaging home page",
+        "still": "perfeqtion-newest-home-d-1800.webp",
+        "still_alt": "The newest PerfeQTion Imaging homepage",
+        "still2": "terrain-test-glass-hills-front.webp",
+        "still2_alt": "The Terrain Test box",
         "shots": None,
         "extra": None,
         "extra_note": "",
@@ -157,8 +159,12 @@ CAPABILITIES = [
         "title": "Brand and creative",
         "nav": "Brand and creative",
         "also": ["brand-identity"],
-        "visual": "perfeqtion-home-d-1800.webp",
-        "visual_alt": "The PerfeQTion Imaging home page",
+        "visual": "perfeqtion-newest-home-d-1800.webp",
+        "visual_alt": "The newest PerfeQTion Imaging homepage",
+        "visuals": [
+            ("perfeqtion-newest-home-d-1800.webp", "The newest PerfeQTion Imaging homepage"),
+            ("terrain-test-glass-hills-front.webp", "The Terrain Test box"),
+        ],
         "gloss": "Identity, art direction, packaging, and guidelines.",
         "items": "Brand strategy. Visual identity. Art direction. Product packaging. Brand guidelines. Creative development.",
         "seen": ["jenn-simmons", "perfeqtion-imaging"],
@@ -784,7 +790,7 @@ WORK_GRID = [
     ("miranda", "Miranda Parker", "/work/miranda-parker", False, "miranda-email-d-1800.webp?v=20261103", "Miranda Parker\u2019s weekly email", "A weekly shoppable email.", "weekly"),
     ("ashley", "Ashley", "/work/sweet-southern-prep", False, "ashley-home-d-1800.webp", "The Sweet Southern Prep home page", "Sweet Southern Prep", None),
     ("jenn", "Dr. Jenn Simmons", "/work/jenn-simmons", False, "jenn-portrait-d-1800.webp", "Dr. Jenn Simmons", "Brand redevelopment and product packaging.", None),
-    ("perfeqtion", "PerfeQTion Imaging", "/work/perfeqtion-imaging", False, "perfeqtion-home-d-1800.webp", "The PerfeQTion Imaging home page", "Brand redevelopment and product packaging.", None),
+    ("perfeqtion", "PerfeQTion Imaging", "/work/perfeqtion-imaging", False, "perfeqtion-newest-home-d-1800.webp", "The newest PerfeQTion Imaging homepage", "Brand redevelopment and product packaging.", None),
     ("loftus", "Loftus Construction", "https://loftus-direction-b-dark.vercel.app", True, "loftus-live-d-1800.webp", "The Loftus Construction site", "Heavy civil work, on the site.", None),
     ("marie", "Marie McCool", "https://mariemccool.com", True, "marie-home-d-1800.webp", "The Marie McCool home page", "The career, on the site.", None),
     ("aspen", "Aspen", "https://www.aspen-music.com", True, "aspen-home-d-1800.webp?v=20261116", "The Aspen home page", "Music, on the site.", None),
@@ -985,6 +991,8 @@ def render_case(w, index, items):
     art = ""
     if w.get("still"):
         art = f'<img class="offer-still" src="/assets/shots/{w["still"]}" alt="{attr(w.get("still_alt") or w["name"])}" width="1440" height="900">'
+        if w.get("still2"):
+            art += f'<img class="offer-still offer-contain" src="/assets/shots/{w["still2"]}" alt="{attr(w.get("still2_alt") or w["name"])}" width="1440" height="900">'
     elif w["shots"]:
         href = w["url"] or f"/work/{w['slug']}"
         art = plates(w["shots"], href, eager=True)
@@ -1114,9 +1122,14 @@ def render_capability(c):
     seen = ""
     if seen_links:
         seen = "<p>In the work: " + ", ".join(seen_links) + ".</p>"
+    shots = c.get("visuals") or [(c["visual"], c["visual_alt"])]
+    figures = []
+    for i, (src, alt) in enumerate(shots):
+        klass = "offer-still offer-contain" if i and "terrain" in src else "offer-still"
+        figures.append(f'<img class="{klass}" src="/assets/shots/{src}" alt="{attr(alt)}" width="1440" height="900">')
     rest = f"""
     <div class="wrap offer-pitch">
-      <img class="offer-still" src="/assets/shots/{c["visual"]}" alt="{attr(c["visual_alt"])}" width="1440" height="900">
+      {''.join(figures)}
       <p>{c["items"]}</p>
       {seen}
       <div class="actions">

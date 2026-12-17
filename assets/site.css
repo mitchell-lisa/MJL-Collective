@@ -847,6 +847,7 @@ figcaption strong { font: 400 21px/1.2 var(--display); color: var(--ink); margin
 }
 .offer-thumb { margin: 0 0 16px; }
 .offer-still { margin: 0 0 22px; }
+.offer-contain { object-fit: contain; object-position: center; background: #efece7; aspect-ratio: auto; height: auto; }
 .offer-pitch { max-width: 920px; padding-bottom: clamp(48px, 7vw, 96px); }
 .offer-pitch .actions { margin-top: 22px; }
 .nav .sub { min-width: 240px; }
