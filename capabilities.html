@@ -26,7 +26,7 @@
   <link rel="preload" href="/assets/fonts/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/SourceSerif4-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261217b">
+  <link rel="stylesheet" href="/assets/site.css?v=20261217c">
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -36,7 +36,13 @@
       <nav class="nav" aria-label="Main">
         <ul>
           <li><a href="/work">Work</a></li>
-          <li><a href="/capabilities" aria-current="page">Capabilities</a></li>
+          <li class="has-sub current-section">
+            <a href="/capabilities" aria-haspopup="true" aria-expanded="false" aria-current="page">Capabilities</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="nav-cap-sub" aria-label="Capability sections"></button>
+            <ul class="sub" id="nav-cap-sub">
+              <li><a href="/capabilities">All capabilities</a></li><li><a href="/capabilities/digital">Digital experiences</a></li><li><a href="/capabilities/email">Email and audience</a></li><li><a href="/capabilities/brand">Brand and creative</a></li><li><a href="/capabilities/partnerships">Partnerships and commerce</a></li><li><a href="/capabilities/intelligence">Intelligence and automation</a></li><li><a href="/capabilities/analytics">Analytics and performance</a></li>
+            </ul>
+          </li>
           <li><a href="/about">About</a></li>
           <li><a href="/contact">Contact</a></li>
           <li class="sep"><a href="/clients">Client login</a></li>
@@ -51,7 +57,15 @@
   <nav class="drawer" id="drawer" aria-label="Menu">
     <ul>
       <li><a href="/work">Work</a></li>
-      <li><a href="/capabilities" aria-current="page">Capabilities</a></li>
+      <li class="has-sub open">
+        <div class="drawer-row">
+          <a href="/capabilities" aria-current="page">Capabilities</a>
+          <button class="sub-toggle" type="button" aria-expanded="true" aria-controls="drawer-cap-sub" aria-label="Capability sections"></button>
+        </div>
+        <ul class="sub" id="drawer-cap-sub">
+          <li><a href="/capabilities">All capabilities</a></li><li><a href="/capabilities/digital">Digital experiences</a></li><li><a href="/capabilities/email">Email and audience</a></li><li><a href="/capabilities/brand">Brand and creative</a></li><li><a href="/capabilities/partnerships">Partnerships and commerce</a></li><li><a href="/capabilities/intelligence">Intelligence and automation</a></li><li><a href="/capabilities/analytics">Analytics and performance</a></li>
+        </ul>
+      </li>
       <li><a href="/about">About</a></li>
       <li><a href="/contact">Contact</a></li>
       <li><a href="/clients">Client login</a></li>
@@ -72,11 +86,11 @@
         <div>
           <span id="websites" class="jump"></span><span id="commerce" class="jump"></span>
           <p class="num">01</p>
-          <h2>Digital experiences</h2>
+          <h2><a class="inline" href="/capabilities/digital">Digital experiences</a></h2>
         </div>
         <div>
+          <a href="/capabilities/digital"><img class="offer-thumb" src="/assets/shots/annie-work-d-1800.webp" alt="The ABC Styling lookbook" width="1440" height="900"></a>
           <p class="body">Website design and development. Online stores. Custom digital platforms. Website management and optimization.</p>
-          
           <p class="seen">In the work: <a class="inline" href="/work/annie-culbertson">Annie Culbertson</a>, <a class="inline" href="/work/denise-mercedes">Denise Mercedes</a>.</p>
         </div>
       </section>
@@ -84,11 +98,11 @@
         <div>
           
           <p class="num">02</p>
-          <h2>Email and audience</h2>
+          <h2><a class="inline" href="/capabilities/email">Email and audience</a></h2>
         </div>
         <div>
+          <a href="/capabilities/email"><img class="offer-thumb" src="/assets/shots/miranda-email-d-1800.webp?v=20261103" alt="Miranda Parker’s weekly email" width="1440" height="900"></a>
           <p class="body">Newsletter strategy and management. Email campaigns. Shoppable newsletters. Audience development. Marketing automation.</p>
-          
           <p class="seen">In the work: <a class="inline" href="/work/denise-mercedes">Denise Mercedes</a>, <a class="inline" href="/work/miranda-parker">Miranda Parker</a>.</p>
         </div>
       </section>
@@ -96,23 +110,23 @@
         <div>
           <span id="brand-identity" class="jump"></span>
           <p class="num">03</p>
-          <h2>Brand and creative</h2>
+          <h2><a class="inline" href="/capabilities/brand">Brand and creative</a></h2>
         </div>
         <div>
+          <a href="/capabilities/brand"><img class="offer-thumb" src="/assets/shots/perfeqtion-home-d-1800.webp" alt="The PerfeQTion Imaging home page" width="1440" height="900"></a>
           <p class="body">Brand strategy. Visual identity. Art direction. Product packaging. Brand guidelines. Creative development.</p>
-          <p class="body">Brand redevelopment and product packaging for Dr. Jenn Simmons and PerfeQTion Imaging are in progress. That work is not shown until it is approved for public release.</p>
-          
+          <p class="seen">In the work: <a class="inline" href="/work/jenn-simmons">Dr. Jenn Simmons</a>, <a class="inline" href="/work/perfeqtion-imaging">PerfeQTion Imaging</a>.</p>
         </div>
       </section>
       <section class="ledger" id="partnerships">
         <div>
           <span id="affiliate" class="jump"></span>
           <p class="num">04</p>
-          <h2>Partnerships and commerce</h2>
+          <h2><a class="inline" href="/capabilities/partnerships">Partnerships and commerce</a></h2>
         </div>
         <div>
+          <a href="/capabilities/partnerships"><img class="offer-thumb" src="/assets/shots/ashley-home-d-1800.webp" alt="The Sweet Southern Prep home page" width="1440" height="900"></a>
           <p class="body">Brand partnership sourcing. Partnership management. Sponsorship opportunities. Creator monetization. Affiliate commerce. Strategic collaborations.</p>
-          
           <p class="seen">In the work: <a class="inline" href="/work/sweet-southern-prep">Ashley, Sweet Southern Prep</a>.</p>
         </div>
       </section>
@@ -120,11 +134,11 @@
         <div>
           
           <p class="num">05</p>
-          <h2>Intelligence and automation</h2>
+          <h2><a class="inline" href="/capabilities/intelligence">Intelligence and automation</a></h2>
         </div>
         <div>
+          <a href="/capabilities/intelligence"><img class="offer-thumb" src="/assets/shots/portal-thread-d-1800.webp?v=20261015w" alt="An edit thread in the client portal" width="1440" height="900"></a>
           <p class="body">Custom AI workflows. Business process automation. Internal operating systems. Custom software and integrations. Operational infrastructure.</p>
-          
           
         </div>
       </section>
@@ -132,11 +146,11 @@
         <div>
           
           <p class="num">06</p>
-          <h2>Analytics and performance</h2>
+          <h2><a class="inline" href="/capabilities/analytics">Analytics and performance</a></h2>
         </div>
         <div>
+          <a href="/capabilities/analytics"><img class="offer-thumb" src="/assets/shots/denise-home-d-1800.webp" alt="The Denise Mercedes home page" width="1440" height="900"></a>
           <p class="body">Website analytics. Audience insights. Campaign performance. Custom reporting. Revenue and conversion optimization.</p>
-          
           
         </div>
       </section>
@@ -173,7 +187,7 @@
     </div>
   </footer>
 
-  <script src="/assets/site.js?v=20261217b"></script>
+  <script src="/assets/site.js?v=20261217c"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

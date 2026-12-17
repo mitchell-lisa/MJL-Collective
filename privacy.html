@@ -27,7 +27,7 @@
   <link rel="preload" href="/assets/fonts/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/SourceSerif4-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261217b">
+  <link rel="stylesheet" href="/assets/site.css?v=20261217c">
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -37,7 +37,13 @@
       <nav class="nav" aria-label="Main">
         <ul>
           <li><a href="/work">Work</a></li>
-          <li><a href="/capabilities">Capabilities</a></li>
+          <li class="has-sub">
+            <a href="/capabilities" aria-haspopup="true" aria-expanded="false">Capabilities</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="nav-cap-sub" aria-label="Capability sections"></button>
+            <ul class="sub" id="nav-cap-sub">
+              <li><a href="/capabilities">All capabilities</a></li><li><a href="/capabilities/digital">Digital experiences</a></li><li><a href="/capabilities/email">Email and audience</a></li><li><a href="/capabilities/brand">Brand and creative</a></li><li><a href="/capabilities/partnerships">Partnerships and commerce</a></li><li><a href="/capabilities/intelligence">Intelligence and automation</a></li><li><a href="/capabilities/analytics">Analytics and performance</a></li>
+            </ul>
+          </li>
           <li><a href="/about">About</a></li>
           <li><a href="/contact">Contact</a></li>
           <li class="sep"><a href="/clients">Client login</a></li>
@@ -52,7 +58,15 @@
   <nav class="drawer" id="drawer" aria-label="Menu">
     <ul>
       <li><a href="/work">Work</a></li>
-      <li><a href="/capabilities">Capabilities</a></li>
+      <li class="has-sub">
+        <div class="drawer-row">
+          <a href="/capabilities">Capabilities</a>
+          <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="drawer-cap-sub" aria-label="Capability sections"></button>
+        </div>
+        <ul class="sub" id="drawer-cap-sub" hidden>
+          <li><a href="/capabilities">All capabilities</a></li><li><a href="/capabilities/digital">Digital experiences</a></li><li><a href="/capabilities/email">Email and audience</a></li><li><a href="/capabilities/brand">Brand and creative</a></li><li><a href="/capabilities/partnerships">Partnerships and commerce</a></li><li><a href="/capabilities/intelligence">Intelligence and automation</a></li><li><a href="/capabilities/analytics">Analytics and performance</a></li>
+        </ul>
+      </li>
       <li><a href="/about">About</a></li>
       <li><a href="/contact">Contact</a></li>
       <li><a href="/clients">Client login</a></li>
@@ -278,6 +292,6 @@
     </div>
   </footer>
 
-  <script src="/assets/site.js?v=20261217b"></script>
+  <script src="/assets/site.js?v=20261217c"></script>
 </body>
 </html>

@@ -26,7 +26,7 @@
   <link rel="preload" href="/assets/fonts/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/SourceSerif4-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261217b">
+  <link rel="stylesheet" href="/assets/site.css?v=20261217c">
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -36,7 +36,13 @@
       <nav class="nav" aria-label="Main">
         <ul>
           <li><a href="/work" aria-current="page">Work</a></li>
-          <li><a href="/capabilities">Capabilities</a></li>
+          <li class="has-sub">
+            <a href="/capabilities" aria-haspopup="true" aria-expanded="false">Capabilities</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="nav-cap-sub" aria-label="Capability sections"></button>
+            <ul class="sub" id="nav-cap-sub">
+              <li><a href="/capabilities">All capabilities</a></li><li><a href="/capabilities/digital">Digital experiences</a></li><li><a href="/capabilities/email">Email and audience</a></li><li><a href="/capabilities/brand">Brand and creative</a></li><li><a href="/capabilities/partnerships">Partnerships and commerce</a></li><li><a href="/capabilities/intelligence">Intelligence and automation</a></li><li><a href="/capabilities/analytics">Analytics and performance</a></li>
+            </ul>
+          </li>
           <li><a href="/about">About</a></li>
           <li><a href="/contact">Contact</a></li>
           <li class="sep"><a href="/clients">Client login</a></li>
@@ -51,7 +57,15 @@
   <nav class="drawer" id="drawer" aria-label="Menu">
     <ul>
       <li><a href="/work" aria-current="page">Work</a></li>
-      <li><a href="/capabilities">Capabilities</a></li>
+      <li class="has-sub">
+        <div class="drawer-row">
+          <a href="/capabilities">Capabilities</a>
+          <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="drawer-cap-sub" aria-label="Capability sections"></button>
+        </div>
+        <ul class="sub" id="drawer-cap-sub" hidden>
+          <li><a href="/capabilities">All capabilities</a></li><li><a href="/capabilities/digital">Digital experiences</a></li><li><a href="/capabilities/email">Email and audience</a></li><li><a href="/capabilities/brand">Brand and creative</a></li><li><a href="/capabilities/partnerships">Partnerships and commerce</a></li><li><a href="/capabilities/intelligence">Intelligence and automation</a></li><li><a href="/capabilities/analytics">Analytics and performance</a></li>
+        </ul>
+      </li>
       <li><a href="/about">About</a></li>
       <li><a href="/contact">Contact</a></li>
       <li><a href="/clients">Client login</a></li>
@@ -67,8 +81,8 @@
         <p class="identity">MJL Collective is a digital and brand studio for creators, founders, and ambitious businesses.</p>
       </div>
     </section>
-    <div class="wrap case-layout solo">
-      
+    <div class="wrap case-layout">
+      <div><img class="offer-still" src="/assets/shots/ashley-home-d-1800.webp" alt="The Sweet Southern Prep home page" width="1440" height="900"></div>
       <div>
         <dl class="facts">
           <div>
@@ -89,11 +103,11 @@
           </div>
           <div>
             <dt>What it holds</dt>
-            <dd>The published record of this work is the partnership practice itself: sourcing, management, and strategic commercial opportunities. No visual from it is shown here.</dd>
+            <dd>The work is partnership sourcing, management, and strategic commercial opportunities. Her site, sweetsouthernprep.com, is the public home of the brand.</dd>
           </div>
         </dl>
-        
-        <div class="case-next"><p class="kicker">Also in the work</p><p><a class="inline" href="/work/miranda-parker">Miranda Parker</a></p></div>
+        <p><a class="link" href="https://sweetsouthernprep.com/" target="_blank" rel="noopener">See the site</a></p>
+        <div class="case-next"><p class="kicker">Also in the work</p><p><a class="inline" href="/work/miranda-parker">Miranda Parker</a><br><a class="inline" href="/work/jenn-simmons">Dr. Jenn Simmons</a></p></div>
       </div>
     </div>
     
@@ -120,7 +134,7 @@
     </div>
   </footer>
 
-  <script src="/assets/site.js?v=20261217b"></script>
+  <script src="/assets/site.js?v=20261217c"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

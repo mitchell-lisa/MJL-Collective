@@ -15,7 +15,7 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://mjlcollective.com"
-V = "20261217b"
+V = "20261217c"
 LOCK = "/assets/lockup-ink.svg?v=m11"
 EMAIL = "mitchell@mjlcollective.com"
 
@@ -77,9 +77,11 @@ WORK = [
         "client": "Ashley, of Sweet Southern Prep.",
         "opportunity": "The commercial side of the brand: partnerships, and the opportunities that come with them.",
         "involvement": "We source brand partnerships, manage those relationships, and develop strategic commercial opportunities.",
-        "holds": "The published record of this work is the partnership practice itself: sourcing, management, and strategic commercial opportunities. No visual from it is shown here.",
-        "url": "",
-        "url_label": "",
+        "holds": "The work is partnership sourcing, management, and strategic commercial opportunities. Her site, sweetsouthernprep.com, is the public home of the brand.",
+        "url": "https://sweetsouthernprep.com/",
+        "url_label": "See the site",
+        "still": "ashley-home-d-1800.webp",
+        "still_alt": "The Sweet Southern Prep home page",
         "shots": None,
         "extra": None,
         "extra_note": "",
@@ -87,20 +89,39 @@ WORK = [
         "disciplines": ["partnerships"],
     },
     {
-        "slug": "",
-        "name": "Dr. Jenn Simmons and PerfeQTion Imaging",
+        "slug": "jenn-simmons",
+        "name": "Dr. Jenn Simmons",
         "summary": "Brand redevelopment and product packaging.",
-        "client": "",
-        "opportunity": "",
-        "involvement": "",
-        "holds": "",
-        "url": "",
-        "url_label": "",
+        "client": "Dr. Jenn Simmons.",
+        "opportunity": "The brand needed a public face for the practice and for PerfeQTion Imaging.",
+        "involvement": "Brand redevelopment and product packaging.",
+        "holds": "The portrait published with PerfeQTion Imaging is the public photograph of Dr. Jenn Simmons. jennsimmonsmd.com does not currently resolve to a site.",
+        "url": "https://www.perfeqtionimaging.com/",
+        "url_label": "See PerfeQTion Imaging",
+        "still": "jenn-portrait-d-1800.webp",
+        "still_alt": "Dr. Jenn Simmons",
         "shots": None,
         "extra": None,
         "extra_note": "",
-        "status": "upcoming",
-        "note": "Brand redevelopment and product packaging. This work is in progress and is not released. Nothing from it is shown here until it is approved for public release.",
+        "status": "published",
+        "disciplines": ["brand"],
+    },
+    {
+        "slug": "perfeqtion-imaging",
+        "name": "PerfeQTion Imaging",
+        "summary": "Brand redevelopment and product packaging.",
+        "client": "PerfeQTion Imaging.",
+        "opportunity": "The imaging practice needed a brand that could be seen in public.",
+        "involvement": "Brand redevelopment and product packaging.",
+        "holds": "The brand is on display at perfeqtionimaging.com, including the portrait of Dr. Jenn Simmons and the PerfeQTion name.",
+        "url": "https://www.perfeqtionimaging.com/",
+        "url_label": "See the site",
+        "still": "perfeqtion-home-d-1800.webp",
+        "still_alt": "The PerfeQTion Imaging home page",
+        "shots": None,
+        "extra": None,
+        "extra_note": "",
+        "status": "published",
         "disciplines": ["brand"],
     },
 ]
@@ -112,6 +133,8 @@ CAPABILITIES = [
         "title": "Digital experiences",
         "nav": "Digital experiences",
         "also": ["websites", "commerce"],
+        "visual": "annie-work-d-1800.webp",
+        "visual_alt": "The ABC Styling lookbook",
         "gloss": "Sites, stores, and the platforms a business runs on.",
         "items": "Website design and development. Online stores. Custom digital platforms. Website management and optimization.",
         "seen": ["annie-culbertson", "denise-mercedes"],
@@ -122,6 +145,8 @@ CAPABILITIES = [
         "title": "Email and audience",
         "nav": "Email and audience",
         "also": [],
+        "visual": "miranda-email-d-1800.webp?v=20261103",
+        "visual_alt": "Miranda Parker\u2019s weekly email",
         "gloss": "Newsletters, campaigns, and the audience around them.",
         "items": "Newsletter strategy and management. Email campaigns. Shoppable newsletters. Audience development. Marketing automation.",
         "seen": ["denise-mercedes", "miranda-parker"],
@@ -132,10 +157,11 @@ CAPABILITIES = [
         "title": "Brand and creative",
         "nav": "Brand and creative",
         "also": ["brand-identity"],
+        "visual": "perfeqtion-home-d-1800.webp",
+        "visual_alt": "The PerfeQTion Imaging home page",
         "gloss": "Identity, art direction, packaging, and guidelines.",
         "items": "Brand strategy. Visual identity. Art direction. Product packaging. Brand guidelines. Creative development.",
-        "upcoming": True,
-        "seen": [],
+        "seen": ["jenn-simmons", "perfeqtion-imaging"],
     },
     {
         "id": "partnerships",
@@ -143,6 +169,8 @@ CAPABILITIES = [
         "title": "Partnerships and commerce",
         "nav": "Partnerships",
         "also": ["affiliate"],
+        "visual": "ashley-home-d-1800.webp",
+        "visual_alt": "The Sweet Southern Prep home page",
         "gloss": "Partnerships, sponsorships, and commercial opportunities.",
         "items": "Brand partnership sourcing. Partnership management. Sponsorship opportunities. Creator monetization. Affiliate commerce. Strategic collaborations.",
         "seen": ["sweet-southern-prep"],
@@ -153,6 +181,8 @@ CAPABILITIES = [
         "title": "Intelligence and automation",
         "nav": "Intelligence",
         "also": [],
+        "visual": "portal-thread-d-1800.webp?v=20261015w",
+        "visual_alt": "An edit thread in the client portal",
         "gloss": "Systems, workflows, and the software behind the operation.",
         "items": "Custom AI workflows. Business process automation. Internal operating systems. Custom software and integrations. Operational infrastructure.",
         "seen": [],
@@ -163,6 +193,8 @@ CAPABILITIES = [
         "title": "Analytics and performance",
         "nav": "Analytics",
         "also": [],
+        "visual": "denise-home-d-1800.webp",
+        "visual_alt": "The Denise Mercedes home page",
         "gloss": "Reporting on the site, the audience, and the campaigns.",
         "items": "Website analytics. Audience insights. Campaign performance. Custom reporting. Revenue and conversion optimization.",
         "seen": [],
@@ -346,6 +378,17 @@ def nav(here, sub=None):
     def cur(key):
         return ' aria-current="page"' if here == key else ""
 
+    cap_on = here == "capabilities"
+    cap_cls = "has-sub current-section" if cap_on else "has-sub"
+    cap_a = ' aria-current="page"' if cap_on and not sub else ""
+    items = ['<li><a href="/capabilities">All capabilities</a></li>']
+    for c in CAPABILITIES:
+        mark = ' aria-current="page"' if sub == c["id"] else ""
+        items.append(f'<li><a href="/capabilities/{c["id"]}"{mark}>{c["title"]}</a></li>')
+    cap_items = "".join(items)
+    drawer_open = " open" if cap_on else ""
+    hidden = "" if cap_on else " hidden"
+    expanded = "true" if cap_on else "false"
     return f"""<body>
   <a class="skip" href="#main">Skip to the content</a>
   <header class="bar" id="top">
@@ -354,7 +397,13 @@ def nav(here, sub=None):
       <nav class="nav" aria-label="Main">
         <ul>
           <li><a href="/work"{cur("work")}>Work</a></li>
-          <li><a href="/capabilities"{cur("capabilities")}>Capabilities</a></li>
+          <li class="{cap_cls}">
+            <a href="/capabilities" aria-haspopup="true" aria-expanded="false"{cap_a}>Capabilities</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="nav-cap-sub" aria-label="Capability sections"></button>
+            <ul class="sub" id="nav-cap-sub">
+              {cap_items}
+            </ul>
+          </li>
           <li><a href="/about"{cur("about")}>About</a></li>
           <li><a href="/contact"{cur("contact")}>Contact</a></li>
           <li class="sep"><a href="/clients">Client login</a></li>
@@ -369,7 +418,15 @@ def nav(here, sub=None):
   <nav class="drawer" id="drawer" aria-label="Menu">
     <ul>
       <li><a href="/work"{cur("work")}>Work</a></li>
-      <li><a href="/capabilities"{cur("capabilities")}>Capabilities</a></li>
+      <li class="has-sub{drawer_open}">
+        <div class="drawer-row">
+          <a href="/capabilities"{cap_a}>Capabilities</a>
+          <button class="sub-toggle" type="button" aria-expanded="{expanded}" aria-controls="drawer-cap-sub" aria-label="Capability sections"></button>
+        </div>
+        <ul class="sub" id="drawer-cap-sub"{hidden}>
+          {cap_items}
+        </ul>
+      </li>
       <li><a href="/about"{cur("about")}>About</a></li>
       <li><a href="/contact"{cur("contact")}>Contact</a></li>
       <li><a href="/clients">Client login</a></li>
@@ -577,7 +634,19 @@ def how_block(anchor="how"):
     </section>"""
 
 
-def preview_form():
+def preview_form(division=None, handle_label="Instagram or site"):
+    if division:
+        who = f'<input type="hidden" name="division" value="{division}">'
+    else:
+        who = """<label class="full"><span>Who it is for</span>
+              <select name="division">
+                <option value="work">Not sure yet</option>
+                <option value="businesses">A business</option>
+                <option value="creators">A creator</option>
+                <option value="athletes">An athlete</option>
+                <option value="musicians">A musician</option>
+              </select>
+            </label>"""
     return f"""
     <section class="band preview" aria-labelledby="preview-h">
       <div class="wrap">
@@ -589,16 +658,8 @@ def preview_form():
           <div class="cf-grid">
             <label><span>Name</span><input name="name" required maxlength="200" autocomplete="name"></label>
             <label><span>Email</span><input name="email" type="email" required maxlength="200" autocomplete="email"></label>
-            <label class="full"><span>Who it is for</span>
-              <select name="division">
-                <option value="work">Not sure yet</option>
-                <option value="businesses">A business</option>
-                <option value="creators">A creator</option>
-                <option value="athletes">An athlete</option>
-                <option value="musicians">A musician</option>
-              </select>
-            </label>
-            <label class="full"><span>Instagram or site</span><input name="handle" required maxlength="200" autocapitalize="off" spellcheck="false" placeholder="@name"></label>
+            {who}
+            <label class="full"><span>{handle_label}</span><input name="handle" required maxlength="200" autocapitalize="off" spellcheck="false" placeholder="@name"></label>
           </div>
           <div class="cf-foot">
             <button class="btn" type="submit">Request my preview</button>
@@ -632,7 +693,7 @@ def also_block():
 def hero_panel(kind, src, srcset, width, height, label, eager=False):
     fetch = ' fetchpriority="high"' if eager else ""
     loading = "eager" if eager else "lazy"
-    return f"""<a class="hero-col {kind}" href="/work">
+    return f"""<a class="hero-col {kind}" href="/{kind}">
           <img src="{src}" srcset="{srcset}" sizes="(max-width: 700px) 50vw, 25vw" alt="" width="{width}" height="{height}"{fetch} decoding="async" loading="{loading}">
           <span class="hero-col-name"><span class="hero-col-t">{label}</span></span>
         </a>"""
@@ -721,7 +782,9 @@ WORK_GRID = [
     ("annie", "Annie Culbertson", "/work/annie-culbertson", False, "annie-work-d-1800.webp", "The ABC Styling lookbook", "Digital experience and website development.", None),
     ("denise", "Denise Mercedes", "/work/denise-mercedes", False, "denise-home-d-1800.webp", "The Denise Mercedes home page", "Digital experience, website development, and weekly email.", None),
     ("miranda", "Miranda Parker", "/work/miranda-parker", False, "miranda-email-d-1800.webp?v=20261103", "Miranda Parker\u2019s weekly email", "A weekly shoppable email.", "weekly"),
-    ("ashley", "Ashley", "/work/sweet-southern-prep", False, None, "", "Sweet Southern Prep", None),
+    ("ashley", "Ashley", "/work/sweet-southern-prep", False, "ashley-home-d-1800.webp", "The Sweet Southern Prep home page", "Sweet Southern Prep", None),
+    ("jenn", "Dr. Jenn Simmons", "/work/jenn-simmons", False, "jenn-portrait-d-1800.webp", "Dr. Jenn Simmons", "Brand redevelopment and product packaging.", None),
+    ("perfeqtion", "PerfeQTion Imaging", "/work/perfeqtion-imaging", False, "perfeqtion-home-d-1800.webp", "The PerfeQTion Imaging home page", "Brand redevelopment and product packaging.", None),
     ("loftus", "Loftus Construction", "https://loftus-direction-b-dark.vercel.app", True, "loftus-live-d-1800.webp", "The Loftus Construction site", "Heavy civil work, on the site.", None),
     ("marie", "Marie McCool", "https://mariemccool.com", True, "marie-home-d-1800.webp", "The Marie McCool home page", "The career, on the site.", None),
     ("aspen", "Aspen", "https://www.aspen-music.com", True, "aspen-home-d-1800.webp?v=20261116", "The Aspen home page", "Music, on the site.", None),
@@ -734,20 +797,27 @@ WORK_GRID = [
 ]
 
 
+def client_card(row, eager=False):
+    key, name, href, external, image, alt, line, anchor = row
+    extra = ' target="_blank" rel="noopener"' if external else ""
+    idattr = f' id="{anchor}"' if anchor else ""
+    loading = "eager" if eager else "lazy"
+    if image:
+        media = f'<img src="/assets/shots/{image}" alt="{attr(alt)}" width="1440" height="900" loading="{loading}" decoding="async">'
+    else:
+        media = f'<span class="type-tile">{name}</span>'
+    return f'<a class="client" href="{href}"{extra}{idattr}>{media}<span><strong>{name}</strong> {line}</span></a>'
+
+
+def grid_for(keys, label):
+    by = {row[0]: row for row in WORK_GRID}
+    cards = "".join(client_card(by[key], i < 2) for i, key in enumerate(keys))
+    return f'<section class="client-grid wrap" aria-label="{label}">{cards}</section>'
+
+
 def work_grid():
-    cards = []
-    for i, (key, name, href, external, image, alt, line, anchor) in enumerate(WORK_GRID):
-        extra = ' target="_blank" rel="noopener"' if external else ""
-        idattr = f' id="{anchor}"' if anchor else ""
-        loading = "eager" if i < 2 else "lazy"
-        if image:
-            media = f'<img src="/assets/shots/{image}" alt="{attr(alt)}" width="1440" height="900" loading="{loading}" decoding="async">'
-        else:
-            media = '<span class="type-tile">Ashley</span>'
-        cards.append(
-            f'<a class="client" href="{href}"{extra}{idattr}>{media}<span><strong>{name}</strong> {line}</span></a>'
-        )
-    return '<section class="client-grid wrap" aria-label="Client work">' + "".join(cards) + "</section>"
+    cards = "".join(client_card(row, i < 2) for i, row in enumerate(WORK_GRID))
+    return '<section class="client-grid wrap" aria-label="Client work">' + cards + "</section>"
 
 
 def render_work():
@@ -762,18 +832,160 @@ def render_work():
       </div>
     </section>
     {work_grid()}
-    {upcoming_block()}
     {preview_form()}
   </main>
 """
     return page(title, desc, "/work", "work", body)
 
 
+def pitch_page(path, title, desc, kicker, headline, lede, body_rest, here="", sub=None):
+    body = f"""
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="kicker">{kicker}</p>
+        <h1>{headline}</h1>
+        <p class="identity">{lede}</p>
+        <p>{IDENTITY}</p>
+      </div>
+    </section>
+    {body_rest}
+  </main>
+"""
+    return page(title, desc, path, here, body, sub=sub)
+
+
+def render_businesses():
+    rest = f"""
+    <div class="wrap pitch-actions">
+      <div class="actions">
+        <a class="btn" href="/contact">Start a project</a>
+        <a class="link" href="/contact">What it costs</a>
+      </div>
+    </div>
+    {grid_for(["arden", "loftus", "lewiston", "simos", "blue", "dorothy"], "Business work")}
+    <div class="wrap more-work"><a class="link" href="/work">See all the work</a></div>
+    {portal_block()}
+    {preview_form("businesses", "Website or Instagram")}
+"""
+    return pitch_page(
+        "/businesses",
+        "Businesses | MJL Collective",
+        "For businesses. A site and brand that look like the work. Brand, site, and upkeep, from the first build through after launch.",
+        "For businesses",
+        "A site and brand that look like the work.",
+        "Brand, site, and upkeep, from the first build through after launch.",
+        rest,
+    )
+
+
+def render_creators():
+    rest = f"""
+    <div class="wrap pitch-actions">
+      <a class="btn" href="/contact">Start your site</a>
+    </div>
+    {grid_for(["annie", "miranda", "denise"], "Creator work")}
+    <section class="band">
+      <div class="wrap">
+        <h2>How it works</h2>
+        <ol class="pitch-steps">
+          <li><strong>Send your handle</strong><p>We take it from there.</p></li>
+          <li><strong>We build your site</strong><p>Custom, on your own domain.</p></li>
+          <li><strong>It stays current</strong><p>Request an edit anytime in the client portal.</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="band" id="brand-partnerships">
+      <div class="wrap two">
+        <h2>Brand partnership management</h2>
+        <div>
+          <p>We pitch brands for you, build and keep the relationships, and secure paid campaigns. We work on commission.</p>
+          <p>In the work: <a class="inline" href="/work/sweet-southern-prep">Ashley, Sweet Southern Prep</a>.</p>
+          <a class="link" href="/contact">Ask about brand partnerships</a>
+        </div>
+      </div>
+    </section>
+    <section class="band">
+      <div class="wrap">
+        <h2>Questions</h2>
+        <div class="qa">
+          <article>
+            <h3>How is this different from Linktree or Coreli?</h3>
+            <p>A custom site built for you, on your own domain, changed whenever you ask, with a client portal for edits.</p>
+          </article>
+          <article>
+            <h3>Do I have to update it?</h3>
+            <p>No. It syncs.</p>
+          </article>
+          <article>
+            <h3>Can I keep my current site or domain?</h3>
+            <p>Yes. We move it over.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    {preview_form("creators", "Instagram")}
+"""
+    return pitch_page(
+        "/creators",
+        "Creators | MJL Collective",
+        "For creators. Built from your Instagram. It stays current on its own. Instagram, LTK, ShopMy, and Substack sync automatically.",
+        "For creators",
+        "Built from your Instagram.",
+        "It stays current on its own. Instagram, LTK, ShopMy, and Substack sync automatically.",
+        rest,
+    )
+
+
+def render_athletes():
+    rest = f"""
+    <div class="wrap pitch-actions">
+      <a class="btn" href="/contact">Start your site</a>
+    </div>
+    {grid_for(["marie"], "Athlete work")}
+    <div class="wrap more-work"><a class="link" href="/work">See all the work</a></div>
+    {portal_block()}
+    {preview_form("athletes", "Instagram")}
+"""
+    return pitch_page(
+        "/athletes",
+        "Athletes | MJL Collective",
+        "For athletes. A site that looks like the career. Highlights, the story, and the partners. We keep it current.",
+        "For athletes",
+        "A site that looks like the career.",
+        "Highlights, the story, and the partners. We keep it current.",
+        rest,
+    )
+
+
+def render_musicians():
+    rest = f"""
+    <div class="wrap pitch-actions">
+      <a class="btn" href="/contact">Start your site</a>
+    </div>
+    {grid_for(["aspen"], "Musician work")}
+    <div class="wrap more-work"><a class="link" href="/work">See all the work</a></div>
+    {portal_block()}
+    {preview_form("musicians", "Instagram")}
+"""
+    return pitch_page(
+        "/musicians",
+        "Musicians | MJL Collective",
+        "For musicians. A site that holds the music. The music, the calendar, and the story. We keep it current.",
+        "For musicians",
+        "A site that holds the music.",
+        "The music, the calendar, and the story. We keep it current.",
+        rest,
+    )
+
+
 def render_case(w, index, items):
     title = f"{w['name']} | MJL Collective"
     desc = f"{w['name']}. {w['summary']}"
     art = ""
-    if w["shots"]:
+    if w.get("still"):
+        art = f'<img class="offer-still" src="/assets/shots/{w["still"]}" alt="{attr(w.get("still_alt") or w["name"])}" width="1440" height="900">'
+    elif w["shots"]:
         href = w["url"] or f"/work/{w['slug']}"
         art = plates(w["shots"], href, eager=True)
     extra = ""
@@ -860,20 +1072,18 @@ def render_capabilities():
         seen = ""
         if seen_links:
             seen = '<p class="seen">In the work: ' + ", ".join(seen_links) + ".</p>"
-        upcoming = ""
-        if c.get("upcoming"):
-            upcoming = "<p class=\"body\">Brand redevelopment and product packaging for Dr. Jenn Simmons and PerfeQTion Imaging are in progress. That work is not shown until it is approved for public release.</p>"
+        visual = f'<a href="/capabilities/{c["id"]}"><img class="offer-thumb" src="/assets/shots/{c["visual"]}" alt="{attr(c["visual_alt"])}" width="1440" height="900"></a>'
         rows.append(
             f"""
       <section class="ledger" id="{c["id"]}">
         <div>
           {jumps}
           <p class="num">{c["num"]}</p>
-          <h2>{c["title"]}</h2>
+          <h2><a class="inline" href="/capabilities/{c["id"]}">{c["title"]}</a></h2>
         </div>
         <div>
+          {visual}
           <p class="body">{c["items"]}</p>
-          {upcoming}
           {seen}
         </div>
       </section>"""
@@ -893,6 +1103,39 @@ def render_capabilities():
   </main>
 """
     return page(title, desc, "/capabilities", "capabilities", body)
+
+
+def render_capability(c):
+    seen_links = []
+    for slug in c["seen"]:
+        w = by_slug(slug)
+        if w["status"] == "published":
+            seen_links.append(f'<a class="inline" href="/work/{slug}">{w["name"]}</a>')
+    seen = ""
+    if seen_links:
+        seen = "<p>In the work: " + ", ".join(seen_links) + ".</p>"
+    rest = f"""
+    <div class="wrap offer-pitch">
+      <img class="offer-still" src="/assets/shots/{c["visual"]}" alt="{attr(c["visual_alt"])}" width="1440" height="900">
+      <p>{c["items"]}</p>
+      {seen}
+      <div class="actions">
+        <a class="btn" href="/contact">Work With Us</a>
+        <a class="link" href="/capabilities">All capabilities</a>
+      </div>
+    </div>
+"""
+    return pitch_page(
+        f"/capabilities/{c['id']}",
+        f"{c['title']} | MJL Collective",
+        f"{c['title']}. {c['gloss']} {c['items']}",
+        c["num"],
+        c["title"],
+        c["gloss"],
+        rest,
+        here="capabilities",
+        sub=c["id"],
+    )
 
 
 def render_about():
@@ -996,7 +1239,7 @@ def render_404():
 
 
 def render_sitemap():
-    urls = ["/", "/work", "/capabilities", "/about", "/contact", "/privacy", "/terms", "/cookies", "/accessibility", "/sms-alerts"]
+    urls = ["/", "/work", "/capabilities", "/businesses", "/creators", "/athletes", "/musicians", "/about", "/contact", "/privacy", "/terms", "/cookies", "/accessibility", "/sms-alerts"]
     urls += [f"/work/{w['slug']}" for w in published()]
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
@@ -1139,12 +1382,14 @@ def main():
     (ROOT / "work").mkdir(exist_ok=True)
     for i, w in enumerate(items):
         outputs[f"work/{w['slug']}.html"] = render_case(w, i, items)
+    outputs["businesses.html"] = render_businesses()
+    outputs["creators.html"] = render_creators()
+    outputs["athletes.html"] = render_athletes()
+    outputs["musicians.html"] = render_musicians()
+    for c in CAPABILITIES:
+        outputs[f"capabilities/{c['id']}.html"] = render_capability(c)
     redirects = {
         "services.html": ("/capabilities", "Capabilities | MJL Collective"),
-        "businesses.html": ("/work", "Work | MJL Collective"),
-        "creators.html": ("/work", "Work | MJL Collective"),
-        "athletes.html": ("/work", "Work | MJL Collective"),
-        "musicians.html": ("/work", "Work | MJL Collective"),
         "partners.html": ("/work", "Work | MJL Collective"),
     }
     for name, (target, title) in redirects.items():
