@@ -118,7 +118,7 @@ WORK = [
         "url_label": "See the site",
         "still": "perfeqtion-newest-home-d-1800.webp",
         "still_alt": "The newest PerfeQTion Imaging homepage",
-        "still2": "terrain-test-glass-hills-front.webp",
+        "still2": "terrain-test-new-version.png",
         "still2_alt": "The Terrain Test box",
         "shots": None,
         "extra": None,
@@ -163,7 +163,7 @@ CAPABILITIES = [
         "visual_alt": "The newest PerfeQTion Imaging homepage",
         "visuals": [
             ("perfeqtion-newest-home-d-1800.webp", "The newest PerfeQTion Imaging homepage"),
-            ("terrain-test-glass-hills-front.webp", "The Terrain Test box"),
+            ("terrain-test-new-version.png", "The Terrain Test box"),
         ],
         "gloss": "Identity, art direction, packaging, and guidelines.",
         "items": "Brand strategy. Visual identity. Art direction. Product packaging. Brand guidelines. Creative development.",
@@ -992,7 +992,7 @@ def render_case(w, index, items):
     if w.get("still"):
         art = f'<img class="offer-still" src="/assets/shots/{w["still"]}" alt="{attr(w.get("still_alt") or w["name"])}" width="1440" height="900">'
         if w.get("still2"):
-            art += f'<img class="offer-still offer-contain" src="/assets/shots/{w["still2"]}" alt="{attr(w.get("still2_alt") or w["name"])}" width="1440" height="900">'
+            art += f'<img class="offer-still offer-contain" src="/assets/shots/{w["still2"]}" alt="{attr(w.get("still2_alt") or w["name"])}" width="1800" height="1271">'
     elif w["shots"]:
         href = w["url"] or f"/work/{w['slug']}"
         art = plates(w["shots"], href, eager=True)
@@ -1125,8 +1125,10 @@ def render_capability(c):
     shots = c.get("visuals") or [(c["visual"], c["visual_alt"])]
     figures = []
     for i, (src, alt) in enumerate(shots):
-        klass = "offer-still offer-contain" if i and "terrain" in src else "offer-still"
-        figures.append(f'<img class="{klass}" src="/assets/shots/{src}" alt="{attr(alt)}" width="1440" height="900">')
+        if "terrain" in src:
+            figures.append(f'<img class="offer-still offer-contain" src="/assets/shots/{src}" alt="{attr(alt)}" width="1800" height="1271">')
+        else:
+            figures.append(f'<img class="offer-still" src="/assets/shots/{src}" alt="{attr(alt)}" width="1440" height="900">')
     rest = f"""
     <div class="wrap offer-pitch">
       {''.join(figures)}
