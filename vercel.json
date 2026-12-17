@@ -28,6 +28,36 @@
       "source": "/privacy-policy",
       "destination": "/privacy",
       "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/capabilities",
+      "permanent": true
+    },
+    {
+      "source": "/businesses",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/creators",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/athletes",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/musicians",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/partners",
+      "destination": "/work",
+      "permanent": true
     }
   ]
 }
