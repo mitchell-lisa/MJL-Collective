@@ -27,7 +27,7 @@
   <link rel="preload" href="/assets/fonts/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/SourceSerif4-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261217a">
+  <link rel="stylesheet" href="/assets/site.css?v=20261217b">
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -36,20 +36,8 @@
       <a class="home" href="/" aria-label="MJL Collective, home"><img src="/assets/lockup-ink.svg?v=m11" alt="MJL Collective" width="634" height="164"></a>
       <nav class="nav" aria-label="Main">
         <ul>
-          <li class="has-sub">
-            <a href="/work" aria-haspopup="true" aria-expanded="false">Work</a>
-            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="nav-work-sub" aria-label="Work sections"></button>
-            <ul class="sub" id="nav-work-sub">
-              <li><a href="/work/annie-culbertson">Annie Culbertson</a></li><li><a href="/work/denise-mercedes">Denise Mercedes</a></li><li><a href="/work/miranda-parker">Miranda Parker</a></li><li><a href="/work/sweet-southern-prep">Ashley, Sweet Southern Prep</a></li><li><a href="/work#upcoming">Upcoming</a></li>
-            </ul>
-          </li>
-          <li class="has-sub">
-            <a href="/capabilities" aria-haspopup="true" aria-expanded="false">Capabilities</a>
-            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="nav-cap-sub" aria-label="Capability sections"></button>
-            <ul class="sub" id="nav-cap-sub">
-              <li><a href="/capabilities#digital">Digital experiences</a></li><li><a href="/capabilities#email">Email and audience</a></li><li><a href="/capabilities#brand">Brand and creative</a></li><li><a href="/capabilities#partnerships">Partnerships</a></li><li><a href="/capabilities#intelligence">Intelligence</a></li><li><a href="/capabilities#analytics">Analytics</a></li>
-            </ul>
-          </li>
+          <li><a href="/work">Work</a></li>
+          <li><a href="/capabilities">Capabilities</a></li>
           <li><a href="/about">About</a></li>
           <li><a href="/contact">Contact</a></li>
           <li class="sep"><a href="/clients">Client login</a></li>
@@ -63,24 +51,8 @@
   </header>
   <nav class="drawer" id="drawer" aria-label="Menu">
     <ul>
-      <li class="has-sub">
-        <div class="drawer-row">
-          <a href="/work">Work</a>
-          <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="drawer-work-sub" aria-label="Work sections"></button>
-        </div>
-        <ul class="sub" id="drawer-work-sub" hidden>
-          <li><a href="/work/annie-culbertson">Annie Culbertson</a></li><li><a href="/work/denise-mercedes">Denise Mercedes</a></li><li><a href="/work/miranda-parker">Miranda Parker</a></li><li><a href="/work/sweet-southern-prep">Ashley, Sweet Southern Prep</a></li><li><a href="/work#upcoming">Upcoming</a></li>
-        </ul>
-      </li>
-      <li class="has-sub">
-        <div class="drawer-row">
-          <a href="/capabilities">Capabilities</a>
-          <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="drawer-cap-sub" aria-label="Capability sections"></button>
-        </div>
-        <ul class="sub" id="drawer-cap-sub" hidden>
-          <li><a href="/capabilities#digital">Digital experiences</a></li><li><a href="/capabilities#email">Email and audience</a></li><li><a href="/capabilities#brand">Brand and creative</a></li><li><a href="/capabilities#partnerships">Partnerships</a></li><li><a href="/capabilities#intelligence">Intelligence</a></li><li><a href="/capabilities#analytics">Analytics</a></li>
-        </ul>
-      </li>
+      <li><a href="/work">Work</a></li>
+      <li><a href="/capabilities">Capabilities</a></li>
       <li><a href="/about">About</a></li>
       <li><a href="/contact">Contact</a></li>
       <li><a href="/clients">Client login</a></li>
@@ -89,72 +61,36 @@
   </nav>
 
   <main id="main">
-    <section class="opening">
-      <div class="wrap">
-        <h1 id="hello">The infrastructure behind what&rsquo;s next.</h1>
-        <p>MJL Collective is a digital and brand studio for creators, founders, and ambitious businesses. We build and run the systems behind your brand, from digital experiences and creative identity to partnerships, marketing, and intelligent operations.</p>
-        <div class="actions">
-          <a class="btn" href="/work">Explore Our Work</a>
-          <a class="link" href="/contact">Work With Us</a>
-        </div>
+    <section class="hero-cols" aria-labelledby="hello">
+      <div class="wrap hero-cols-intro">
+        <h1 class="studio-line" id="hello">The infrastructure behind what&rsquo;s next.</h1>
+      </div>
+      <div class="hero-cols-grid">
+        <a class="hero-col businesses" href="/work">
+          <img src="/assets/hero/home-businesses-1600.webp?v=20261210t" srcset="/assets/hero/home-businesses-800.webp?v=20261210t 800w, /assets/hero/home-businesses-1600.webp?v=20261210t 1600w" sizes="(max-width: 700px) 50vw, 25vw" alt="" width="800" height="1378" fetchpriority="high" decoding="async" loading="eager">
+          <span class="hero-col-name"><span class="hero-col-t">Businesses</span></span>
+        </a><a class="hero-col creators" href="/work">
+          <img src="/assets/hero/home-creators-1600.webp?v=20261203j" srcset="/assets/hero/home-creators-800.webp?v=20261203j 800w, /assets/hero/home-creators-1600.webp?v=20261203j 1600w" sizes="(max-width: 700px) 50vw, 25vw" alt="" width="800" height="1320" fetchpriority="high" decoding="async" loading="eager">
+          <span class="hero-col-name"><span class="hero-col-t">Creators</span></span>
+        </a><a class="hero-col athletes" href="/work">
+          <img src="/assets/hero/home-athletes-1600.webp?v=20261203h" srcset="/assets/hero/home-athletes-800.webp?v=20261203h 720w, /assets/hero/home-athletes-1600.webp?v=20261203h 1200w" sizes="(max-width: 700px) 50vw, 25vw" alt="" width="720" height="900" decoding="async" loading="lazy">
+          <span class="hero-col-name"><span class="hero-col-t">Athletes</span></span>
+        </a><a class="hero-col musicians" href="/work">
+          <img src="/assets/hero/home-musicians-1600.webp?v=20261210t" srcset="/assets/hero/home-musicians-800.webp?v=20261210t 800w, /assets/hero/home-musicians-1600.webp?v=20261210t 1365w" sizes="(max-width: 700px) 50vw, 25vw" alt="" width="800" height="1200" decoding="async" loading="lazy">
+          <span class="hero-col-name"><span class="hero-col-t">Musicians</span></span>
+        </a>
       </div>
     </section>
-    <section class="studies" aria-label="Selected work">
-
-    <article class="study">
-      <div class="wrap study-in">
-        <div class="study-copy">
-          <p class="num">01</p>
-          <h2>Annie Culbertson</h2>
-          <p>Digital experience and website development.</p>
-          <div class="study-links"><a class="link" href="/work/annie-culbertson">Read the case</a><a class="link" href="https://www.anniebculbertson.com" target="_blank" rel="noopener">See the site</a></div>
+    <section class="band home-lead">
+      <div class="wrap two">
+        <h2>A digital and brand studio.</h2>
+        <div>
+          <p>MJL Collective is a digital and brand studio for creators, founders, and ambitious businesses. We build and run the systems behind your brand, from digital experiences and creative identity to partnerships, marketing, and intelligent operations.</p>
+          <div class="actions">
+            <a class="btn" href="/work">Explore Our Work</a>
+            <a class="link" href="/contact">Work With Us</a>
+          </div>
         </div>
-        <div class="room-art has-p"><a class="plate d focus" href="/work/annie-culbertson"><picture><source type="image/avif" srcset="/assets/shots/annie-live-d-1200.avif 1200w, /assets/shots/annie-live-d-1800.avif 1800w, /assets/shots/annie-live-d-2880.avif 2880w" sizes="(min-width: 901px) min(60vw, 1000px), 100vw"><img src="/assets/shots/annie-live-d-1800.webp" srcset="/assets/shots/annie-live-d-1200.webp 1200w, /assets/shots/annie-live-d-1800.webp 1800w, /assets/shots/annie-live-d-2880.webp 2880w" sizes="(min-width: 901px) min(60vw, 1000px), 100vw" alt="The ABC Styling home page: Annie in a black coat beside the ABC Styling wordmark and her services on oxblood" width="1440" height="900" loading="eager" decoding="async" fetchpriority="high"></picture></a><a class="plate p focus" href="/work/annie-culbertson" tabindex="-1"><picture><source type="image/avif" srcset="/assets/shots/annie-services-p-360.avif 360w, /assets/shots/annie-services-p-720.avif 720w, /assets/shots/annie-services-p-1080.avif 1080w" sizes="(min-width: 901px) 240px, calc(0.6 * (100vw - 2 * clamp(20px, 5vw, 72px)))"><img src="/assets/shots/annie-services-p-720.webp" srcset="/assets/shots/annie-services-p-360.webp 360w, /assets/shots/annie-services-p-720.webp 720w, /assets/shots/annie-services-p-1080.webp 1080w" sizes="(min-width: 901px) 240px, calc(0.6 * (100vw - 2 * clamp(20px, 5vw, 72px)))" alt="The ABC Styling services page on a phone: Services, then her menu of styling sessions" width="390" height="844" loading="eager" decoding="async"></picture></a></div>
-      </div>
-    </article>
-
-    <article class="study flip">
-      <div class="wrap study-in">
-        <div class="study-copy">
-          <p class="num">02</p>
-          <h2>Denise Mercedes</h2>
-          <p>Digital experience, website development, and weekly email infrastructure.</p>
-          <div class="study-links"><a class="link" href="/work/denise-mercedes">Read the case</a><a class="link" href="https://www.denisemmercedes.com" target="_blank" rel="noopener">See the site</a></div>
-        </div>
-        <div class="room-art has-p"><a class="plate d focus" href="/work/denise-mercedes"><picture><source type="image/avif" srcset="/assets/shots/denise-home-d-1200.avif 1200w, /assets/shots/denise-home-d-1800.avif 1800w, /assets/shots/denise-home-d-2880.avif 2880w" sizes="(min-width: 901px) min(60vw, 1000px), 100vw"><img src="/assets/shots/denise-home-d-1800.webp" srcset="/assets/shots/denise-home-d-1200.webp 1200w, /assets/shots/denise-home-d-1800.webp 1800w, /assets/shots/denise-home-d-2880.webp 2880w" sizes="(min-width: 901px) min(60vw, 1000px), 100vw" alt="The Denise Mercedes home page: Denise in an olive dress on a city street at night, beside her name" width="1440" height="900" loading="lazy" decoding="async"></picture></a><a class="plate p focus" href="/work/denise-mercedes" tabindex="-1"><picture><source type="image/avif" srcset="/assets/shots/denise-home-p-360.avif 360w, /assets/shots/denise-home-p-720.avif 720w, /assets/shots/denise-home-p-1080.avif 1080w" sizes="(min-width: 901px) 240px, calc(0.6 * (100vw - 2 * clamp(20px, 5vw, 72px)))"><img src="/assets/shots/denise-home-p-720.webp" srcset="/assets/shots/denise-home-p-360.webp 360w, /assets/shots/denise-home-p-720.webp 720w, /assets/shots/denise-home-p-1080.webp 1080w" sizes="(min-width: 901px) 240px, calc(0.6 * (100vw - 2 * clamp(20px, 5vw, 72px)))" alt="The Denise Mercedes home page on a phone: Denise in an olive dress, her name, and Shop my looks" width="390" height="844" loading="lazy" decoding="async"></picture></a></div>
-      </div>
-    </article>
-
-    <article class="study" id="weekly">
-      <div class="wrap study-in">
-        <div class="study-copy">
-          <p class="num">03</p>
-          <h2>Miranda Parker</h2>
-          <p>Ongoing strategy and execution of her weekly shoppable email newsletter.</p>
-          <div class="study-links"><a class="link" href="/work/miranda-parker">Read the case</a><a class="link" href="https://www.instagram.com/mirandaparker/" target="_blank" rel="noopener">Instagram</a></div>
-        </div>
-        <div class="room-art has-p"><a class="plate d focus" href="/work/miranda-parker"><picture><source type="image/avif" srcset="/assets/shots/miranda-email-d-1200.avif?v=20261103 1200w, /assets/shots/miranda-email-d-1800.avif?v=20261103 1800w, /assets/shots/miranda-email-d-2880.avif?v=20261103 2880w" sizes="(min-width: 901px) min(60vw, 1000px), 100vw"><img src="/assets/shots/miranda-email-d-1800.webp?v=20261103" srcset="/assets/shots/miranda-email-d-1200.webp?v=20261103 1200w, /assets/shots/miranda-email-d-1800.webp?v=20261103 1800w, /assets/shots/miranda-email-d-2880.webp?v=20261103 2880w" sizes="(min-width: 901px) min(60vw, 1000px), 100vw" alt="Miranda Parker’s weekly email open in a desktop mail window: What I wore, Oct 28 to 31, and the first look in a black leather jacket and light jeans" width="1440" height="828" loading="lazy" decoding="async"></picture></a><a class="plate p focus" href="/work/miranda-parker" tabindex="-1"><picture><source type="image/avif" srcset="/assets/shots/miranda-email-p-360.avif 360w, /assets/shots/miranda-email-p-720.avif 720w, /assets/shots/miranda-email-p-1080.avif 1080w" sizes="(min-width: 901px) 240px, calc(0.6 * (100vw - 2 * clamp(20px, 5vw, 72px)))"><img src="/assets/shots/miranda-email-p-720.webp" srcset="/assets/shots/miranda-email-p-360.webp 360w, /assets/shots/miranda-email-p-720.webp 720w, /assets/shots/miranda-email-p-1080.webp 1080w" sizes="(min-width: 901px) 240px, calc(0.6 * (100vw - 2 * clamp(20px, 5vw, 72px)))" alt="The same weekly email on a phone: What I wore, Oct 28 to 31, and the first look" width="390" height="844" loading="lazy" decoding="async"></picture></a></div>
-      </div>
-    </article>
-
-    <article class="study flip quiet">
-      <div class="wrap study-in">
-        <div class="study-copy">
-          <p class="num">04</p>
-          <h2>Ashley, Sweet Southern Prep</h2>
-          <p>Brand partnership sourcing, management, and strategic commercial opportunities.</p>
-          <div class="study-links"><a class="link" href="/work/sweet-southern-prep">Read the case</a></div>
-        </div>
-        
-      </div>
-    </article>
-</section>
-    
-    <section class="upcoming" id="upcoming">
-      <div class="wrap">
-        <p class="label">Upcoming</p>
-        <h2>Dr. Jenn Simmons and PerfeQTion Imaging</h2>
-        <p>Brand redevelopment and product packaging. This work is in progress and is not released. Nothing from it is shown here until it is approved for public release.</p>
       </div>
     </section>
     
@@ -225,6 +161,7 @@
     </div>
   </footer>
 
-  <script src="/assets/site.js?v=20261217a"></script>
+  <script src="/assets/site.js?v=20261217b"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

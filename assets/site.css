@@ -805,6 +805,37 @@ figcaption strong { font: 400 21px/1.2 var(--display); color: var(--ink); margin
 }
 
 /* ---------- studio reposition: same palette, type, and plates ---------- */
+/* The live hero line, kept to one band so the photographs fill the first screen. */
+.hero-cols-intro h1.studio-line {
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: unset;
+  font-size: clamp(22px, 2.15vw, 32px);
+  max-width: none;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 700px) {
+  .hero-cols-intro h1.studio-line {
+    white-space: normal;
+    overflow: visible;
+    font-size: clamp(22px, 6.4vw, 28px);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+}
+.home-lead .actions { margin-top: 28px; }
+.client .type-tile {
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 16 / 10;
+  background: var(--cement);
+  padding: 18px 20px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(36px, 3vw, 52px);
+  line-height: .95;
+  color: var(--ink);
+}
 .opening { padding: clamp(28px, 4.5vw, 72px) 0 clamp(12px, 2vw, 28px); }
 .opening h1 {
   font-size: clamp(42px, 6vw, 88px);

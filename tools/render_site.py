@@ -15,7 +15,7 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://mjlcollective.com"
-V = "20261217a"
+V = "20261217b"
 LOCK = "/assets/lockup-ink.svg?v=m11"
 EMAIL = "mitchell@mjlcollective.com"
 
@@ -343,33 +343,8 @@ def current_attr(here, name, page=False):
 
 
 def nav(here, sub=None):
-    work_page = here == "work" and sub is None
-    work_section = here == "work"
-    cap_page = here == "capabilities" and sub is None
-    cap_section = here == "capabilities"
-    work_cls = " has-sub" + (" current-section" if work_section else "")
-    cap_cls = " has-sub" + (" current-section" if cap_section else "")
-    work_a = ' aria-current="page"' if work_page else ""
-    cap_a = ' aria-current="page"' if cap_page else ""
-    about_a = ' aria-current="page"' if here == "about" else ""
-    contact_a = ' aria-current="page"' if here == "contact" else ""
-
-    work_items = []
-    for i, w in enumerate(published(), start=1):
-        cur = ' aria-current="page"' if sub == w["slug"] else ""
-        work_items.append(f'<li><a href="/work/{w["slug"]}"{cur}>{w["name"]}</a></li>')
-    work_items.append('<li><a href="/work#upcoming">Upcoming</a></li>')
-    cap_items = []
-    for c in CAPABILITIES:
-        cur = ' aria-current="page"' if sub == c["id"] else ""
-        cap_items.append(f'<li><a href="/capabilities#{c["id"]}"{cur}>{c["nav"]}</a></li>')
-
-    drawer_work_open = " open" if work_section else ""
-    drawer_cap_open = " open" if cap_section else ""
-    work_hidden = "" if work_section else " hidden"
-    cap_hidden = "" if cap_section else " hidden"
-    work_exp = "true" if work_section else "false"
-    cap_exp = "true" if cap_section else "false"
+    def cur(key):
+        return ' aria-current="page"' if here == key else ""
 
     return f"""<body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -378,22 +353,10 @@ def nav(here, sub=None):
       <a class="home" href="/" aria-label="MJL Collective, home"><img src="{LOCK}" alt="MJL Collective" width="634" height="164"></a>
       <nav class="nav" aria-label="Main">
         <ul>
-          <li class="{work_cls.strip()}">
-            <a href="/work" aria-haspopup="true" aria-expanded="false"{work_a}>Work</a>
-            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="nav-work-sub" aria-label="Work sections"></button>
-            <ul class="sub" id="nav-work-sub">
-              {''.join(work_items)}
-            </ul>
-          </li>
-          <li class="{cap_cls.strip()}">
-            <a href="/capabilities" aria-haspopup="true" aria-expanded="false"{cap_a}>Capabilities</a>
-            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="nav-cap-sub" aria-label="Capability sections"></button>
-            <ul class="sub" id="nav-cap-sub">
-              {''.join(cap_items)}
-            </ul>
-          </li>
-          <li><a href="/about"{about_a}>About</a></li>
-          <li><a href="/contact"{contact_a}>Contact</a></li>
+          <li><a href="/work"{cur("work")}>Work</a></li>
+          <li><a href="/capabilities"{cur("capabilities")}>Capabilities</a></li>
+          <li><a href="/about"{cur("about")}>About</a></li>
+          <li><a href="/contact"{cur("contact")}>Contact</a></li>
           <li class="sep"><a href="/clients">Client login</a></li>
         </ul>
       </nav>
@@ -405,26 +368,10 @@ def nav(here, sub=None):
   </header>
   <nav class="drawer" id="drawer" aria-label="Menu">
     <ul>
-      <li class="has-sub{drawer_work_open}">
-        <div class="drawer-row">
-          <a href="/work"{work_a}>Work</a>
-          <button class="sub-toggle" type="button" aria-expanded="{work_exp}" aria-controls="drawer-work-sub" aria-label="Work sections"></button>
-        </div>
-        <ul class="sub" id="drawer-work-sub"{work_hidden}>
-          {''.join(work_items)}
-        </ul>
-      </li>
-      <li class="has-sub{drawer_cap_open}">
-        <div class="drawer-row">
-          <a href="/capabilities"{cap_a}>Capabilities</a>
-          <button class="sub-toggle" type="button" aria-expanded="{cap_exp}" aria-controls="drawer-cap-sub" aria-label="Capability sections"></button>
-        </div>
-        <ul class="sub" id="drawer-cap-sub"{cap_hidden}>
-          {''.join(cap_items)}
-        </ul>
-      </li>
-      <li><a href="/about"{about_a}>About</a></li>
-      <li><a href="/contact"{contact_a}>Contact</a></li>
+      <li><a href="/work"{cur("work")}>Work</a></li>
+      <li><a href="/capabilities"{cur("capabilities")}>Capabilities</a></li>
+      <li><a href="/about"{cur("about")}>About</a></li>
+      <li><a href="/contact"{cur("contact")}>Contact</a></li>
       <li><a href="/clients">Client login</a></li>
     </ul>
     <p class="mail">Or email us at <a href="mailto:{EMAIL}">{EMAIL}</a></p>
@@ -486,6 +433,7 @@ def foot(here, slim=False, legal_current=None):
   </footer>
 
   <script src="/assets/site.js?v={V}"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
 """
@@ -681,6 +629,15 @@ def also_block():
     </section>"""
 
 
+def hero_panel(kind, src, srcset, width, height, label, eager=False):
+    fetch = ' fetchpriority="high"' if eager else ""
+    loading = "eager" if eager else "lazy"
+    return f"""<a class="hero-col {kind}" href="/work">
+          <img src="{src}" srcset="{srcset}" sizes="(max-width: 700px) 50vw, 25vw" alt="" width="{width}" height="{height}"{fetch} decoding="async" loading="{loading}">
+          <span class="hero-col-name"><span class="hero-col-t">{label}</span></span>
+        </a>"""
+
+
 def render_home():
     desc = LEDE
     title = "MJL Collective | The infrastructure behind what\u2019s next"
@@ -694,20 +651,54 @@ def render_home():
         + '/assets/mitchell-square-512.webp"},'
         '"knowsAbout":["digital experiences","email and audience","brand and creative","partnerships and commerce","intelligence and automation","analytics and performance"]}'
     )
+    panels = [
+        hero_panel(
+            "businesses",
+            "/assets/hero/home-businesses-1600.webp?v=20261210t",
+            "/assets/hero/home-businesses-800.webp?v=20261210t 800w, /assets/hero/home-businesses-1600.webp?v=20261210t 1600w",
+            800, 1378, "Businesses", True,
+        ),
+        hero_panel(
+            "creators",
+            "/assets/hero/home-creators-1600.webp?v=20261203j",
+            "/assets/hero/home-creators-800.webp?v=20261203j 800w, /assets/hero/home-creators-1600.webp?v=20261203j 1600w",
+            800, 1320, "Creators", True,
+        ),
+        hero_panel(
+            "athletes",
+            "/assets/hero/home-athletes-1600.webp?v=20261203h",
+            "/assets/hero/home-athletes-800.webp?v=20261203h 720w, /assets/hero/home-athletes-1600.webp?v=20261203h 1200w",
+            720, 900, "Athletes",
+        ),
+        hero_panel(
+            "musicians",
+            "/assets/hero/home-musicians-1600.webp?v=20261210t",
+            "/assets/hero/home-musicians-800.webp?v=20261210t 800w, /assets/hero/home-musicians-1600.webp?v=20261210t 1365w",
+            800, 1200, "Musicians",
+        ),
+    ]
     body = f"""
   <main id="main">
-    <section class="opening">
-      <div class="wrap">
-        <h1 id="hello">The infrastructure behind what&rsquo;s next.</h1>
-        <p>{LEDE}</p>
-        <div class="actions">
-          <a class="btn" href="/work">Explore Our Work</a>
-          <a class="link" href="/contact">Work With Us</a>
+    <section class="hero-cols" aria-labelledby="hello">
+      <div class="wrap hero-cols-intro">
+        <h1 class="studio-line" id="hello">The infrastructure behind what&rsquo;s next.</h1>
+      </div>
+      <div class="hero-cols-grid">
+        {''.join(panels)}
+      </div>
+    </section>
+    <section class="band home-lead">
+      <div class="wrap two">
+        <h2>A digital and brand studio.</h2>
+        <div>
+          <p>{LEDE}</p>
+          <div class="actions">
+            <a class="btn" href="/work">Explore Our Work</a>
+            <a class="link" href="/contact">Work With Us</a>
+          </div>
         </div>
       </div>
     </section>
-    {studies_block(eager_first=True)}
-    {upcoming_block()}
     {how_block()}
     <section class="band" aria-labelledby="cap-h">
       <div class="wrap">
@@ -724,20 +715,54 @@ def render_home():
     return page(title, desc, "/", "", body, jsonld=jsonld)
 
 
+# Featured set first, then every other client on the live work page.
+# image None means a type tile. No invented photography.
+WORK_GRID = [
+    ("annie", "Annie Culbertson", "/work/annie-culbertson", False, "annie-work-d-1800.webp", "The ABC Styling lookbook", "Digital experience and website development.", None),
+    ("denise", "Denise Mercedes", "/work/denise-mercedes", False, "denise-home-d-1800.webp", "The Denise Mercedes home page", "Digital experience, website development, and weekly email.", None),
+    ("miranda", "Miranda Parker", "/work/miranda-parker", False, "miranda-email-d-1800.webp?v=20261103", "Miranda Parker\u2019s weekly email", "A weekly shoppable email.", "weekly"),
+    ("ashley", "Ashley", "/work/sweet-southern-prep", False, None, "", "Sweet Southern Prep", None),
+    ("loftus", "Loftus Construction", "https://loftus-direction-b-dark.vercel.app", True, "loftus-live-d-1800.webp", "The Loftus Construction site", "Heavy civil work, on the site.", None),
+    ("marie", "Marie McCool", "https://mariemccool.com", True, "marie-home-d-1800.webp", "The Marie McCool home page", "The career, on the site.", None),
+    ("aspen", "Aspen", "https://www.aspen-music.com", True, "aspen-home-d-1800.webp?v=20261116", "The Aspen home page", "Music, on the site.", None),
+    ("arden", "Arden Collective", "https://ardencollective.co", True, "arden-home-d-1800.webp", "The Arden Collective home page", "A management practice, on the site.", None),
+    ("lewiston", "Lewiston Design &amp; Build", "https://lewistondesignbuild.com", True, "lewiston-projects-d-1800.webp", "The Lewiston projects page", "Custom homes, with the projects on the page.", None),
+    ("simos", "Simo\u2019s Barbering", "https://www.simosbarbering.com", True, "simos-top-d-1800.webp", "The Simo\u2019s site", "A barbershop.", None),
+    ("george", "George Gravenstine Agency", "https://georgeinsurance.agency", True, "george-home-d-1800.webp", "The George Gravenstine home page", "An insurance agency.", None),
+    ("blue", "BlueThreadz", "https://www.bluethreadz.com", True, "bluethreadz-home-d-1800.webp", "The BlueThreadz home page", "Embroidery and printing.", None),
+    ("dorothy", "Dorothy\u2019s Flower Shop", "https://www.dorothysflower.shop", True, "dorothy-home-d-1800.webp", "The Dorothy\u2019s Flower Shop home page", "A flower shop.", None),
+]
+
+
+def work_grid():
+    cards = []
+    for i, (key, name, href, external, image, alt, line, anchor) in enumerate(WORK_GRID):
+        extra = ' target="_blank" rel="noopener"' if external else ""
+        idattr = f' id="{anchor}"' if anchor else ""
+        loading = "eager" if i < 2 else "lazy"
+        if image:
+            media = f'<img src="/assets/shots/{image}" alt="{attr(alt)}" width="1440" height="900" loading="{loading}" decoding="async">'
+        else:
+            media = '<span class="type-tile">Ashley</span>'
+        cards.append(
+            f'<a class="client" href="{href}"{extra}{idattr}>{media}<span><strong>{name}</strong> {line}</span></a>'
+        )
+    return '<section class="client-grid wrap" aria-label="Client work">' + "".join(cards) + "</section>"
+
+
 def render_work():
     title = "Work | MJL Collective"
-    desc = "Selected work by MJL Collective: Annie Culbertson, Denise Mercedes, Miranda Parker, and Ashley of Sweet Southern Prep. Dr. Jenn Simmons and PerfeQTion Imaging are upcoming."
+    desc = "Work by MJL Collective: Annie Culbertson, Denise Mercedes, Miranda Parker, Ashley of Sweet Southern Prep, Loftus Construction, Marie McCool, Aspen, Arden Collective, Lewiston Design and Build, Simo\u2019s Barbering, George Gravenstine Agency, BlueThreadz, and Dorothy\u2019s Flower Shop."
     body = f"""
   <main id="main">
     <section class="page-hero">
       <div class="wrap">
-        <h1>Selected work</h1>
+        <h1>The work</h1>
         <p class="identity">{IDENTITY} The portfolio is the relationships, and the infrastructure behind them.</p>
       </div>
     </section>
-    {studies_block(eager_first=True)}
+    {work_grid()}
     {upcoming_block()}
-    {also_block()}
     {preview_form()}
   </main>
 """
