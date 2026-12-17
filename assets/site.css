@@ -886,7 +886,9 @@ figcaption strong { font: 400 21px/1.2 var(--display); color: var(--ink); margin
 }
 .sample-card p { margin: 0; }
 .sample-head { display: flex; align-items: center; gap: 12px; }
-.sample-mark { flex: 0 0 auto; width: 36px; height: 36px; background: var(--ink); border-radius: 6px; }
+.sample-mark { flex: 0 0 auto; width: 36px; height: 36px; display: block; line-height: 0; }
+.sample-mark svg { display: block; width: 36px; height: 36px; }
+a:has(> .sample-card) { text-decoration: none; color: inherit; }
 .sample-head > div { min-width: 0; flex: 1 1 auto; }
 .sample-name { font-size: 18px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.15; }
 .sample-site { margin-top: 2px; font-size: 13px; color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; }

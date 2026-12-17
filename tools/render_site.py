@@ -15,7 +15,7 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://mjlcollective.com"
-V = "20261217h"
+V = "20261217i"
 LOCK = "/assets/lockup-ink.svg?v=m11"
 EMAIL = "mitchell@mjlcollective.com"
 
@@ -583,7 +583,7 @@ def sample_card(extra=""):
     klass = "sample-card" + (f" {extra}" if extra else "")
     return f"""<div class="{klass}">
       <div class="sample-head">
-        <span class="sample-mark" aria-hidden="true"></span>
+        <span class="sample-mark" aria-hidden="true"><svg viewBox="0 0 36 36" width="36" height="36" focusable="false"><rect width="36" height="36" rx="6" fill="#1c1a17"/><circle cx="18" cy="16" r="5.5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M12.5 26.5c1.6-3.4 3.6-5 5.5-5s3.9 1.6 5.5 5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>
         <div>
           <p class="sample-name">Sample client</p>
           <p class="sample-site">sample.example</p>
