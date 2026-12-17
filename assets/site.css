@@ -368,6 +368,20 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .trusted-track img { position: absolute; inset: 0; margin: auto; object-fit: contain; }
 .trusted-track img.mark-stack { width: 70%; height: 82%; }
 .trusted-track img.mark-wide { width: 90%; height: 46%; }
+.trusted-track li a.mark-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px 12px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(16px, 1.35vw, 26px);
+  line-height: 1.05;
+  color: var(--ink);
+  text-decoration: none;
+  text-wrap: balance;
+}
 @media (min-width: 720px) { .trusted-row { --cols: 4; --gap: 16px; --dur: 72s; } }
 @media (min-width: 1100px) { .trusted-row { --cols: 6.5; --gap: 18px; --dur: 56s; } }
 @media (prefers-reduced-motion: reduce) {
@@ -794,6 +808,7 @@ figcaption strong { font: 400 21px/1.2 var(--display); color: var(--ink); margin
 @media (min-width: 720px) { .client-grid { grid-template-columns: 1fr 1fr; } }
 .client { display: block; text-decoration: none; color: inherit; }
 .client img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; display: block; background: var(--cement); }
+.client img.contain-shot { object-fit: contain; object-position: center center; background: #fcfaf8; }
 .client span { display: block; margin-top: 10px; font-family: var(--sans); font-size: 15px; color: var(--ink-2); }
 .client strong { display: block; font-family: var(--display); font-weight: 400; font-style: normal; font-size: clamp(26px, 2.4vw, 34px); color: var(--ink); margin-bottom: 2px; }
 .work-top .work-cover { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
@@ -855,6 +870,26 @@ figcaption strong { font: 400 21px/1.2 var(--display); color: var(--ink); margin
 .offer-thumb { margin: 0 0 16px; }
 .offer-still { margin: 0 0 22px; }
 .offer-contain { object-fit: contain; object-position: center; background: #efece7; aspect-ratio: auto; height: auto; }
+.offer-thumb.contain-shot, .toc-still.contain-shot { object-fit: contain; object-position: center center; background: #fcfaf8; }
+.offer-hero {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: top center;
+  background: #fcfaf8;
+  display: block;
+  margin: 0 0 22px;
+}
+.offer-portrait {
+  width: auto;
+  max-width: min(100%, 560px);
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 0 22px;
+}
 .offer-pitch { max-width: 920px; padding-bottom: clamp(48px, 7vw, 96px); }
 .offer-pitch .actions { margin-top: 22px; }
 .nav .sub { min-width: 240px; }
@@ -930,6 +965,19 @@ figcaption strong { font: 400 21px/1.2 var(--display); color: var(--ink); margin
   .toc a { grid-template-columns: 64px minmax(220px, 340px) minmax(0, 1fr); align-items: baseline; gap: 12px 32px; }
   .toc .num { padding-top: 0; }
   .toc p { margin: 0; }
+}
+.toc-still {
+  grid-column: 1 / -1;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  background: var(--cement);
+}
+@media (min-width: 860px) {
+  .toc a { align-items: center; }
+  .toc-still { grid-column: 3; width: min(100%, 420px); justify-self: end; }
 }
 .toc a:hover strong { text-decoration: underline; text-underline-offset: 6px; }
 .band .after { display: inline-block; margin-top: 8px; }

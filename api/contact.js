@@ -230,13 +230,13 @@ module.exports = async function handler(req, res) {
   // safely delivered, so a failure here never surfaces an error.
   const confirmHtml = shell(`
 <h1 style="margin:0 0 18px 0;font-size:28px;font-weight:normal;line-height:1.2;">Got your message, ${esc(firstName)}.</h1>
-<p style="margin:0;font-size:16px;line-height:1.65;">Your note is in my inbox. I read every message personally, and I will get back to you shortly with next steps.</p>
+<p style="margin:0;font-size:16px;line-height:1.65;">Your message is in the studio inbox. We will write back soon.</p>
 <div style="margin:24px 0 0 0;padding:16px 20px;border-left:2px solid #cfd3d0;color:#4e504e;font-size:14px;line-height:1.6;">${msgHtml}</div>
 ${signoff}`);
 
   const confirmText = `Got your message, ${firstName}.
 
-Your note is in my inbox. I read every message personally, and I will get back to you shortly with next steps.
+Your message is in the studio inbox. We will write back soon.
 
 Thank you,
 Mitchell Lisa

@@ -15,7 +15,7 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://mjlcollective.com"
-V = "20261217e"
+V = "20261217f"
 LOCK = "/assets/lockup-ink.svg?v=m11"
 EMAIL = "mitchell@mjlcollective.com"
 
@@ -26,7 +26,7 @@ WORK = [
         "name": "Annie Culbertson",
         "summary": "Digital experience and website development.",
         "client": "Annie Culbertson is the stylist behind ABC Styling. The site is anniebculbertson.com.",
-        "opportunity": "The practice needed a site for the looks and the services.",
+        "opportunity": "A site for the looks and the services.",
         "involvement": "We designed and built the digital experience.",
         "holds": "The site holds a lookbook of styled looks and a menu of styling services. The home page places Annie in a black coat beside the ABC Styling wordmark, with services set on oxblood. On a phone, the site opens on Annie in a black cape and the offer of 8 to 10 new looks from your own closet.",
         "url": "https://www.anniebculbertson.com",
@@ -42,7 +42,7 @@ WORK = [
         "name": "Denise Mercedes",
         "summary": "Digital experience, website development, and weekly email infrastructure.",
         "client": "Denise Mercedes. The site is denisemmercedes.com.",
-        "opportunity": "The looks needed a site, a way to shop them, and a weekly email behind that.",
+        "opportunity": "A site, a way to shop the looks, and a weekly email.",
         "involvement": "We built the site and the weekly email infrastructure that runs with it.",
         "holds": "The home page shows Denise in an olive dress on a city street at night, beside her name, with Shop my looks. The weekly email is part of the same infrastructure.",
         "url": "https://www.denisemmercedes.com",
@@ -58,7 +58,7 @@ WORK = [
         "name": "Miranda Parker",
         "summary": "Ongoing strategy and execution of her weekly shoppable email newsletter.",
         "client": "Miranda Parker.",
-        "opportunity": "The practice needed a weekly shoppable email, carried as an ongoing engagement.",
+        "opportunity": "A weekly shoppable email, carried as an ongoing engagement.",
         "involvement": "We handle the strategy and the execution of the newsletter, week by week.",
         "holds": "One issue is titled What I wore, Oct 28 to 31. The first look is a black leather jacket and light jeans. The same email is built for the desktop and the phone.",
         "url": "https://www.instagram.com/mirandaparker/",
@@ -75,7 +75,7 @@ WORK = [
         "name": "Ashley, Sweet Southern Prep",
         "summary": "Brand partnership sourcing, management, and strategic commercial opportunities.",
         "client": "Ashley, of Sweet Southern Prep.",
-        "opportunity": "The commercial side of the brand: partnerships, and the opportunities that come with them.",
+        "opportunity": "Partnership sourcing, management, and strategic commercial opportunities.",
         "involvement": "We source brand partnerships, manage those relationships, and develop strategic commercial opportunities.",
         "holds": "The work is partnership sourcing, management, and strategic commercial opportunities. Her site, sweetsouthernprep.com, is the public home of the brand.",
         "url": "https://sweetsouthernprep.com/",
@@ -93,9 +93,10 @@ WORK = [
         "name": "Dr. Jenn Simmons",
         "summary": "Brand redevelopment and product packaging.",
         "client": "Dr. Jenn Simmons.",
-        "opportunity": "The brand needed a public face for the practice and for PerfeQTion Imaging.",
+        "opportunity": "Brand redevelopment and product packaging for Dr. Jenn Simmons.",
         "involvement": "Brand redevelopment and product packaging.",
-        "holds": "The portrait published with PerfeQTion Imaging is the public photograph of Dr. Jenn Simmons. jennsimmonsmd.com does not currently resolve to a site.",
+        "holds": "Brand redevelopment and product packaging.",
+        "still_fit": "portrait",
         "url": "https://www.perfeqtionimaging.com/",
         "url_label": "See PerfeQTion Imaging",
         "still": "jenn-portrait-d-1800.webp",
@@ -111,12 +112,13 @@ WORK = [
         "name": "PerfeQTion Imaging",
         "summary": "Brand redevelopment and product packaging.",
         "client": "PerfeQTion Imaging.",
-        "opportunity": "The imaging practice needed a brand that could be seen in public.",
+        "opportunity": "Brand redevelopment and product packaging for PerfeQTion Imaging.",
         "involvement": "Brand redevelopment and product packaging.",
-        "holds": "The brand is on display at perfeqtionimaging.com, including the portrait of Dr. Jenn Simmons and the PerfeQTion name.",
+        "holds": "The homepage and the Terrain Test box. The homepage carries the PerfeQTion name and the portrait of Dr. Jenn Simmons.",
         "url": "https://www.perfeqtionimaging.com/",
         "url_label": "See the site",
-        "still": "perfeqtion-newest-home-d-1800.webp",
+        "still": "perfeqtion-newest-hero-d-1800.webp",
+        "still_fit": "hero",
         "still_alt": "The newest PerfeQTion Imaging homepage",
         "still2": "terrain-test-new-version.png",
         "still2_alt": "The Terrain Test box",
@@ -159,11 +161,12 @@ CAPABILITIES = [
         "title": "Brand and creative",
         "nav": "Brand and creative",
         "also": ["brand-identity"],
-        "visual": "perfeqtion-newest-home-d-1800.webp",
+        "visual": "perfeqtion-newest-hero-d-1800.webp",
         "visual_alt": "The newest PerfeQTion Imaging homepage",
+        "visual_fit": "contain",
         "visuals": [
-            ("perfeqtion-newest-home-d-1800.webp", "The newest PerfeQTion Imaging homepage"),
-            ("terrain-test-new-version.png", "The Terrain Test box"),
+            ("perfeqtion-newest-hero-d-1800.webp", "The newest PerfeQTion Imaging homepage", "hero"),
+            ("terrain-test-new-version.png", "The Terrain Test box", "contain"),
         ],
         "gloss": "Identity, art direction, packaging, and guidelines.",
         "items": "Brand strategy. Visual identity. Art direction. Product packaging. Brand guidelines. Creative development.",
@@ -235,6 +238,13 @@ LOGOS = [
     ("https://www.dorothysflower.shop", "/assets/logos/dorothy.webp", 700, 1337, "stack", "Dorothy\u2019s Flower Shop", True),
 ]
 
+# No logo file exists for these three. Named marks only: the real name, no drawn logo.
+NAMES = [
+    ("/work/sweet-southern-prep", "Ashley"),
+    ("/work/jenn-simmons", "Dr. Jenn Simmons"),
+    ("/work/perfeqtion-imaging", "PerfeQTion Imaging"),
+]
+
 # stem, alt, width, height, query
 SHOTS = {
     "annie": {
@@ -254,8 +264,8 @@ SHOTS = {
         "p": ("miranda-email-p", "The same weekly email on a phone: What I wore, Oct 28 to 31, and the first look", 390, 844, ""),
     },
     "portal": {
-        "d": ("portal-thread-d", "An edit thread in the client portal: a request to change Saturday hours, and my reply that it is done", 1440, 900, "?v=20261015w"),
-        "p": ("portal-alerts-p", "Alert settings in the client portal on a phone: email me and text me when MJL replies", 390, 844, "?v=20261015w"),
+        "d": ("portal-thread-d", "An edit thread in the client portal: a request to change Saturday hours, and the reply that it is done", 1440, 900, "?v=20261015w"),
+        "p": ("portal-alerts-p", "Alert settings in the client portal on a phone: email and text when MJL replies", 390, 844, "?v=20261015w"),
     },
 }
 
@@ -570,8 +580,9 @@ def upcoming_block():
 def toc():
     rows = []
     for c in CAPABILITIES:
+        fit = " contain-shot" if c.get("visual_fit") == "contain" else ""
         rows.append(
-            f"""<li><a href="/capabilities/{c["id"]}"><span class="num">{c["num"]}</span><span><strong>{c["title"]}</strong><p>{c["gloss"]}</p></span></a></li>"""
+            f"""<li><a href="/capabilities/{c["id"]}"><span class="num">{c["num"]}</span><span><strong>{c["title"]}</strong><p>{c["gloss"]}</p></span><img class="toc-still{fit}" src="/assets/shots/{c["visual"]}" alt="{attr(c["visual_alt"])}" width="1440" height="900"></a></li>"""
         )
     return '<ol class="toc">' + "".join(rows) + "</ol>"
 
@@ -592,8 +603,20 @@ def logo_row():
             f'<img class="{klass}" src="{src}" width="{w}" height="{h}"{alt_attr} loading="lazy"></a></li>'
         )
 
-    first = "".join(li(item, False) for item in LOGOS)
-    second = "".join(li(item, True) for item in LOGOS)
+    def name_li(item, hidden):
+        href, label = item
+        tab = ' tabindex="-1"' if hidden else ""
+        return f'<li><a class="mark-name" href="{href}"{tab}>{esc(label)}</a></li>'
+
+    # Featured case studies first, then the clients that already have logo files.
+    marks = [li(item, False) for item in LOGOS[:3]]
+    marks += [name_li(item, False) for item in NAMES]
+    marks += [li(item, False) for item in LOGOS[3:]]
+    hidden_marks = [li(item, True) for item in LOGOS[:3]]
+    hidden_marks += [name_li(item, True) for item in NAMES]
+    hidden_marks += [li(item, True) for item in LOGOS[3:]]
+    first = "".join(marks)
+    second = "".join(hidden_marks)
     return f"""
     <section class="clients" aria-labelledby="clients-h">
       <div class="wrap">
@@ -668,7 +691,7 @@ def preview_form(division=None, handle_label="Instagram or site"):
           </div>
           <div class="cf-foot">
             <button class="btn" type="submit">Request my preview</button>
-            <p class="cf-note" hidden>Something went wrong. <a href="mailto:{EMAIL}?subject=Preview%20request">Email me directly instead</a>.</p>
+            <p class="cf-note" hidden>Something went wrong. <a href="mailto:{EMAIL}?subject=Preview%20request">Email the studio instead</a>.</p>
           </div>
           <div class="cf-sent" hidden>
             <p class="big">Got it.</p>
@@ -788,8 +811,8 @@ WORK_GRID = [
     ("denise", "Denise Mercedes", "/work/denise-mercedes", False, "denise-home-d-1800.webp", "The Denise Mercedes home page", "Digital experience, website development, and weekly email.", None),
     ("miranda", "Miranda Parker", "/work/miranda-parker", False, "miranda-email-d-1800.webp?v=20261103", "Miranda Parker\u2019s weekly email", "A weekly shoppable email.", "weekly"),
     ("ashley", "Ashley", "/work/sweet-southern-prep", False, "ashley-home-d-1800.webp", "The Sweet Southern Prep home page", "Sweet Southern Prep", None),
-    ("jenn", "Dr. Jenn Simmons", "/work/jenn-simmons", False, "jenn-portrait-d-1800.webp", "Dr. Jenn Simmons", "Brand redevelopment and product packaging.", None),
-    ("perfeqtion", "PerfeQTion Imaging", "/work/perfeqtion-imaging", False, "perfeqtion-newest-home-d-1800.webp", "The newest PerfeQTion Imaging homepage", "Brand redevelopment and product packaging.", None),
+    ("jenn", "Dr. Jenn Simmons", "/work/jenn-simmons", False, "jenn-portrait-tile-d-1800.webp", "Dr. Jenn Simmons", "Brand redevelopment and product packaging.", None),
+    ("perfeqtion", "PerfeQTion Imaging", "/work/perfeqtion-imaging", False, "perfeqtion-newest-hero-d-1800.webp", "The newest PerfeQTion Imaging homepage", "Brand redevelopment and product packaging.", None),
     ("loftus", "Loftus Construction", "https://loftus-direction-b-dark.vercel.app", True, "loftus-live-d-1800.webp", "The Loftus Construction site", "Heavy civil work, on the site.", None),
     ("marie", "Marie McCool", "https://mariemccool.com", True, "marie-home-d-1800.webp", "The Marie McCool home page", "The career, on the site.", None),
     ("aspen", "Aspen", "https://www.aspen-music.com", True, "aspen-home-d-1800.webp?v=20261116", "The Aspen home page", "Music, on the site.", None),
@@ -808,7 +831,8 @@ def client_card(row, eager=False):
     idattr = f' id="{anchor}"' if anchor else ""
     loading = "eager" if eager else "lazy"
     if image:
-        media = f'<img src="/assets/shots/{image}" alt="{attr(alt)}" width="1440" height="900" loading="{loading}" decoding="async">'
+        fit = " contain-shot" if key == "perfeqtion" else ""
+        media = f'<img class="{fit.strip()}" src="/assets/shots/{image}" alt="{attr(alt)}" width="1440" height="900" loading="{loading}" decoding="async">' if fit else f'<img src="/assets/shots/{image}" alt="{attr(alt)}" width="1440" height="900" loading="{loading}" decoding="async">'
     else:
         media = f'<span class="type-tile">{esc(name)}</span>'
     return f'<a class="client" href="{href}"{extra}{idattr}>{media}<span><strong>{esc(name)}</strong> {esc(line)}</span></a>'
@@ -827,7 +851,7 @@ def work_grid():
 
 def render_work():
     title = "Work | MJL Collective"
-    desc = "Work by MJL Collective: Annie Culbertson, Denise Mercedes, Miranda Parker, Ashley of Sweet Southern Prep, Loftus Construction, Marie McCool, Aspen, Arden Collective, Lewiston Design and Build, Simo\u2019s Barbering, George Gravenstine Agency, BlueThreadz, and Dorothy\u2019s Flower Shop."
+    desc = "Work by MJL Collective: Annie Culbertson, Denise Mercedes, Miranda Parker, Ashley of Sweet Southern Prep, Dr. Jenn Simmons, PerfeQTion Imaging, Loftus Construction, Marie McCool, Aspen, Arden Collective, Lewiston Design and Build, Simo\u2019s Barbering, George Gravenstine Agency, BlueThreadz, and Dorothy\u2019s Flower Shop."
     body = f"""
   <main id="main">
     <section class="page-hero">
@@ -988,7 +1012,13 @@ def render_case(w, index, items):
     desc = f"{w['name']}. {w['summary']}"
     art = ""
     if w.get("still"):
-        art = f'<img class="offer-still" src="/assets/shots/{w["still"]}" alt="{attr(w.get("still_alt") or w["name"])}" width="1440" height="900">'
+        fit = w.get("still_fit")
+        if fit == "hero":
+            art = f'<img class="offer-hero" src="/assets/shots/{w["still"]}" alt="{attr(w.get("still_alt") or w["name"])}" width="1440" height="760">'
+        elif fit == "portrait":
+            art = f'<img class="offer-portrait" src="/assets/shots/{w["still"]}" alt="{attr(w.get("still_alt") or w["name"])}" width="1100" height="1375">'
+        else:
+            art = f'<img class="offer-still" src="/assets/shots/{w["still"]}" alt="{attr(w.get("still_alt") or w["name"])}" width="1440" height="900">'
         if w.get("still2"):
             art += f'<img class="offer-still offer-contain" src="/assets/shots/{w["still2"]}" alt="{attr(w.get("still2_alt") or w["name"])}" width="1800" height="1271">'
     elif w["shots"]:
@@ -1025,7 +1055,6 @@ def render_case(w, index, items):
       <div class="wrap">
         <p class="kicker">{w["summary"]}</p>
         <h1>{w["name"]}</h1>
-        <p class="identity">{IDENTITY}</p>
       </div>
     </section>
     <div class="wrap {layout}">
@@ -1078,7 +1107,8 @@ def render_capabilities():
         seen = ""
         if seen_links:
             seen = '<p class="seen">In the work: ' + ", ".join(seen_links) + ".</p>"
-        visual = f'<a href="/capabilities/{c["id"]}"><img class="offer-thumb" src="/assets/shots/{c["visual"]}" alt="{attr(c["visual_alt"])}" width="1440" height="900"></a>'
+        thumb_fit = " contain-shot" if c.get("visual_fit") == "contain" else ""
+        visual = f'<a href="/capabilities/{c["id"]}"><img class="offer-thumb{thumb_fit}" src="/assets/shots/{c["visual"]}" alt="{attr(c["visual_alt"])}" width="1440" height="900"></a>'
         rows.append(
             f"""
       <section class="ledger" id="{c["id"]}">
@@ -1122,9 +1152,13 @@ def render_capability(c):
         seen = "<p>In the work: " + ", ".join(seen_links) + ".</p>"
     shots = c.get("visuals") or [(c["visual"], c["visual_alt"])]
     figures = []
-    for i, (src, alt) in enumerate(shots):
-        if "terrain" in src:
+    for item in shots:
+        src, alt = item[0], item[1]
+        fit = item[2] if len(item) > 2 else ""
+        if fit == "contain" or "terrain" in src:
             figures.append(f'<img class="offer-still offer-contain" src="/assets/shots/{src}" alt="{attr(alt)}" width="1800" height="1271">')
+        elif fit == "hero":
+            figures.append(f'<img class="offer-hero" src="/assets/shots/{src}" alt="{attr(alt)}" width="1440" height="760">')
         else:
             figures.append(f'<img class="offer-still" src="/assets/shots/{src}" alt="{attr(alt)}" width="1440" height="900">')
     rest = f"""
@@ -1205,11 +1239,11 @@ def render_contact():
           </div>
           <div class="cf-foot">
             <button class="btn" type="submit">Send message</button>
-            <p class="cf-note" hidden>Something went wrong. <a href="mailto:{EMAIL}?subject=MJL%20Collective%20meeting%20request">Email me directly instead</a>.</p>
+            <p class="cf-note" hidden>Something went wrong. <a href="mailto:{EMAIL}?subject=MJL%20Collective%20meeting%20request">Email the studio instead</a>.</p>
           </div>
           <div class="cf-sent" hidden>
             <p class="big">Got it.</p>
-            <p>Your message is in my inbox. I will write back soon.</p>
+            <p>Your message is in the studio inbox. We will write back soon.</p>
           </div>
         </form>
         <aside>
@@ -1328,6 +1362,8 @@ def patch_legal_files():
         text = re.sub(r"<header class=\"bar\"[\s\S]*?<main id=\"main\">", header + "\n  <main id=\"main\">", text, count=1)
         footer = footer_only(path)
         text = re.sub(r"<footer class=\"foot[\s\S]*?</footer>", footer, text, count=1)
+        if "/_vercel/insights/script.js" not in text:
+            text = text.replace("</body>", '  <script defer src="/_vercel/insights/script.js"></script>\n</body>', 1)
         file.write_text(text)
         src = ROOT / "tools" / "content" / name.replace(".html", ".head.html")
         if src.exists():
