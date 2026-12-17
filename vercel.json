@@ -28,6 +28,16 @@
       "source": "/privacy-policy",
       "destination": "/privacy",
       "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/capabilities",
+      "permanent": true
+    },
+    {
+      "source": "/partners",
+      "destination": "/work",
+      "permanent": true
     }
   ]
 }
