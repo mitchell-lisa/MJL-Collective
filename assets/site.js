@@ -176,83 +176,34 @@
   addEventListener("pageshow", function () { if (isOpen) set(false, true); });
 })();
 
-// Work sub-pages: a dropdown on the desktop bar, and an expandable group
-// in the phone menu. The Work link still goes to the Work page once the menu is open.
+// The Capabilities link always navigates. Only its button controls the menu.
 (function () {
-  function bind(item, isDrawer) {
-    var btn = item.querySelector(".sub-toggle");
-    var sub = item.querySelector(":scope > .sub");
-    var link = item.querySelector(":scope > a");
-    if (!btn || !sub) return;
-    var closeTimer = null;
-    var armed = false;
-    var suppressFocus = false;
-    function setOpen(on) {
-      item.classList.toggle("open", on);
-      if (!on) armed = false;
-      btn.setAttribute("aria-expanded", on ? "true" : "false");
-      if (link) link.setAttribute("aria-expanded", on ? "true" : "false");
-      if (isDrawer) {
-        if (on) sub.removeAttribute("hidden");
-        else sub.setAttribute("hidden", "");
-      }
+  document.querySelectorAll(".has-sub").forEach(function (item) {
+    var button = item.querySelector(".sub-toggle");
+    var menu = item.querySelector(".sub");
+    var desktop = item.closest(".nav");
+    function setOpen(open) {
+      item.classList.toggle("open", open);
+      button.setAttribute("aria-expanded", String(open));
+      menu.hidden = !open;
     }
-    function cancelClose() {
-      if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
-    }
-    function scheduleClose() {
-      cancelClose();
-      closeTimer = setTimeout(function () { setOpen(false); }, 250);
-    }
-    if (isDrawer && item.classList.contains("open")) setOpen(true);
-    btn.addEventListener("click", function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      cancelClose();
-      setOpen(btn.getAttribute("aria-expanded") !== "true");
+    button.addEventListener("click", function () {
+      setOpen(!item.classList.contains("open"));
     });
-    if (!isDrawer) {
-      item.addEventListener("mouseenter", function () { cancelClose(); setOpen(true); });
-      item.addEventListener("mouseleave", function () {
-        if (item.contains(document.activeElement)) return;
-        scheduleClose();
-      });
-      item.addEventListener("focusin", function () {
-        if (suppressFocus) return;
-        cancelClose();
-        setOpen(true);
-      });
-      item.addEventListener("focusout", function (e) {
-        if (!item.contains(e.relatedTarget)) scheduleClose();
-      });
-      if (link) {
-        link.addEventListener("click", function (e) {
-          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-          if (!armed) {
-            e.preventDefault();
-            cancelClose();
-            setOpen(true);
-            armed = true;
-          }
-        });
+    if (!desktop) return;
+    document.addEventListener("click", function (event) {
+      if (!item.contains(event.target)) setOpen(false);
+    });
+    item.addEventListener("focusout", function (event) {
+      if (!item.contains(event.relatedTarget)) setOpen(false);
+    });
+    item.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && item.classList.contains("open")) {
+        setOpen(false);
+        button.focus();
       }
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && item.classList.contains("open")) {
-          e.preventDefault();
-          cancelClose();
-          suppressFocus = true;
-          setOpen(false);
-          if (link) link.focus();
-          setTimeout(function () { suppressFocus = false; }, 0);
-        }
-      });
-      document.addEventListener("click", function (e) {
-        if (!item.contains(e.target)) { cancelClose(); setOpen(false); }
-      });
-    }
-  }
-  [].slice.call(document.querySelectorAll(".nav .has-sub")).forEach(function (el) { bind(el, false); });
-  [].slice.call(document.querySelectorAll(".drawer .has-sub")).forEach(function (el) { bind(el, true); });
+    });
+  });
 })();
 
 // The contact form posts to /api/contact, which emails the submission
@@ -260,6 +211,12 @@
 (function () {
   var form = document.getElementById("cf");
   if (!form) return;
+  var service = form.elements.namedItem("service");
+  var requested = new URLSearchParams(window.location.search).get("service");
+  if (service && requested && !service.value) {
+    service.value = requested;
+    if (!service.value) service.selectedIndex = 0;
+  }
   var button = form.querySelector("button");
   var note = form.querySelector(".cf-note");
   var sent = form.querySelector(".cf-sent");
@@ -270,6 +227,11 @@
     if (!form.reportValidity()) return;
     var payload = {};
     new FormData(form).forEach(function (v, k) { payload[k] = v; });
+    // Keep the existing contact API. Send the visible selection with the inquiry.
+    if (service && service.value) {
+      payload.message = service.selectedOptions[0].textContent + "\n\n" + payload.message;
+    }
+    delete payload.service;
     button.disabled = true; button.textContent = "Sending"; note.hidden = true;
     fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
       .then(function (r) { if (!r.ok) throw new Error("send failed"); grid.hidden = true; foot.hidden = true; sent.hidden = false; form.reset(); })

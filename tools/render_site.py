@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the public MJL Collective pages.
 
-Edit WORK, CAPABILITIES, or ALSO, then run from the repo root:
+Edit WORK, WORK_GRID, or CAPABILITIES, then run from the repo root:
 
     python3 tools/render_site.py
 
@@ -15,7 +15,7 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://mjlcollective.com"
-V = "20261217i"
+V = "20261218b"
 LOCK = "/assets/lockup-ink.svg?v=m11"
 EMAIL = "mitchell@mjlcollective.com"
 
@@ -133,116 +133,106 @@ WORK = [
 CAPABILITIES = [
     {
         "id": "digital",
-        "intro": "Websites, online stores and client portals.",
-        "num": "01",
         "title": "Digital experiences",
-        "nav": "Digital experiences",
+        "intro": "Websites, online stores and client portals.",
+        "description": "We design and build websites, online stores and custom platforms. After launch, we can manage the site and keep improving it.",
+        "scope": ["Website design and development", "Online stores and checkout", "Client portals and custom platforms", "Ongoing site management"],
         "also": ["websites", "commerce"],
-        "visual": "annie-work-d-1800.webp",
-        "visual_alt": "The ABC Styling lookbook",
-        "gloss": "For the site, the store, and the platform a business runs on.",
-        "items": "We design and develop websites, build online stores, and make custom digital platforms. We also manage and optimize the site once it is up.",
         "seen": ["annie-culbertson", "denise-mercedes"],
     },
     {
         "id": "email",
-        "intro": "Newsletters, campaigns and automated email.",
-        "num": "02",
         "title": "Email and audience",
-        "nav": "Email and audience",
+        "intro": "Newsletters, campaigns and automated email.",
+        "description": "We plan, write, design and send the emails your audience receives, from the first welcome to the weekly newsletter.",
+        "scope": ["Newsletter strategy and management", "Shoppable emails and campaigns", "Welcome sequences and automation", "Subscriber growth"],
         "also": [],
-        "visual": "miranda-email-d-1800.webp?v=20261103",
-        "visual_alt": "Miranda Parker\u2019s weekly email",
-        "gloss": "For the newsletter, the campaigns, and the audience around them.",
-        "items": "We handle newsletter strategy and management, email campaigns, and shoppable newsletters, along with audience development and marketing automation.",
         "seen": ["denise-mercedes", "miranda-parker"],
     },
     {
         "id": "brand",
-        "intro": "Visual identity, art direction and packaging.",
-        "num": "03",
         "title": "Brand and creative",
-        "nav": "Brand and creative",
+        "intro": "Visual identity, art direction and packaging.",
+        "description": "We shape how your brand looks and sounds, then put it to work across your site, packaging and campaigns.",
+        "scope": ["Brand strategy and positioning", "Visual identity and art direction", "Product packaging", "Creative direction and brand guidelines"],
         "also": ["brand-identity"],
-        "visual": "perfeqtion-newest-hero-d-1800.webp",
-        "visual_alt": "The newest PerfeQTion Imaging homepage",
-        "visual_fit": "contain",
-        "visuals": [
-            ("perfeqtion-newest-hero-d-1800.webp", "The newest PerfeQTion Imaging homepage", "hero"),
-            ("terrain-test-new-version.png", "The Terrain Test box", "contain"),
-        ],
-        "gloss": "For the identity, the art direction, the packaging, and the guidelines.",
-        "items": "Come for brand strategy, visual identity, and art direction, and for product packaging, brand guidelines, and creative development.",
         "seen": ["jenn-simmons", "perfeqtion-imaging"],
     },
     {
         "id": "partnerships",
-        "intro": "Brand deals, sponsorships and product collaborations.",
-        "num": "04",
         "title": "Partnerships and commerce",
-        "nav": "Partnerships",
+        "intro": "Brand deals, sponsorships and product collaborations.",
+        "description": "We find brands that fit your audience, pitch ideas and manage the relationship from the first conversation through the campaign.",
+        "scope": ["Brand outreach and partnerships", "Sponsorships and campaign management", "Affiliate commerce", "Product collaborations"],
         "also": ["affiliate"],
-        "visual": "ashley-home-d-1800.webp",
-        "visual_alt": "The Sweet Southern Prep home page",
-        "gloss": "For partnerships, sponsorships, and commercial opportunities.",
-        "items": "We source brand partnerships and manage them. The same practice covers sponsorship opportunities, creator monetization, affiliate commerce, and strategic collaborations.",
         "seen": ["sweet-southern-prep"],
     },
     {
         "id": "intelligence",
-        "intro": "Custom software, AI tools and connected workflows.",
-        "num": "05",
         "title": "Intelligence and automation",
-        "nav": "Intelligence",
+        "intro": "Custom software, AI tools and connected workflows.",
+        "description": "We connect the tools you use and build software for the work your team repeats every day.",
+        "scope": ["Custom AI tools and workflows", "Process automation", "Software integrations", "Internal tools and operating systems"],
         "also": [],
-        "visual": "portal-thread-d-1800.webp?v=20261015w",
-        "visual_alt": "An edit thread in the client portal",
-        "gloss": "For the systems, the workflows, and the software behind the operation.",
-        "items": "We build custom AI workflows, automate business processes, and set up internal operating systems. That includes custom software, integrations, and the operational infrastructure.",
         "seen": [],
     },
     {
         "id": "analytics",
-        "intro": "Site traffic, audience growth and campaign reporting.",
-        "num": "06",
         "title": "Analytics and performance",
-        "nav": "Analytics",
+        "intro": "Site traffic, audience growth and campaign reporting.",
+        "description": "We track where people come from, what they do on your site and which campaigns turn visits into inquiries or sales.",
+        "scope": ["Website analytics", "Audience insights", "Campaign reporting", "Conversion and revenue optimization"],
         "also": [],
-        "visual": None,
-        "visual_card": True,
-        "visual_alt": "A sample client card with made up traffic figures",
-        "gloss": "For reporting on the site, the audience, and the campaigns.",
-        "items": "The reporting covers website analytics, audience insights, and campaign performance, plus custom reporting and revenue and conversion optimization.",
         "seen": [],
     },
 ]
 
-# Published clients already on the live site, outside the selected studies.
-ALSO = [
-    ("Marie McCool", "https://mariemccool.com", "Looks, the game, and partnerships."),
-    ("Aspen", "https://www.aspen-music.com", "Miami based DJ and producer."),
-    ("Arden Collective", "https://ardencollective.co", "Boutique talent management for social media creators."),
-    ("Loftus Construction", "https://loftus-direction-b-dark.vercel.app", "A preview of the site."),
-    ("Lewiston Design & Build", "https://lewistondesignbuild.com", "Custom homes, with the projects on the page."),
-    ("Simo\u2019s Barbering", "https://www.simosbarbering.com", "The menu, and a way to book a chair."),
-    ("George Gravenstine Agency", "https://georgeinsurance.agency", "Auto, home, and business insurance."),
-    ("BlueThreadz", "https://www.bluethreadz.com", "Embroidery, screen print, and custom apparel."),
-    ("Dorothy\u2019s Flower Shop", "https://www.dorothysflower.shop", ""),
+# Key, project slug, name, external site (for projects without a full study),
+# preview image, alternative text, short description, optional index fragment.
+WORK_GRID = [
+    ("annie", "annie-culbertson", "Annie Culbertson", None, "annie-work-d-1800.webp", "The ABC Styling lookbook", "Digital experience and website development.", None),
+    ("denise", "denise-mercedes", "Denise Mercedes", None, "denise-home-d-1800.webp", "The Denise Mercedes home page", "Digital experience, website development, and weekly email.", None),
+    ("miranda", "miranda-parker", "Miranda Parker", None, "miranda-email-d-1800.webp?v=20261103", "Miranda Parker’s weekly email", "A weekly shoppable email.", "weekly"),
+    ("ashley", "sweet-southern-prep", "Sweet Southern Prep", None, "ashley-home-d-1800.webp", "The Sweet Southern Prep home page", "", None),
+    ("jenn", "jenn-simmons", "Dr. Jenn Simmons", None, "jenn-portrait-tile-d-1800.webp", "Dr. Jenn Simmons", "Brand redevelopment and product packaging.", None),
+    ("perfeqtion", "perfeqtion-imaging", "PerfeQTion Imaging", None, "perfeqtion-newest-hero-d-1800.webp", "The newest PerfeQTion Imaging homepage", "Brand redevelopment and product packaging.", None),
+    ("loftus", "loftus-construction", "Loftus Construction", "https://loftus-direction-b-dark.vercel.app", "loftus-live-d-1800.webp", "The Loftus Construction site", "A website concept for a heavy civil contractor, with a focus on the projects and the people who build them.", None),
+    ("marie", "marie-mccool", "Marie McCool", "https://mariemccool.com", "marie-home-d-1800.webp", "The Marie McCool home page", "A website for Marie’s lacrosse career, coaching and brand partnerships.", None),
+    ("aspen", "aspen", "Aspen", "https://www.aspen-music.com", "aspen-home-d-1800.webp?v=20261116", "The Aspen home page", "Music, shows and booking information for Miami DJ and producer Aspen.", None),
+    ("arden", "arden-collective", "Arden Collective", "https://ardencollective.co", "arden-home-d-1800.webp", "The Arden Collective home page", "A website for a talent agency representing digital creators.", None),
+    ("lewiston", "lewiston-design-build", "Lewiston Design & Build", "https://lewistondesignbuild.com", "lewiston-projects-d-1800.webp", "The Lewiston projects page", "A portfolio of custom homes for Lewiston Design & Build.", None),
+    ("simos", "simos-barbering", "Simo’s Barbering", "https://www.simosbarbering.com", "simos-top-d-1800.webp", "The Simo’s site", "A service menu and appointment booking for Simo’s Barbering.", None),
+    ("george", "george-gravenstine-agency", "George Gravenstine Agency", "https://georgeinsurance.agency", "george-home-d-1800.webp", "The George Gravenstine home page", "A website for an agency offering auto, home and business insurance.", None),
+    ("blue", "bluethreadz", "BlueThreadz", "https://www.bluethreadz.com", "bluethreadz-home-d-1800.webp", "The BlueThreadz home page", "An online catalog for custom embroidery, printing and apparel.", None),
+    ("dorothy", "dorothys-flower-shop", "Dorothy’s Flower Shop", "https://www.dorothysflower.shop", "dorothy-home-d-1800.webp", "The Dorothy’s Flower Shop home page", "A website built around photography for Dorothy’s Flower Shop.", None),
 ]
+
+
+# Every project has a permanent MJL page, including those with just one still.
+for key, slug, name, url, image, alt, line, _ in WORK_GRID:
+    if url:
+        WORK.append({
+            "name": name, "slug": slug, "status": "published",
+            "summary": line, "url": url,
+            "url_label": "View concept" if key == "loftus" else "Visit site",
+            "still": image, "still_alt": alt, "shots": None,
+            "disciplines": ["digital"],
+        })
+
 
 LOGOS = [
     ("/work/annie-culbertson", "/assets/logos/abc-styling.svg?v=20261010", 1011, 174, "wide", "ABC Styling", False),
     ("/work/denise-mercedes", "/assets/logos/denise-mercedes.svg?v=20261116", 1439, 260, "wide", "Denise Mercedes", False),
     ("/work/miranda-parker", "/assets/logos/miranda-parker.svg?v=20261109", 5460, 869, "wide", "Miranda Parker", False),
-    ("https://mariemccool.com", "/assets/logos/marie-mccool.svg?v=20261116", 7656, 792, "wide", "Marie McCool", True),
-    ("https://www.aspen-music.com", "/assets/logos/aspen.webp?v=20261116", 1400, 228, "wide", "Aspen", True),
-    ("https://ardencollective.co", "/assets/logos/arden-seal-small.svg", 827, 985, "stack", "Arden Collective", True),
-    ("https://loftus-direction-b-dark.vercel.app", "/assets/logos/loftus.webp?v=20261010", 1219, 305, "wide", "Loftus Construction", True),
-    ("https://lewistondesignbuild.com", "/assets/logos/lewiston.webp?v=20261010", 520, 520, "stack", "Lewiston Design & Build", True),
-    ("https://www.simosbarbering.com", "/assets/logos/simos.webp?v=20261010", 1046, 571, "wide", "Simo\u2019s Barbering", True),
-    ("https://georgeinsurance.agency", "/assets/logos/george.webp?v=20261010", 799, 409, "wide", "George Gravenstine Insurance Agency", True),
-    ("https://www.bluethreadz.com", "/assets/logos/bluethreadz.webp?v=20261010", 1024, 156, "wide", "BlueThreadz", True),
-    ("https://www.dorothysflower.shop", "/assets/logos/dorothy.webp", 700, 1337, "stack", "Dorothy\u2019s Flower Shop", True),
+    ("/work/marie-mccool", "/assets/logos/marie-mccool.svg?v=20261116", 7656, 792, "wide", "Marie McCool", False),
+    ("/work/aspen", "/assets/logos/aspen.webp?v=20261116", 1400, 228, "wide", "Aspen", False),
+    ("/work/arden-collective", "/assets/logos/arden-seal-small.svg", 827, 985, "stack", "Arden Collective", False),
+    ("/work/loftus-construction", "/assets/logos/loftus.webp?v=20261010", 1219, 305, "wide", "Loftus Construction", False),
+    ("/work/lewiston-design-build", "/assets/logos/lewiston.webp?v=20261010", 520, 520, "stack", "Lewiston Design & Build", False),
+    ("/work/simos-barbering", "/assets/logos/simos.webp?v=20261010", 1046, 571, "wide", "Simo\u2019s Barbering", False),
+    ("/work/george-gravenstine-agency", "/assets/logos/george.webp?v=20261010", 799, 409, "wide", "George Gravenstine Insurance Agency", False),
+    ("/work/bluethreadz", "/assets/logos/bluethreadz.webp?v=20261010", 1024, 156, "wide", "BlueThreadz", False),
+    ("/work/dorothys-flower-shop", "/assets/logos/dorothy.webp", 700, 1337, "stack", "Dorothy\u2019s Flower Shop", False),
 ]
 
 # Sweet Southern Prep, Dr. Jenn Simmons, and PerfeQTion Imaging use their real logos.
@@ -356,10 +346,10 @@ def head(title, desc, path, jsonld=None):
     url = SITE + path
     ld = f"\n  <script type=\"application/ld+json\">{jsonld}</script>" if jsonld else ""
     index_assets = ""
-    if path in ("/capabilities", "/work"):
-        index_assets = """
-  <link rel="stylesheet" href="/assets/indices.css?v=20261218a">
-  <script defer src="/assets/indices.js?v=20261218a"></script>"""
+    if path in ("/", "/work", "/capabilities") or path.startswith(("/capabilities/", "/work/")):
+        index_assets = f'\n  <link rel="stylesheet" href="/assets/indices.css?v={V}">'
+    if path == "/work":
+        index_assets += f'\n  <script defer src="/assets/indices.js?v={V}"></script>'
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -413,9 +403,6 @@ def nav(here, sub=None):
         mark = ' aria-current="page"' if sub == c["id"] else ""
         items.append(f'<li><a href="/capabilities/{c["id"]}"{mark}>{c["title"]}</a></li>')
     cap_items = "".join(items)
-    drawer_open = " open" if cap_on else ""
-    hidden = "" if cap_on else " hidden"
-    expanded = "true" if cap_on else "false"
     return f"""<body>
   <a class="skip" href="#main">Skip to the content</a>
   <header class="bar" id="top">
@@ -425,7 +412,7 @@ def nav(here, sub=None):
         <ul>
           <li><a href="/work"{cur("work")}>Work</a></li>
           <li class="{cap_cls}">
-            <a href="/capabilities" aria-haspopup="true" aria-expanded="false"{cap_a}>Capabilities</a>
+            <a href="/capabilities"{cap_a}>Capabilities</a>
             <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="nav-cap-sub" aria-label="Capability sections"></button>
             <ul class="sub" id="nav-cap-sub">
               {cap_items}
@@ -445,12 +432,12 @@ def nav(here, sub=None):
   <nav class="drawer" id="drawer" aria-label="Menu">
     <ul>
       <li><a href="/work"{cur("work")}>Work</a></li>
-      <li class="has-sub{drawer_open}">
+      <li class="has-sub">
         <div class="drawer-row">
           <a href="/capabilities"{cap_a}>Capabilities</a>
-          <button class="sub-toggle" type="button" aria-expanded="{expanded}" aria-controls="drawer-cap-sub" aria-label="Capability sections"></button>
+          <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="drawer-cap-sub" aria-label="Capability sections"></button>
         </div>
-        <ul class="sub" id="drawer-cap-sub"{hidden}>
+        <ul class="sub" id="drawer-cap-sub" hidden>
           {cap_items}
         </ul>
       </li>
@@ -589,49 +576,19 @@ def upcoming_block():
     </section>"""
 
 
-def sample_card(extra=""):
-    """The analytics visual. Sample figures only. No client name, no payments."""
-    klass = "sample-card" + (f" {extra}" if extra else "")
-    return f"""<div class="{klass}">
-      <div class="sample-head">
-        <span class="sample-mark" aria-hidden="true"><svg viewBox="0 0 36 36" width="36" height="36" focusable="false"><rect width="36" height="36" rx="6" fill="#1c1a17"/><circle cx="18" cy="16" r="5.5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M12.5 26.5c1.6-3.4 3.6-5 5.5-5s3.9 1.6 5.5 5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-        <div>
-          <p class="sample-name">Sample client</p>
-          <p class="sample-site">sample.example</p>
-        </div>
-        <span class="sample-pill">Sample</span>
-      </div>
-      <p class="sample-kicker">Website traffic</p>
-      <p class="sample-note">Sample figures. Not a client report.</p>
-      <table>
-        <thead>
-          <tr><th scope="col">Month</th><th scope="col">Visitors</th><th scope="col">Page views</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Oct 2026<span>partial month</span></th><td>100</td><td>160</td></tr>
-          <tr><th scope="row">Nov 2026</th><td>240</td><td>380</td></tr>
-          <tr><th scope="row">Dec 2026<span>month to date</span></th><td>80</td><td>120</td></tr>
-        </tbody>
-      </table>
-      <div class="sample-actions">
-        <span class="sample-btn">Download report</span>
-        <span class="sample-task">Tasks</span>
-      </div>
-    </div>"""
-
-
-def toc():
+def service_list():
     rows = []
     for c in CAPABILITIES:
-        if c.get("visual_card"):
-            media = sample_card("toc-still")
-        else:
-            fit = " contain-shot" if c.get("visual_fit") == "contain" else ""
-            media = f'<img class="toc-still{fit}" src="/assets/shots/{c["visual"]}" alt="{attr(c["visual_alt"])}" width="1440" height="900">'
-        rows.append(
-            f"""<li><a href="/capabilities/{c["id"]}"><span class="num">{c["num"]}</span><span><strong>{c["title"]}</strong><p>{c["gloss"]}</p></span>{media}</a></li>"""
-        )
-    return '<ol class="toc">' + "".join(rows) + "</ol>"
+        aliases = "".join(f'<span id="{a}" class="jump"></span>' for a in c["also"])
+        name = esc(c["title"].replace(" and ", " & "))
+        rows.append(f"""
+        <li id="{c["id"]}">{aliases}
+          <a href="/capabilities/{c["id"]}">
+            <span class="service-name">{name}</span>
+            <span class="service-summary">{esc(c["intro"])}</span>
+          </a>
+        </li>""")
+    return f'<ul class="service-list">{"".join(rows)}</ul>'
 
 
 def logo_row():
@@ -705,7 +662,8 @@ def how_block(anchor="how"):
       <div class="wrap two">
         <h2>How we work</h2>
         <div>
-          <p>{HOW}</p>
+          <p>We take on individual projects and ongoing work. We agree on the scope and cost before we begin.</p>
+          <a class="link" href="/contact">Start a project</a>
         </div>
       </div>
     </section>"""
@@ -747,22 +705,6 @@ def preview_form(division=None, handle_label="Instagram or site"):
             <p>We will send your preview within a day.</p>
           </div>
         </form>
-      </div>
-    </section>"""
-
-
-def also_block():
-    items = []
-    for name, href, note in ALSO:
-        items.append(
-            f'<li><a href="{href}" target="_blank" rel="noopener"><strong>{esc(name)}</strong><span>{esc(note)}</span></a></li>'
-        )
-    return f"""
-    <section class="band" aria-labelledby="also-h">
-      <div class="wrap">
-        <h2 id="also-h">Other clients</h2>
-        <p class="lede">Published sites and brands, beyond the selected work.</p>
-        <ul class="also-list">{''.join(items)}</ul>
       </div>
     </section>"""
 
@@ -841,8 +783,7 @@ def render_home():
     <section class="band" aria-labelledby="cap-h">
       <div class="wrap">
         <h2 id="cap-h">Capabilities</h2>
-        <p class="lede">Six parts of one practice. A relationship can use one of them, or several at once. We build the piece, then stay to manage and improve it when that is the work.</p>
-        {toc()}
+        {service_list()}
         <a class="link after" href="/capabilities">All capabilities</a>
       </div>
     </section>
@@ -853,30 +794,8 @@ def render_home():
     return page(title, desc, "/", "", body, jsonld=jsonld)
 
 
-# Featured set first, then every other client on the live work page.
-# image None means a type tile. No invented photography.
-WORK_GRID = [
-    ("annie", "Annie Culbertson", "/work/annie-culbertson", False, "annie-work-d-1800.webp", "The ABC Styling lookbook", "Digital experience and website development.", None),
-    ("denise", "Denise Mercedes", "/work/denise-mercedes", False, "denise-home-d-1800.webp", "The Denise Mercedes home page", "Digital experience, website development, and weekly email.", None),
-    ("miranda", "Miranda Parker", "/work/miranda-parker", False, "miranda-email-d-1800.webp?v=20261103", "Miranda Parker\u2019s weekly email", "A weekly shoppable email.", "weekly"),
-    ("ashley", "Sweet Southern Prep", "/work/sweet-southern-prep", False, "ashley-home-d-1800.webp", "The Sweet Southern Prep home page", "", None),
-    ("jenn", "Dr. Jenn Simmons", "/work/jenn-simmons", False, "jenn-portrait-tile-d-1800.webp", "Dr. Jenn Simmons", "Brand redevelopment and product packaging.", None),
-    ("perfeqtion", "PerfeQTion Imaging", "/work/perfeqtion-imaging", False, "perfeqtion-newest-hero-d-1800.webp", "The newest PerfeQTion Imaging homepage", "Brand redevelopment and product packaging.", None),
-    ("loftus", "Loftus Construction", "https://loftus-direction-b-dark.vercel.app", True, "loftus-live-d-1800.webp", "The Loftus Construction site", "Heavy civil work, on the site.", None),
-    ("marie", "Marie McCool", "https://mariemccool.com", True, "marie-home-d-1800.webp", "The Marie McCool home page", "Looks, the game, and partnerships.", None),
-    ("aspen", "Aspen", "https://www.aspen-music.com", True, "aspen-home-d-1800.webp?v=20261116", "The Aspen home page", "Miami based DJ and producer.", None),
-    ("arden", "Arden Collective", "https://ardencollective.co", True, "arden-home-d-1800.webp", "The Arden Collective home page", "Boutique talent management for social media creators.", None),
-    ("lewiston", "Lewiston Design & Build", "https://lewistondesignbuild.com", True, "lewiston-projects-d-1800.webp", "The Lewiston projects page", "Custom homes, with the projects on the page.", None),
-    ("simos", "Simo\u2019s Barbering", "https://www.simosbarbering.com", True, "simos-top-d-1800.webp", "The Simo\u2019s site", "The menu, and a way to book a chair.", None),
-    ("george", "George Gravenstine Agency", "https://georgeinsurance.agency", True, "george-home-d-1800.webp", "The George Gravenstine home page", "Auto, home, and business insurance.", None),
-    ("blue", "BlueThreadz", "https://www.bluethreadz.com", True, "bluethreadz-home-d-1800.webp", "The BlueThreadz home page", "Embroidery, screen print, and custom apparel.", None),
-    ("dorothy", "Dorothy\u2019s Flower Shop", "https://www.dorothysflower.shop", True, "dorothy-home-d-1800.webp", "The Dorothy\u2019s Flower Shop home page", "", None),
-]
-
-
 def client_card(row, eager=False):
-    key, name, href, external, image, alt, line, anchor = row
-    extra = ' target="_blank" rel="noopener"' if external else ""
+    key, slug, name, _, image, alt, line, anchor = row
     idattr = f' id="{anchor}"' if anchor else ""
     loading = "eager" if eager else "lazy"
     if image:
@@ -885,7 +804,7 @@ def client_card(row, eager=False):
     else:
         media = f'<span class="type-tile">{esc(name)}</span>'
     caption = f" {esc(line)}" if line else ""
-    return f'<a class="client" href="{href}"{extra}{idattr}>{media}<span><strong>{esc(name)}</strong>{caption}</span></a>'
+    return f'<a class="client" href="/work/{slug}"{idattr}>{media}<span><strong>{esc(name)}</strong>{caption}</span></a>'
 
 
 def grid_for(keys, label):
@@ -909,12 +828,11 @@ def work_index():
     # On the index, show the full home page and the uncropped portrait.
     shots = {"annie": "annie-live-d-1800.webp", "jenn": "jenn-portrait-d-1800.webp"}
     rows = []
-    for key, name, href, external, image, _, _, anchor in WORK_GRID:
-        extra = ' target="_blank" rel="noopener"' if external else ""
+    for key, slug, name, _, image, _, _, anchor in WORK_GRID:
         idattr = f' id="{anchor}"' if anchor else ""
         loading = "lazy" if rows else "eager"
         rows.append(f"""
-          <li><a href="{attr(href)}"{extra}{idattr}>
+          <li><a href="/work/{slug}"{idattr}>
             <img src="/assets/shots/{attr(shots.get(key, image))}" alt="" loading="{loading}" decoding="async">
             <span>{esc(name)}</span><small>{esc(labels.get(key, "Website"))}</small>
           </a></li>""")
@@ -1001,7 +919,7 @@ def render_creators():
         <div>
           <p>We pitch brands for you, build and keep the relationships, and secure paid campaigns. We work on commission.</p>
           <p>In the work: <a class="inline" href="/work/sweet-southern-prep">Ashley, Sweet Southern Prep</a>.</p>
-          <a class="link" href="/contact">Ask about brand partnerships</a>
+          <a class="link" href="/contact?service=partnerships">Ask about brand partnerships</a>
         </div>
       </div>
     </section>
@@ -1132,18 +1050,19 @@ def render_case(w, index, items):
           </div>"""
 
     facts = (
-        fact("The client", w["client"])
+        fact("The client", w.get("client"))
         + fact("The opportunity", w.get("opportunity") or "")
         + fact("Our involvement", w.get("involvement") or "")
         + fact("Disciplines", discipline_links(w["disciplines"]))
         + fact("What it holds", w.get("holds") or "")
     )
     body = f"""
-  <main id="main">
+  <main id="main" class="project-page">
     <section class="page-hero case-hero">
       <div class="wrap">
-        <p class="kicker">{w["summary"]}</p>
-        <h1>{w["name"]}</h1>
+        <a class="index-back" href="/work">All work</a>
+        <h1>{esc(w["name"])}</h1>
+        <p class="case-summary">{esc(w["summary"])}</p>
       </div>
     </section>
     <div class="wrap {layout}">
@@ -1151,7 +1070,10 @@ def render_case(w, index, items):
       <div>
         <dl class="facts">{facts}
         </dl>
-        {external}
+        <div class="project-actions">
+          {external}
+          <a class="link" href="/contact?service={w["disciplines"][0]}">Start a project</a>
+        </div>
         {trail_html}
       </div>
     </div>
@@ -1162,88 +1084,46 @@ def render_case(w, index, items):
 
 
 def render_capabilities():
-    title = "Capabilities | MJL Collective"
-    desc = "Six parts of one practice: digital experiences, email and audience, brand and creative, partnerships and commerce, intelligence and automation, and analytics and performance."
-    rows = []
-    for c in CAPABILITIES:
-        jumps = "".join(f'<span id="{a}" class="jump"></span>' for a in c["also"])
-        links = [f'<a href="/capabilities/{c["id"]}">Explore service</a>']
-        for slug in c["seen"]:
-            w = by_slug(slug)
-            if w["status"] == "published":
-                links.append(f'<a href="/work/{slug}">{esc(w["name"])}</a>')
-        links.append('<a href="/contact">Start a project</a>')
-        name = esc(c["title"].replace(" and ", " & "))
-        rows.append(f"""
-        <div class="offering" id="{c["id"]}">
-          {jumps}
-          <details name="capabilities">
-            <summary>
-              <span class="offering-title">{name}</span>
-              <span class="offering-intro">{esc(c["intro"])}</span>
-            </summary>
-            <div class="offering-links">{' '.join(links)}</div>
-          </details>
-        </div>""")
     body = f"""
   <main id="main">
-    <section class="wrap index-layout service-index" aria-labelledby="cap-h">
+    <section class="wrap services-page" aria-labelledby="cap-h">
       <h1 class="index-title" id="cap-h">Capabilities</h1>
-      <div class="service-study" aria-hidden="true"><svg fill="currentColor"></svg></div>
-      <div class="offerings">{''.join(rows)}
-      </div>
+      {service_list()}
     </section>
     {how_block("ongoing")}
   </main>
 """
-    return page(title, desc, "/capabilities", "capabilities", body)
+    return page("Capabilities | MJL Collective",
+                "Websites, email campaigns, brand identity, partnerships, automation and analytics.",
+                "/capabilities", "capabilities", body)
 
 
 def render_capability(c):
-    seen_links = []
+    name = esc(c["title"].replace(" and ", " & "))
+    scope = "".join(f"<li>{esc(item)}</li>" for item in c["scope"])
+    related = []
     for slug in c["seen"]:
         w = by_slug(slug)
         if w["status"] == "published":
-            seen_links.append(f'<a class="inline" href="/work/{slug}">{w["name"]}</a>')
-    seen = ""
-    if seen_links:
-        seen = "<p>In the work: " + ", ".join(seen_links) + ".</p>"
-    if c.get("visual_card"):
-        figures = [sample_card("offer-still")]
-    else:
-        shots = c.get("visuals") or [(c["visual"], c["visual_alt"])]
-        figures = []
-        for item in shots:
-            src, alt = item[0], item[1]
-            fit = item[2] if len(item) > 2 else ""
-            if fit == "contain" or "terrain" in src:
-                figures.append(f'<img class="offer-still offer-contain" src="/assets/shots/{src}" alt="{attr(alt)}" width="1800" height="1271">')
-            elif fit == "hero":
-                figures.append(f'<img class="offer-hero" src="/assets/shots/{src}" alt="{attr(alt)}" width="1440" height="760">')
-            else:
-                figures.append(f'<img class="offer-still" src="/assets/shots/{src}" alt="{attr(alt)}" width="1440" height="900">')
-    rest = f"""
-    <div class="wrap offer-pitch">
-      {''.join(figures)}
-      <p>{c["items"]}</p>
-      {seen}
-      <div class="actions">
-        <a class="btn" href="/contact">Work With Us</a>
-        <a class="link" href="/capabilities">All capabilities</a>
+            related.append(f'<a href="/work/{slug}">{esc(w["name"])}</a>')
+    if not related:
+        related.append('<a href="/work">All work</a>')
+    body = f"""
+  <main id="main">
+    <article class="wrap service-page">
+      <a href="/capabilities" class="index-back">All capabilities</a>
+      <h1>{name}</h1>
+      <p>{esc(c["description"])}</p>
+      <ul class="service-scope">{scope}</ul>
+      <div class="service-links">
+        <a class="btn" href="/contact?service={c["id"]}">Start a project</a>
+        <div>{' '.join(related)}</div>
       </div>
-    </div>
+    </article>
+  </main>
 """
-    return pitch_page(
-        f"/capabilities/{c['id']}",
-        f"{c['title']} | MJL Collective",
-        f"{c['title']}. {c['gloss']} {c['items']}",
-        c["num"],
-        c["title"],
-        c["gloss"],
-        rest,
-        here="capabilities",
-        sub=c["id"],
-    )
+    return page(f"{c['title']} | MJL Collective", c["description"],
+                f"/capabilities/{c['id']}", "capabilities", body, sub=c["id"], slim=True)
 
 
 def render_about():
@@ -1277,6 +1157,9 @@ def render_about():
 
 
 def render_contact():
+    services = "".join(
+        f'<option value="{c["id"]}">{esc(c["title"])}</option>' for c in CAPABILITIES
+    )
     title = "Contact | MJL Collective"
     desc = "Tell MJL Collective what the business needs. We will say what it needs, and what it costs, before anyone signs anything."
     body = f"""
@@ -1296,7 +1179,10 @@ def render_contact():
             <label><span>Business</span><input name="business" maxlength="200" autocomplete="organization"></label>
             <label><span>Email</span><input name="email" type="email" required maxlength="200" autocomplete="email"></label>
             <label><span>Phone <em>(optional)</em></span><input name="phone" type="tel" maxlength="60" autocomplete="tel"></label>
-            <label class="full"><span>What do you need help with?</span><textarea name="message" required rows="6" maxlength="4000" placeholder="A site, a brand, a newsletter, partnerships, or the systems behind the business."></textarea></label>
+            <label class="full"><span>Service <em>(optional)</em></span>
+              <select name="service"><option value="">Not sure yet</option>{services}</select>
+            </label>
+            <label class="full"><span>What do you need help with?</span><textarea name="message" required rows="6" maxlength="3960" placeholder="A site, a brand, a newsletter, partnerships, or the systems behind the business."></textarea></label>
           </div>
           <div class="cf-foot">
             <button class="btn" type="submit">Send message</button>
@@ -1348,10 +1234,12 @@ def render_404():
 
 def render_sitemap():
     urls = ["/", "/work", "/capabilities", "/businesses", "/creators", "/athletes", "/musicians", "/about", "/contact", "/privacy", "/terms", "/cookies", "/accessibility", "/sms-alerts"]
+    urls += [f"/capabilities/{c['id']}" for c in CAPABILITIES]
     urls += [f"/work/{w['slug']}" for w in published()]
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
-        lines.append(f"  <url><loc>{SITE}{u if u != '/' else '/'}</loc><lastmod>2026-12-17</lastmod></url>")
+        modified = "2026-12-18" if u.startswith(("/work", "/capabilities")) or u in ("/", "/contact", "/businesses", "/athletes", "/musicians") else "2026-12-17"
+        lines.append(f"  <url><loc>{SITE}{u}</loc><lastmod>{modified}</lastmod></url>")
     lines.append("</urlset>")
     return "\n".join(lines) + "\n"
 

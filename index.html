@@ -27,7 +27,8 @@
   <link rel="preload" href="/assets/fonts/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/SourceSerif4-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261217i">
+  <link rel="stylesheet" href="/assets/site.css?v=20261218b">
+  <link rel="stylesheet" href="/assets/indices.css?v=20261218b">
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -38,7 +39,7 @@
         <ul>
           <li><a href="/work">Work</a></li>
           <li class="has-sub">
-            <a href="/capabilities" aria-haspopup="true" aria-expanded="false">Capabilities</a>
+            <a href="/capabilities">Capabilities</a>
             <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="nav-cap-sub" aria-label="Capability sections"></button>
             <ul class="sub" id="nav-cap-sub">
               <li><a href="/capabilities">All capabilities</a></li><li><a href="/capabilities/digital">Digital experiences</a></li><li><a href="/capabilities/email">Email and audience</a></li><li><a href="/capabilities/brand">Brand and creative</a></li><li><a href="/capabilities/partnerships">Partnerships and commerce</a></li><li><a href="/capabilities/intelligence">Intelligence and automation</a></li><li><a href="/capabilities/analytics">Analytics and performance</a></li>
@@ -111,33 +112,43 @@
     <section class="band" aria-labelledby="cap-h">
       <div class="wrap">
         <h2 id="cap-h">Capabilities</h2>
-        <p class="lede">Six parts of one practice. A relationship can use one of them, or several at once. We build the piece, then stay to manage and improve it when that is the work.</p>
-        <ol class="toc"><li><a href="/capabilities/digital"><span class="num">01</span><span><strong>Digital experiences</strong><p>For the site, the store, and the platform a business runs on.</p></span><img class="toc-still" src="/assets/shots/annie-work-d-1800.webp" alt="The ABC Styling lookbook" width="1440" height="900"></a></li><li><a href="/capabilities/email"><span class="num">02</span><span><strong>Email and audience</strong><p>For the newsletter, the campaigns, and the audience around them.</p></span><img class="toc-still" src="/assets/shots/miranda-email-d-1800.webp?v=20261103" alt="Miranda Parker’s weekly email" width="1440" height="900"></a></li><li><a href="/capabilities/brand"><span class="num">03</span><span><strong>Brand and creative</strong><p>For the identity, the art direction, the packaging, and the guidelines.</p></span><img class="toc-still contain-shot" src="/assets/shots/perfeqtion-newest-hero-d-1800.webp" alt="The newest PerfeQTion Imaging homepage" width="1440" height="900"></a></li><li><a href="/capabilities/partnerships"><span class="num">04</span><span><strong>Partnerships and commerce</strong><p>For partnerships, sponsorships, and commercial opportunities.</p></span><img class="toc-still" src="/assets/shots/ashley-home-d-1800.webp" alt="The Sweet Southern Prep home page" width="1440" height="900"></a></li><li><a href="/capabilities/intelligence"><span class="num">05</span><span><strong>Intelligence and automation</strong><p>For the systems, the workflows, and the software behind the operation.</p></span><img class="toc-still" src="/assets/shots/portal-thread-d-1800.webp?v=20261015w" alt="An edit thread in the client portal" width="1440" height="900"></a></li><li><a href="/capabilities/analytics"><span class="num">06</span><span><strong>Analytics and performance</strong><p>For reporting on the site, the audience, and the campaigns.</p></span><div class="sample-card toc-still">
-      <div class="sample-head">
-        <span class="sample-mark" aria-hidden="true"><svg viewBox="0 0 36 36" width="36" height="36" focusable="false"><rect width="36" height="36" rx="6" fill="#1c1a17"/><circle cx="18" cy="16" r="5.5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M12.5 26.5c1.6-3.4 3.6-5 5.5-5s3.9 1.6 5.5 5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-        <div>
-          <p class="sample-name">Sample client</p>
-          <p class="sample-site">sample.example</p>
-        </div>
-        <span class="sample-pill">Sample</span>
-      </div>
-      <p class="sample-kicker">Website traffic</p>
-      <p class="sample-note">Sample figures. Not a client report.</p>
-      <table>
-        <thead>
-          <tr><th scope="col">Month</th><th scope="col">Visitors</th><th scope="col">Page views</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Oct 2026<span>partial month</span></th><td>100</td><td>160</td></tr>
-          <tr><th scope="row">Nov 2026</th><td>240</td><td>380</td></tr>
-          <tr><th scope="row">Dec 2026<span>month to date</span></th><td>80</td><td>120</td></tr>
-        </tbody>
-      </table>
-      <div class="sample-actions">
-        <span class="sample-btn">Download report</span>
-        <span class="sample-task">Tasks</span>
-      </div>
-    </div></a></li></ol>
+        <ul class="service-list">
+        <li id="digital"><span id="websites" class="jump"></span><span id="commerce" class="jump"></span>
+          <a href="/capabilities/digital">
+            <span class="service-name">Digital experiences</span>
+            <span class="service-summary">Websites, online stores and client portals.</span>
+          </a>
+        </li>
+        <li id="email">
+          <a href="/capabilities/email">
+            <span class="service-name">Email &amp; audience</span>
+            <span class="service-summary">Newsletters, campaigns and automated email.</span>
+          </a>
+        </li>
+        <li id="brand"><span id="brand-identity" class="jump"></span>
+          <a href="/capabilities/brand">
+            <span class="service-name">Brand &amp; creative</span>
+            <span class="service-summary">Visual identity, art direction and packaging.</span>
+          </a>
+        </li>
+        <li id="partnerships"><span id="affiliate" class="jump"></span>
+          <a href="/capabilities/partnerships">
+            <span class="service-name">Partnerships &amp; commerce</span>
+            <span class="service-summary">Brand deals, sponsorships and product collaborations.</span>
+          </a>
+        </li>
+        <li id="intelligence">
+          <a href="/capabilities/intelligence">
+            <span class="service-name">Intelligence &amp; automation</span>
+            <span class="service-summary">Custom software, AI tools and connected workflows.</span>
+          </a>
+        </li>
+        <li id="analytics">
+          <a href="/capabilities/analytics">
+            <span class="service-name">Analytics &amp; performance</span>
+            <span class="service-summary">Site traffic, audience growth and campaign reporting.</span>
+          </a>
+        </li></ul>
         <a class="link after" href="/capabilities">All capabilities</a>
       </div>
     </section>
@@ -151,8 +162,8 @@
         <div class="trusted-row">
           <div class="trusted-view">
             <div class="trusted-track">
-              <ul><li><a href="/work/annie-culbertson"><img class="mark-wide" src="/assets/logos/abc-styling.svg?v=20261010" width="1011" height="174" alt="ABC Styling" loading="lazy"></a></li><li><a href="/work/denise-mercedes"><img class="mark-wide" src="/assets/logos/denise-mercedes.svg?v=20261116" width="1439" height="260" alt="Denise Mercedes" loading="lazy"></a></li><li><a href="/work/miranda-parker"><img class="mark-wide" src="/assets/logos/miranda-parker.svg?v=20261109" width="5460" height="869" alt="Miranda Parker" loading="lazy"></a></li><li><a href="/work/sweet-southern-prep"><img class="mark-wide" src="/assets/logos/sweet-southern-prep.png" width="632" height="111" alt="Sweet Southern Prep" loading="lazy"></a></li><li><a href="/work/jenn-simmons"><img class="mark-wide" src="/assets/logos/dr-jenn-simmons.png" width="1220" height="520" alt="Dr. Jenn Simmons" loading="lazy"></a></li><li><a href="/work/perfeqtion-imaging"><img class="mark-wide" src="/assets/logos/perfeqtion-imaging.png" width="1084" height="273" alt="PerfeQTion Imaging" loading="lazy"></a></li><li><a href="https://mariemccool.com" target="_blank" rel="noopener"><img class="mark-wide" src="/assets/logos/marie-mccool.svg?v=20261116" width="7656" height="792" alt="Marie McCool" loading="lazy"></a></li><li><a href="https://www.aspen-music.com" target="_blank" rel="noopener"><img class="mark-wide" src="/assets/logos/aspen.webp?v=20261116" width="1400" height="228" alt="Aspen" loading="lazy"></a></li><li><a href="https://ardencollective.co" target="_blank" rel="noopener"><img class="mark-stack" src="/assets/logos/arden-seal-small.svg" width="827" height="985" alt="Arden Collective" loading="lazy"></a></li><li><a href="https://loftus-direction-b-dark.vercel.app" target="_blank" rel="noopener"><img class="mark-wide" src="/assets/logos/loftus.webp?v=20261010" width="1219" height="305" alt="Loftus Construction" loading="lazy"></a></li><li><a href="https://lewistondesignbuild.com" target="_blank" rel="noopener"><img class="mark-stack" src="/assets/logos/lewiston.webp?v=20261010" width="520" height="520" alt="Lewiston Design &amp; Build" loading="lazy"></a></li><li><a href="https://www.simosbarbering.com" target="_blank" rel="noopener"><img class="mark-wide" src="/assets/logos/simos.webp?v=20261010" width="1046" height="571" alt="Simo’s Barbering" loading="lazy"></a></li><li><a href="https://georgeinsurance.agency" target="_blank" rel="noopener"><img class="mark-wide" src="/assets/logos/george.webp?v=20261010" width="799" height="409" alt="George Gravenstine Insurance Agency" loading="lazy"></a></li><li><a href="https://www.bluethreadz.com" target="_blank" rel="noopener"><img class="mark-wide" src="/assets/logos/bluethreadz.webp?v=20261010" width="1024" height="156" alt="BlueThreadz" loading="lazy"></a></li><li><a href="https://www.dorothysflower.shop" target="_blank" rel="noopener"><img class="mark-stack" src="/assets/logos/dorothy.webp" width="700" height="1337" alt="Dorothy’s Flower Shop" loading="lazy"></a></li></ul>
-              <ul aria-hidden="true"><li><a href="/work/annie-culbertson" tabindex="-1"><img class="mark-wide" src="/assets/logos/abc-styling.svg?v=20261010" width="1011" height="174" alt="" loading="lazy"></a></li><li><a href="/work/denise-mercedes" tabindex="-1"><img class="mark-wide" src="/assets/logos/denise-mercedes.svg?v=20261116" width="1439" height="260" alt="" loading="lazy"></a></li><li><a href="/work/miranda-parker" tabindex="-1"><img class="mark-wide" src="/assets/logos/miranda-parker.svg?v=20261109" width="5460" height="869" alt="" loading="lazy"></a></li><li><a href="/work/sweet-southern-prep" tabindex="-1"><img class="mark-wide" src="/assets/logos/sweet-southern-prep.png" width="632" height="111" alt="" loading="lazy"></a></li><li><a href="/work/jenn-simmons" tabindex="-1"><img class="mark-wide" src="/assets/logos/dr-jenn-simmons.png" width="1220" height="520" alt="" loading="lazy"></a></li><li><a href="/work/perfeqtion-imaging" tabindex="-1"><img class="mark-wide" src="/assets/logos/perfeqtion-imaging.png" width="1084" height="273" alt="" loading="lazy"></a></li><li><a href="https://mariemccool.com" target="_blank" rel="noopener" tabindex="-1"><img class="mark-wide" src="/assets/logos/marie-mccool.svg?v=20261116" width="7656" height="792" alt="" loading="lazy"></a></li><li><a href="https://www.aspen-music.com" target="_blank" rel="noopener" tabindex="-1"><img class="mark-wide" src="/assets/logos/aspen.webp?v=20261116" width="1400" height="228" alt="" loading="lazy"></a></li><li><a href="https://ardencollective.co" target="_blank" rel="noopener" tabindex="-1"><img class="mark-stack" src="/assets/logos/arden-seal-small.svg" width="827" height="985" alt="" loading="lazy"></a></li><li><a href="https://loftus-direction-b-dark.vercel.app" target="_blank" rel="noopener" tabindex="-1"><img class="mark-wide" src="/assets/logos/loftus.webp?v=20261010" width="1219" height="305" alt="" loading="lazy"></a></li><li><a href="https://lewistondesignbuild.com" target="_blank" rel="noopener" tabindex="-1"><img class="mark-stack" src="/assets/logos/lewiston.webp?v=20261010" width="520" height="520" alt="" loading="lazy"></a></li><li><a href="https://www.simosbarbering.com" target="_blank" rel="noopener" tabindex="-1"><img class="mark-wide" src="/assets/logos/simos.webp?v=20261010" width="1046" height="571" alt="" loading="lazy"></a></li><li><a href="https://georgeinsurance.agency" target="_blank" rel="noopener" tabindex="-1"><img class="mark-wide" src="/assets/logos/george.webp?v=20261010" width="799" height="409" alt="" loading="lazy"></a></li><li><a href="https://www.bluethreadz.com" target="_blank" rel="noopener" tabindex="-1"><img class="mark-wide" src="/assets/logos/bluethreadz.webp?v=20261010" width="1024" height="156" alt="" loading="lazy"></a></li><li><a href="https://www.dorothysflower.shop" target="_blank" rel="noopener" tabindex="-1"><img class="mark-stack" src="/assets/logos/dorothy.webp" width="700" height="1337" alt="" loading="lazy"></a></li></ul>
+              <ul><li><a href="/work/annie-culbertson"><img class="mark-wide" src="/assets/logos/abc-styling.svg?v=20261010" width="1011" height="174" alt="ABC Styling" loading="lazy"></a></li><li><a href="/work/denise-mercedes"><img class="mark-wide" src="/assets/logos/denise-mercedes.svg?v=20261116" width="1439" height="260" alt="Denise Mercedes" loading="lazy"></a></li><li><a href="/work/miranda-parker"><img class="mark-wide" src="/assets/logos/miranda-parker.svg?v=20261109" width="5460" height="869" alt="Miranda Parker" loading="lazy"></a></li><li><a href="/work/sweet-southern-prep"><img class="mark-wide" src="/assets/logos/sweet-southern-prep.png" width="632" height="111" alt="Sweet Southern Prep" loading="lazy"></a></li><li><a href="/work/jenn-simmons"><img class="mark-wide" src="/assets/logos/dr-jenn-simmons.png" width="1220" height="520" alt="Dr. Jenn Simmons" loading="lazy"></a></li><li><a href="/work/perfeqtion-imaging"><img class="mark-wide" src="/assets/logos/perfeqtion-imaging.png" width="1084" height="273" alt="PerfeQTion Imaging" loading="lazy"></a></li><li><a href="/work/marie-mccool"><img class="mark-wide" src="/assets/logos/marie-mccool.svg?v=20261116" width="7656" height="792" alt="Marie McCool" loading="lazy"></a></li><li><a href="/work/aspen"><img class="mark-wide" src="/assets/logos/aspen.webp?v=20261116" width="1400" height="228" alt="Aspen" loading="lazy"></a></li><li><a href="/work/arden-collective"><img class="mark-stack" src="/assets/logos/arden-seal-small.svg" width="827" height="985" alt="Arden Collective" loading="lazy"></a></li><li><a href="/work/loftus-construction"><img class="mark-wide" src="/assets/logos/loftus.webp?v=20261010" width="1219" height="305" alt="Loftus Construction" loading="lazy"></a></li><li><a href="/work/lewiston-design-build"><img class="mark-stack" src="/assets/logos/lewiston.webp?v=20261010" width="520" height="520" alt="Lewiston Design &amp; Build" loading="lazy"></a></li><li><a href="/work/simos-barbering"><img class="mark-wide" src="/assets/logos/simos.webp?v=20261010" width="1046" height="571" alt="Simo’s Barbering" loading="lazy"></a></li><li><a href="/work/george-gravenstine-agency"><img class="mark-wide" src="/assets/logos/george.webp?v=20261010" width="799" height="409" alt="George Gravenstine Insurance Agency" loading="lazy"></a></li><li><a href="/work/bluethreadz"><img class="mark-wide" src="/assets/logos/bluethreadz.webp?v=20261010" width="1024" height="156" alt="BlueThreadz" loading="lazy"></a></li><li><a href="/work/dorothys-flower-shop"><img class="mark-stack" src="/assets/logos/dorothy.webp" width="700" height="1337" alt="Dorothy’s Flower Shop" loading="lazy"></a></li></ul>
+              <ul aria-hidden="true"><li><a href="/work/annie-culbertson" tabindex="-1"><img class="mark-wide" src="/assets/logos/abc-styling.svg?v=20261010" width="1011" height="174" alt="" loading="lazy"></a></li><li><a href="/work/denise-mercedes" tabindex="-1"><img class="mark-wide" src="/assets/logos/denise-mercedes.svg?v=20261116" width="1439" height="260" alt="" loading="lazy"></a></li><li><a href="/work/miranda-parker" tabindex="-1"><img class="mark-wide" src="/assets/logos/miranda-parker.svg?v=20261109" width="5460" height="869" alt="" loading="lazy"></a></li><li><a href="/work/sweet-southern-prep" tabindex="-1"><img class="mark-wide" src="/assets/logos/sweet-southern-prep.png" width="632" height="111" alt="" loading="lazy"></a></li><li><a href="/work/jenn-simmons" tabindex="-1"><img class="mark-wide" src="/assets/logos/dr-jenn-simmons.png" width="1220" height="520" alt="" loading="lazy"></a></li><li><a href="/work/perfeqtion-imaging" tabindex="-1"><img class="mark-wide" src="/assets/logos/perfeqtion-imaging.png" width="1084" height="273" alt="" loading="lazy"></a></li><li><a href="/work/marie-mccool" tabindex="-1"><img class="mark-wide" src="/assets/logos/marie-mccool.svg?v=20261116" width="7656" height="792" alt="" loading="lazy"></a></li><li><a href="/work/aspen" tabindex="-1"><img class="mark-wide" src="/assets/logos/aspen.webp?v=20261116" width="1400" height="228" alt="" loading="lazy"></a></li><li><a href="/work/arden-collective" tabindex="-1"><img class="mark-stack" src="/assets/logos/arden-seal-small.svg" width="827" height="985" alt="" loading="lazy"></a></li><li><a href="/work/loftus-construction" tabindex="-1"><img class="mark-wide" src="/assets/logos/loftus.webp?v=20261010" width="1219" height="305" alt="" loading="lazy"></a></li><li><a href="/work/lewiston-design-build" tabindex="-1"><img class="mark-stack" src="/assets/logos/lewiston.webp?v=20261010" width="520" height="520" alt="" loading="lazy"></a></li><li><a href="/work/simos-barbering" tabindex="-1"><img class="mark-wide" src="/assets/logos/simos.webp?v=20261010" width="1046" height="571" alt="" loading="lazy"></a></li><li><a href="/work/george-gravenstine-agency" tabindex="-1"><img class="mark-wide" src="/assets/logos/george.webp?v=20261010" width="799" height="409" alt="" loading="lazy"></a></li><li><a href="/work/bluethreadz" tabindex="-1"><img class="mark-wide" src="/assets/logos/bluethreadz.webp?v=20261010" width="1024" height="156" alt="" loading="lazy"></a></li><li><a href="/work/dorothys-flower-shop" tabindex="-1"><img class="mark-stack" src="/assets/logos/dorothy.webp" width="700" height="1337" alt="" loading="lazy"></a></li></ul>
             </div>
           </div>
         </div>
@@ -192,7 +203,7 @@
     </div>
   </footer>
 
-  <script src="/assets/site.js?v=20261217i"></script>
+  <script src="/assets/site.js?v=20261218b"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
