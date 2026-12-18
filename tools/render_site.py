@@ -239,11 +239,11 @@ LOGOS = [
     ("https://www.dorothysflower.shop", "/assets/logos/dorothy.webp", 700, 1337, "stack", "Dorothy\u2019s Flower Shop", True),
 ]
 
-# No logo file exists for these three. Named marks only: the real name, no drawn logo.
+# Sweet Southern Prep and PerfeQTion Imaging use their real logos. Dr. Jenn Simmons has no logo file, so it stays a named mark.
 NAMES = [
-    ("/work/sweet-southern-prep", "Ashley"),
+    ("/work/sweet-southern-prep", "/assets/logos/sweet-southern-prep.png", 632, 111, "wide", "Sweet Southern Prep", False),
     ("/work/jenn-simmons", "Dr. Jenn Simmons"),
-    ("/work/perfeqtion-imaging", "PerfeQTion Imaging"),
+    ("/work/perfeqtion-imaging", "/assets/logos/perfeqtion-imaging.png", 1084, 273, "wide", "PerfeQTion Imaging", False),
 ]
 
 # stem, alt, width, height, query
@@ -640,6 +640,8 @@ def logo_row():
         )
 
     def name_li(item, hidden):
+        if len(item) > 2:
+            return li(item, hidden)
         href, label = item
         tab = ' tabindex="-1"' if hidden else ""
         return f'<li><a class="mark-name" href="{href}"{tab}>{esc(label)}</a></li>'
