@@ -239,11 +239,11 @@ LOGOS = [
     ("https://www.dorothysflower.shop", "/assets/logos/dorothy.webp", 700, 1337, "stack", "Dorothy\u2019s Flower Shop", True),
 ]
 
-# No logo file exists for these three. Named marks only: the real name, no drawn logo.
+# Sweet Southern Prep, Dr. Jenn Simmons, and PerfeQTion Imaging use their real logos.
 NAMES = [
-    ("/work/sweet-southern-prep", "Ashley"),
-    ("/work/jenn-simmons", "Dr. Jenn Simmons"),
-    ("/work/perfeqtion-imaging", "PerfeQTion Imaging"),
+    ("/work/sweet-southern-prep", "/assets/logos/sweet-southern-prep.png", 632, 111, "wide", "Sweet Southern Prep", False),
+    ("/work/jenn-simmons", "/assets/logos/dr-jenn-simmons.png", 1220, 520, "wide", "Dr. Jenn Simmons", False),
+    ("/work/perfeqtion-imaging", "/assets/logos/perfeqtion-imaging.png", 1084, 273, "wide", "PerfeQTion Imaging", False),
 ]
 
 # stem, alt, width, height, query
@@ -640,6 +640,8 @@ def logo_row():
         )
 
     def name_li(item, hidden):
+        if len(item) > 2:
+            return li(item, hidden)
         href, label = item
         tab = ' tabindex="-1"' if hidden else ""
         return f'<li><a class="mark-name" href="{href}"{tab}>{esc(label)}</a></li>'
@@ -846,7 +848,7 @@ WORK_GRID = [
     ("annie", "Annie Culbertson", "/work/annie-culbertson", False, "annie-work-d-1800.webp", "The ABC Styling lookbook", "Digital experience and website development.", None),
     ("denise", "Denise Mercedes", "/work/denise-mercedes", False, "denise-home-d-1800.webp", "The Denise Mercedes home page", "Digital experience, website development, and weekly email.", None),
     ("miranda", "Miranda Parker", "/work/miranda-parker", False, "miranda-email-d-1800.webp?v=20261103", "Miranda Parker\u2019s weekly email", "A weekly shoppable email.", "weekly"),
-    ("ashley", "Ashley", "/work/sweet-southern-prep", False, "ashley-home-d-1800.webp", "The Sweet Southern Prep home page", "", None),
+    ("ashley", "Sweet Southern Prep", "/work/sweet-southern-prep", False, "ashley-home-d-1800.webp", "The Sweet Southern Prep home page", "", None),
     ("jenn", "Dr. Jenn Simmons", "/work/jenn-simmons", False, "jenn-portrait-tile-d-1800.webp", "Dr. Jenn Simmons", "Brand redevelopment and product packaging.", None),
     ("perfeqtion", "PerfeQTion Imaging", "/work/perfeqtion-imaging", False, "perfeqtion-newest-hero-d-1800.webp", "The newest PerfeQTion Imaging homepage", "Brand redevelopment and product packaging.", None),
     ("loftus", "Loftus Construction", "https://loftus-direction-b-dark.vercel.app", True, "loftus-live-d-1800.webp", "The Loftus Construction site", "Heavy civil work, on the site.", None),
