@@ -24,123 +24,110 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=m13">
   <link rel="manifest" href="/site.webmanifest">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"MJL Collective LLC","legalName":"MJL Collective LLC","alternateName":"MJL Collective","url":"https://mjlcollective.com","email":"mitchell@mjlcollective.com","image":"https://mjlcollective.com/assets/og.png","description":"MJL Collective is a digital and brand studio for creators, founders, and ambitious businesses. We build and run the systems behind your brand, from digital experiences and creative identity to partnerships, marketing, and intelligent operations.","founder":{"@type":"Person","name":"Mitchell Lisa","image":"https://mjlcollective.com/assets/mitchell-square-512.webp"},"knowsAbout":["digital experiences","email and audience","brand and creative","partnerships and commerce","intelligence and automation","analytics and performance"]}</script>
-  <link rel="preload" href="/assets/fonts/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/SourceSerif4-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261217i">
+  <link rel="stylesheet" href="/assets/site.css?v=20261217studio1">
+  <link rel="stylesheet" href="/assets/studio/studio.css?v=20261217studio1">
+  <script defer src="/assets/studio/studio.js?v=20261217studio1"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to the content</a>
-  <header class="bar" id="top">
-    <div class="wrap">
-      <a class="home" href="/" aria-label="MJL Collective, home"><img src="/assets/lockup-ink.svg?v=m11" alt="MJL Collective" width="634" height="164"></a>
-      <nav class="nav" aria-label="Main">
-        <ul>
-          <li><a href="/work">Work</a></li>
-          <li class="has-sub">
-            <a href="/capabilities" aria-haspopup="true" aria-expanded="false">Capabilities</a>
-            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="nav-cap-sub" aria-label="Capability sections"></button>
-            <ul class="sub" id="nav-cap-sub">
-              <li><a href="/capabilities">All capabilities</a></li><li><a href="/capabilities/digital">Digital experiences</a></li><li><a href="/capabilities/email">Email and audience</a></li><li><a href="/capabilities/brand">Brand and creative</a></li><li><a href="/capabilities/partnerships">Partnerships and commerce</a></li><li><a href="/capabilities/intelligence">Intelligence and automation</a></li><li><a href="/capabilities/analytics">Analytics and performance</a></li>
-            </ul>
-          </li>
-          <li><a href="/about">About</a></li>
-          <li><a href="/contact">Contact</a></li>
-          <li class="sep"><a href="/clients">Client login</a></li>
-        </ul>
-      </nav>
-      <div class="tools">
-        <a class="login" href="/clients">Client login</a>
-        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer">Menu</button>
-      </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar studio-pad" id="top">
+    <a href="/" class="brand-home" aria-label="MJL Collective home"><img src="/assets/monogram.svg" alt="" width="438" height="328" class="monogram"><span>Digital &amp; Brand Studio</span></a>
+    <nav aria-label="Main"><a class="line-link" href="#work">Work</a><a class="line-link" href="#services">Services</a><a class="line-link" href="#studio">Studio</a></nav>
+    <div class="right-nav">
+      <a class="line-link login" href="/clients">Client login</a>
+      <a class="solid" href="/contact" aria-haspopup="dialog" data-inquiry="project">Get in touch</a>
+      <button type="button" class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
     </div>
   </header>
-  <nav class="drawer" id="drawer" aria-label="Menu">
-    <ul>
-      <li><a href="/work">Work</a></li>
-      <li class="has-sub">
-        <div class="drawer-row">
-          <a href="/capabilities">Capabilities</a>
-          <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="drawer-cap-sub" aria-label="Capability sections"></button>
-        </div>
-        <ul class="sub" id="drawer-cap-sub" hidden>
-          <li><a href="/capabilities">All capabilities</a></li><li><a href="/capabilities/digital">Digital experiences</a></li><li><a href="/capabilities/email">Email and audience</a></li><li><a href="/capabilities/brand">Brand and creative</a></li><li><a href="/capabilities/partnerships">Partnerships and commerce</a></li><li><a href="/capabilities/intelligence">Intelligence and automation</a></li><li><a href="/capabilities/analytics">Analytics and performance</a></li>
-        </ul>
-      </li>
-      <li><a href="/about">About</a></li>
-      <li><a href="/contact">Contact</a></li>
-      <li><a href="/clients">Client login</a></li>
-    </ul>
-    <p class="mail">Or email us at <a href="mailto:mitchell@mjlcollective.com">mitchell@mjlcollective.com</a></p>
-  </nav>
-
+  <dialog id="mobile-menu" class="mobile-menu" aria-label="Site navigation">
+    <div class="panel-top"><a href="/" aria-label="MJL Collective home"><img src="/assets/studio/wordmark.svg" class="small-word" alt="MJL Collective" width="13463" height="1538"></a><button class="round" aria-label="Close menu" data-close><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+    <nav><a class="line-link" href="#work">Work</a><a class="line-link" href="#services">Services</a><a class="line-link" href="#studio">Studio</a><a href="/contact">Contact</a></nav>
+    <div class="menu-bottom"><a class="under" href="/clients">Client login</a><span class="email"><a href="mailto:mitchell@mjlcollective.com">mitchell@mjlcollective.com</a>
+        <button type="button" class="copy" aria-label="Copy email address"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h13v13H8zM4 16H2V2h14v2"/></svg><span role="status" class="copy-feedback"></span></button></span></div>
+  </dialog>
+  <dialog class="panel" aria-labelledby="contact-heading" id="quick-inquiry">
+    <div class="panel-inner">
+      <div class="panel-top"><img src="/assets/studio/orbit.svg" class="orbit" alt="" width="42" height="42"><button class="round" aria-label="Close contact form" data-close><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+      <h2 id="contact-heading">Get in touch</h2>
+      <span class="email"><a href="mailto:mitchell@mjlcollective.com">mitchell@mjlcollective.com</a>
+        <button type="button" class="copy" aria-label="Copy email address"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h13v13H8zM4 16H2V2h14v2"/></svg><span role="status" class="copy-feedback"></span></button></span>
+      <div class="contact-tabs" role="group" aria-label="Type of inquiry">
+        <button type="button" data-kind="project" aria-pressed="true">Project inquiry</button>
+        <button type="button" data-kind="preview" aria-pressed="false">Free site preview</button>
+      </div>
+      <p class="preview-copy" hidden>Send a link or an Instagram handle. We’ll put together a free website preview within a day.</p>
+      <form method="post" action="/api/contact">
+        <input class="honeypot" tabindex="-1" name="company" autocomplete="off" aria-hidden="true">
+        <label>Name<input name="name" required autocomplete="name" placeholder="Your full name" maxlength="200" pattern=".*\S.*"></label>
+        <label>Email<input name="email" required type="email" autocomplete="email" placeholder="you@example.com" maxlength="200"></label>
+        <label data-field="project">Business <span>(optional)</span><input name="business" autocomplete="organization" placeholder="Your company or brand" maxlength="200"></label>
+        <label data-field="project">Phone <span>(optional)</span><input name="phone" type="tel" autocomplete="tel" placeholder="Your phone number" maxlength="60"></label>
+        <label class="wide" data-field="project">What do you need help with?<textarea name="message" rows="3" maxlength="4000" placeholder="A little about your project" required></textarea></label>
+        <label data-field="preview" hidden>Who is the site for?<select name="division" disabled>
+          <option value="work">Not sure yet</option>
+          <option value="businesses">A business</option>
+          <option value="creators">A creator</option>
+          <option value="athletes">An athlete</option>
+          <option value="musicians">A musician</option>
+        </select></label>
+        <label data-field="preview" hidden>Website or Instagram<input name="handle" required maxlength="200" placeholder="URL or @handle" pattern=".*\S.*" autocapitalize="off" disabled></label>
+        <div class="form-actions wide"><button type="submit" class="solid">Send message</button><a href="/clients" class="under">Client login</a></div>
+        <p class="wide form-error" hidden role="alert">We couldn’t confirm delivery. <a class="under" href="mailto:mitchell@mjlcollective.com">Send by email</a> or use <a class="under" href="/contact">our contact page</a>.</p>
+      </form>
+      <div class="success" role="status" hidden><p>Thank you. Your message reached the studio. We’ll be in touch by email.</p><button class="solid" data-close>Close</button></div>
+    </div>
+  </dialog>
   <main id="main">
-    <section class="hero-cols" aria-labelledby="hello">
-      <div class="wrap hero-cols-intro">
-        <h1 class="studio-line" id="hello">The infrastructure behind what&rsquo;s next.</h1>
-      </div>
-      <div class="hero-cols-grid">
-        <a class="hero-col businesses" href="/businesses">
-          <img src="/assets/hero/home-businesses-1600.webp?v=20261210t" srcset="/assets/hero/home-businesses-800.webp?v=20261210t 800w, /assets/hero/home-businesses-1600.webp?v=20261210t 1600w" sizes="(max-width: 700px) 50vw, 25vw" alt="" width="800" height="1378" fetchpriority="high" decoding="async" loading="eager">
-          <span class="hero-col-name"><span class="hero-col-t">Businesses</span></span>
-        </a><a class="hero-col creators" href="/creators">
-          <img src="/assets/hero/home-creators-1600.webp?v=20261203j" srcset="/assets/hero/home-creators-800.webp?v=20261203j 800w, /assets/hero/home-creators-1600.webp?v=20261203j 1600w" sizes="(max-width: 700px) 50vw, 25vw" alt="" width="800" height="1320" fetchpriority="high" decoding="async" loading="eager">
-          <span class="hero-col-name"><span class="hero-col-t">Creators</span></span>
-        </a><a class="hero-col athletes" href="/athletes">
-          <img src="/assets/hero/home-athletes-1600.webp?v=20261203h" srcset="/assets/hero/home-athletes-800.webp?v=20261203h 720w, /assets/hero/home-athletes-1600.webp?v=20261203h 1200w" sizes="(max-width: 700px) 50vw, 25vw" alt="" width="720" height="900" fetchpriority="high" decoding="async" loading="eager">
-          <span class="hero-col-name"><span class="hero-col-t">Athletes</span></span>
-        </a><a class="hero-col musicians" href="/musicians">
-          <img src="/assets/hero/home-musicians-1600.webp?v=20261210t" srcset="/assets/hero/home-musicians-800.webp?v=20261210t 800w, /assets/hero/home-musicians-1600.webp?v=20261210t 1365w" sizes="(max-width: 700px) 50vw, 25vw" alt="" width="800" height="1200" fetchpriority="high" decoding="async" loading="eager">
-          <span class="hero-col-name"><span class="hero-col-t">Musicians</span></span>
+    <div class="studio-pad">
+      <section class="studio-opening" aria-label="MJL Collective">
+        <h1 class="masthead" id="hello"><img src="/assets/studio/wordmark.svg" fetchpriority="high" alt="MJL Collective" width="13463" height="1538"></h1>
+        <a class="poster" href="/assets/studio/mjl-reel.mp4" aria-haspopup="dialog" aria-label="Play studio showreel, 24 seconds">
+          <img class="poster-img" src="/assets/studio/pace.webp" alt="" width="1983" height="793" fetchpriority="high">
+          <span class="play-disc"><svg class="play-triangle" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M7 4.12a1.75 1.75 0 0 1 2.66-1.5l19.04 11.86a1.78 1.78 0 0 1 0 3.04L9.66 29.38A1.75 1.75 0 0 1 7 27.88Z"/></svg></span>
+          <span class="poster-meta" aria-hidden="true"><span>Studio Reel <span class="reel-year">(2026)</span></span><span class="poster-time">00:24 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></span>
         </a>
-      </div>
-    </section>
-    <section class="band" id="how">
-      <div class="wrap two">
-        <h2>How we work</h2>
-        <div>
-          <p>MJL Collective is a digital and brand studio for creators, founders, and ambitious businesses. We build and run the systems behind your brand, from digital experiences and creative identity to partnerships, marketing, and intelligent operations.</p>
-          <p>We work as an extension of the business. We find what needs to be built, we build it, and we keep managing and improving it when the relationship calls for that. Some work is a single project. Some is ongoing management. Some is a longer partnership. The aim is a lighter operation, so the client can stay with the work they do best.</p>
-          <div class="actions">
-            <a class="btn" href="/work">Explore Our Work</a>
-            <a class="link" href="/contact">Work With Us</a>
+        <dialog class="cinema" aria-label="MJL Collective showreel">
+          <div class="player-shell">
+            <div class="cinema-bar"><span>MJL Collective™ &nbsp; / &nbsp; Studio Reel</span><button class="round" aria-label="Close showreel" data-close><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+            <div class="screen">
+              <video preload="none" controls playsinline aria-label="Studio reel with instrumental music, featuring ABC Styling, Aspen, Marie McCool, Arden Collective, PerfeQTion Imaging, Denise Mercedes and Dorothy’s Flower Shop.">
+                <source src="/assets/studio/mjl-reel.mp4" type="video/mp4">
+                <source src="/assets/studio/mjl-reel.webm" type="video/webm">
+              </video>
+              <p class="film-fallback" hidden>Playback unavailable. <a href="/assets/studio/mjl-reel.mp4" class="under">Open the film</a></p>
+            </div>
           </div>
-        </div>
-      </div>
-    </section>
-    <section class="band" aria-labelledby="cap-h">
-      <div class="wrap">
-        <h2 id="cap-h">Capabilities</h2>
-        <p class="lede">Six parts of one practice. A relationship can use one of them, or several at once. We build the piece, then stay to manage and improve it when that is the work.</p>
-        <ol class="toc"><li><a href="/capabilities/digital"><span class="num">01</span><span><strong>Digital experiences</strong><p>For the site, the store, and the platform a business runs on.</p></span><img class="toc-still" src="/assets/shots/annie-work-d-1800.webp" alt="The ABC Styling lookbook" width="1440" height="900"></a></li><li><a href="/capabilities/email"><span class="num">02</span><span><strong>Email and audience</strong><p>For the newsletter, the campaigns, and the audience around them.</p></span><img class="toc-still" src="/assets/shots/miranda-email-d-1800.webp?v=20261103" alt="Miranda Parker’s weekly email" width="1440" height="900"></a></li><li><a href="/capabilities/brand"><span class="num">03</span><span><strong>Brand and creative</strong><p>For the identity, the art direction, the packaging, and the guidelines.</p></span><img class="toc-still contain-shot" src="/assets/shots/perfeqtion-newest-hero-d-1800.webp" alt="The newest PerfeQTion Imaging homepage" width="1440" height="900"></a></li><li><a href="/capabilities/partnerships"><span class="num">04</span><span><strong>Partnerships and commerce</strong><p>For partnerships, sponsorships, and commercial opportunities.</p></span><img class="toc-still" src="/assets/shots/ashley-home-d-1800.webp" alt="The Sweet Southern Prep home page" width="1440" height="900"></a></li><li><a href="/capabilities/intelligence"><span class="num">05</span><span><strong>Intelligence and automation</strong><p>For the systems, the workflows, and the software behind the operation.</p></span><img class="toc-still" src="/assets/shots/portal-thread-d-1800.webp?v=20261015w" alt="An edit thread in the client portal" width="1440" height="900"></a></li><li><a href="/capabilities/analytics"><span class="num">06</span><span><strong>Analytics and performance</strong><p>For reporting on the site, the audience, and the campaigns.</p></span><div class="sample-card toc-still">
-      <div class="sample-head">
-        <span class="sample-mark" aria-hidden="true"><svg viewBox="0 0 36 36" width="36" height="36" focusable="false"><rect width="36" height="36" rx="6" fill="#1c1a17"/><circle cx="18" cy="16" r="5.5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M12.5 26.5c1.6-3.4 3.6-5 5.5-5s3.9 1.6 5.5 5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-        <div>
-          <p class="sample-name">Sample client</p>
-          <p class="sample-site">sample.example</p>
-        </div>
-        <span class="sample-pill">Sample</span>
-      </div>
-      <p class="sample-kicker">Website traffic</p>
-      <p class="sample-note">Sample figures. Not a client report.</p>
-      <table>
-        <thead>
-          <tr><th scope="col">Month</th><th scope="col">Visitors</th><th scope="col">Page views</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Oct 2026<span>partial month</span></th><td>100</td><td>160</td></tr>
-          <tr><th scope="row">Nov 2026</th><td>240</td><td>380</td></tr>
-          <tr><th scope="row">Dec 2026<span>month to date</span></th><td>80</td><td>120</td></tr>
-        </tbody>
-      </table>
-      <div class="sample-actions">
-        <span class="sample-btn">Download report</span>
-        <span class="sample-task">Tasks</span>
-      </div>
-    </div></a></li></ol>
-        <a class="link after" href="/capabilities">All capabilities</a>
-      </div>
-    </section>
+        </dialog>
+      </section>
+      <section id="how" class="statement">
+        <p>We design and build websites, brand identities and campaigns for businesses, creators, athletes and musicians.</p>
+        <a class="under" href="#studio">Meet the studio</a>
+      </section>
+      <section id="work" aria-labelledby="featured">
+        <div class="section-head"><h2 id="featured">Selected work</h2><a class="outline" href="/work">All work (15) <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></a></div>
+        <div class="features"><a class="feature" href="/work/annie-culbertson">
+          <div class="cover cover-annie"><img loading="lazy" class="cover-photo" src="/assets/studio/annie-poster.jpg" alt=""><img loading="lazy" class="art" src="/assets/logos/abc-styling.svg" alt=""></div>
+          <div class="feature-caption"><h3>ABC Styling</h3><span>Web design, Development</span></div>
+        </a><a class="feature" href="https://www.aspen-music.com" target="_blank" rel="noopener">
+          <div class="cover cover-aspen"><img loading="lazy" class="cover-photo" src="/assets/studio/aspen.webp" alt=""><img loading="lazy" class="art" src="/assets/logos/aspen.webp" alt=""></div>
+          <div class="feature-caption"><h3>Aspen</h3><span>Web design, Development</span></div>
+        </a><a class="feature" href="/work/perfeqtion-imaging">
+          <div class="cover cover-perfeqtion"><img loading="lazy" class="cover-photo" src="/assets/studio/terrain.webp" alt=""></div>
+          <div class="feature-caption"><h3>PerfeQTion Imaging</h3><span>Brand identity, Packaging</span></div>
+        </a><a class="feature" href="https://mariemccool.com" target="_blank" rel="noopener">
+          <div class="cover cover-marie"><img loading="lazy" class="cover-photo" src="/assets/studio/marie.webp" alt=""><img loading="lazy" class="art" src="/assets/logos/marie-mccool.svg" alt=""></div>
+          <div class="feature-caption"><h3>Marie McCool</h3><span>Web design, Development</span></div>
+        </a><a class="feature" href="https://ardencollective.co" target="_blank" rel="noopener">
+          <div class="cover cover-arden"><img loading="lazy" class="cover-photo" src="/assets/shots/arden-home-d-1800.webp" alt=""><img loading="lazy" class="art" src="/assets/logos/arden-seal-small.svg" alt=""></div>
+          <div class="feature-caption"><h3>Arden Collective</h3><span>Web design, Development</span></div>
+        </a><a class="feature" href="https://www.dorothysflower.shop" target="_blank" rel="noopener">
+          <div class="cover cover-dorothy"><img loading="lazy" class="cover-photo" src="/assets/shots/dorothy-home-d-1800.webp" alt=""><img loading="lazy" class="art" src="/assets/logos/dorothy.webp" alt=""></div>
+          <div class="feature-caption"><h3>Dorothy’s Flower Shop</h3><span>Art direction, Web design</span></div>
+        </a></div>
+        <div class="center-row"><a class="solid" href="/work">View all 15 projects</a></div>
+      </section>
+    </div>
     
     <section class="clients" aria-labelledby="clients-h">
       <div class="wrap">
@@ -158,6 +145,55 @@
         </div>
       </div>
     </section>
+    <div class="studio-pad">
+      <section id="services" class="services ruled">
+        <div><h2 id="cap-h">Services</h2><a href="/capabilities" class="under see-more">All capabilities</a></div>
+        <div class="service-list"><details name="offerings">
+          <summary>Digital experiences<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></summary>
+          <div class="service-detail"><p>We design and develop websites, build online stores, and make custom digital platforms. We also manage and optimize the site once it is up.</p>
+            <a class="under" href="/capabilities/digital">Explore this service</a>
+          </div>
+        </details><details name="offerings">
+          <summary>Email and audience<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></summary>
+          <div class="service-detail"><p>We handle newsletter strategy and management, email campaigns, and shoppable newsletters, along with audience development and marketing automation.</p>
+            <a class="under" href="/capabilities/email">Explore this service</a>
+          </div>
+        </details><details name="offerings">
+          <summary>Brand and creative<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></summary>
+          <div class="service-detail"><p>Come for brand strategy, visual identity, and art direction, and for product packaging, brand guidelines, and creative development.</p>
+            <a class="under" href="/capabilities/brand">Explore this service</a>
+          </div>
+        </details><details name="offerings">
+          <summary>Partnerships and commerce<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></summary>
+          <div class="service-detail"><p>We source brand partnerships and manage them. The same practice covers sponsorship opportunities, creator monetization, affiliate commerce, and strategic collaborations.</p>
+            <a class="under" href="/capabilities/partnerships">Explore this service</a>
+          </div>
+        </details><details name="offerings">
+          <summary>Intelligence and automation<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></summary>
+          <div class="service-detail"><p>We build custom AI workflows, automate business processes, and set up internal operating systems. That includes custom software, integrations, and the operational infrastructure.</p>
+            <a class="under" href="/capabilities/intelligence">Explore this service</a>
+          </div>
+        </details><details name="offerings">
+          <summary>Analytics and performance<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></summary>
+          <div class="service-detail"><p>The reporting covers website analytics, audience insights, and campaign performance, plus custom reporting and revenue and conversion optimization.</p>
+            <a class="under" href="/capabilities/analytics">Explore this service</a>
+          </div>
+        </details></div>
+      </section>
+      <section id="studio" class="studio ruled">
+        <h2>Studio</h2>
+        <div class="bio">
+          <figure><img src="/assets/mitchell-840.webp?v=h2" alt="Mitchell Lisa" width="840" height="1050" loading="lazy"><figcaption>Mitchell Lisa, Founder</figcaption></figure>
+          <div>
+            <p class="lead">MJL Collective is an independent digital and brand studio led by Mitchell Lisa.</p>
+            <p>Some clients come to us for a single launch. Others bring us in to run their store, send their weekly newsletter or manage brand partnerships.</p>
+            <p>You work directly with Mitchell. We agree on the scope and cost up front. Once the work is live, you can request changes in your <a href="/clients" class="under">client portal</a>.</p>
+            <div class="actions"><a class="outline" href="/contact" data-inquiry="project">Get in touch</a><a class="under" href="/about">About Mitchell</a></div>
+          </div>
+        </div>
+      </section>
+      <section class="studio-audiences" aria-labelledby="audiences-h"><h2 id="audiences-h">Who we work with</h2><nav aria-label="Clients by category"><a class="under" href="/businesses">Businesses</a><a class="under" href="/creators">Creators</a><a class="under" href="/athletes">Athletes</a><a class="under" href="/musicians">Musicians</a></nav></section>
+    </div>
     
     <section class="portal-feature" aria-labelledby="portal-h">
       <div class="wrap portal-in">
@@ -170,29 +206,22 @@
       </div>
     </section>
   </main>
-
-  <footer class="foot">
-    <div class="wrap">
-      <div class="ask">
-        <h2>Tell us what the business needs.</h2>
-        <div>
-          <a class="btn" href="/contact">Work With Us</a>
-          <a class="mail" href="mailto:mitchell@mjlcollective.com">mitchell@mjlcollective.com</a>
-        </div>
+  <footer class="studio-end" id="contact">
+    <div class="studio-pad">
+      <div class="outro">
+        <a href="/contact" class="foot-title" data-inquiry="project">Start a project<span class="big-plus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></span></a>
+        <div class="foot-links"><span class="email"><a href="mailto:mitchell@mjlcollective.com">mitchell@mjlcollective.com</a>
+        <button type="button" class="copy" aria-label="Copy email address"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h13v13H8zM4 16H2V2h14v2"/></svg><span role="status" class="copy-feedback"></span></button></span><a class="under" href="/work#preview-h" data-inquiry="preview">Request a free site preview</a></div>
       </div>
-      <a class="sign" href="/" aria-label="MJL Collective, home"><img src="/assets/lockup-ink.svg?v=m11" alt="MJL Collective" width="634" height="164" loading="lazy"></a>
-      <div class="rows">
-        <ul>
-          <li><a href="/work">Work</a></li><li><a href="/capabilities">Capabilities</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="/clients">Client login</a></li>
-        </ul>
-        <div class="legal">
-          <span>MJL Collective LLC</span><span><a href="/privacy">Privacy</a></span><span><a href="/terms">Terms</a></span><span><a href="/cookies">Cookies</a></span><span><a href="/accessibility">Accessibility</a></span><span><a href="/sms-alerts">SMS Alerts</a></span>
-        </div>
+      <div class="foot-middle">
+        <a href="/#top" aria-label="MJL Collective home" class="foot-home"><img src="/assets/studio/orbit.svg" class="orbit" alt="" width="42" height="42"><img src="/assets/studio/wordmark.svg" class="small-word" alt="MJL Collective" width="13463" height="1538"></a>
+        <nav aria-label="Footer"><a href="/work" class="line-link">Work</a><a href="/capabilities" class="line-link">Services</a><a href="/about" class="line-link">Studio</a><a href="/clients" class="line-link">Client login</a></nav>
+        <a class="under backtop" href="#top">Back to top</a>
       </div>
+      <div class="studio-legal"><span>© 2026 MJL Collective LLC</span><div><a href="/privacy" class="line-link">Privacy</a><a href="/terms" class="line-link">Terms</a><a href="/cookies" class="line-link">Cookies</a><a href="/accessibility" class="line-link">Accessibility</a><a href="/sms-alerts" class="line-link">SMS Alerts</a></div></div>
     </div>
   </footer>
-
-  <script src="/assets/site.js?v=20261217i"></script>
+  <script src="/assets/site.js?v=20261217studio1"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

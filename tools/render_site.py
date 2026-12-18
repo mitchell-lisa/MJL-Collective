@@ -13,9 +13,11 @@ approved for public release. tools/ is not deployed.
 from pathlib import Path
 import re
 
+import studio
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://mjlcollective.com"
-V = "20261217i"
+V = "20261217studio1"
 LOCK = "/assets/lockup-ink.svg?v=m11"
 EMAIL = "mitchell@mjlcollective.com"
 
@@ -374,11 +376,9 @@ def head(title, desc, path, jsonld=None):
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=m13">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=m13">
   <link rel="manifest" href="/site.webmanifest">{ld}
-  <link rel="preload" href="/assets/fonts/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/SourceSerif4-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css?v={V}">
-</head>
+{studio.links(V)}</head>
 """
 
 
@@ -390,130 +390,16 @@ def current_attr(here, name, page=False):
     return ""
 
 
-def nav(here, sub=None):
-    def cur(key):
-        return ' aria-current="page"' if here == key else ""
-
-    cap_on = here == "capabilities"
-    cap_cls = "has-sub current-section" if cap_on else "has-sub"
-    cap_a = ' aria-current="page"' if cap_on and not sub else ""
-    items = ['<li><a href="/capabilities">All capabilities</a></li>']
-    for c in CAPABILITIES:
-        mark = ' aria-current="page"' if sub == c["id"] else ""
-        items.append(f'<li><a href="/capabilities/{c["id"]}"{mark}>{c["title"]}</a></li>')
-    cap_items = "".join(items)
-    drawer_open = " open" if cap_on else ""
-    hidden = "" if cap_on else " hidden"
-    expanded = "true" if cap_on else "false"
-    return f"""<body>
-  <a class="skip" href="#main">Skip to the content</a>
-  <header class="bar" id="top">
-    <div class="wrap">
-      <a class="home" href="/" aria-label="MJL Collective, home"><img src="{LOCK}" alt="MJL Collective" width="634" height="164"></a>
-      <nav class="nav" aria-label="Main">
-        <ul>
-          <li><a href="/work"{cur("work")}>Work</a></li>
-          <li class="{cap_cls}">
-            <a href="/capabilities" aria-haspopup="true" aria-expanded="false"{cap_a}>Capabilities</a>
-            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="nav-cap-sub" aria-label="Capability sections"></button>
-            <ul class="sub" id="nav-cap-sub">
-              {cap_items}
-            </ul>
-          </li>
-          <li><a href="/about"{cur("about")}>About</a></li>
-          <li><a href="/contact"{cur("contact")}>Contact</a></li>
-          <li class="sep"><a href="/clients">Client login</a></li>
-        </ul>
-      </nav>
-      <div class="tools">
-        <a class="login" href="/clients">Client login</a>
-        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer">Menu</button>
-      </div>
-    </div>
-  </header>
-  <nav class="drawer" id="drawer" aria-label="Menu">
-    <ul>
-      <li><a href="/work"{cur("work")}>Work</a></li>
-      <li class="has-sub{drawer_open}">
-        <div class="drawer-row">
-          <a href="/capabilities"{cap_a}>Capabilities</a>
-          <button class="sub-toggle" type="button" aria-expanded="{expanded}" aria-controls="drawer-cap-sub" aria-label="Capability sections"></button>
-        </div>
-        <ul class="sub" id="drawer-cap-sub"{hidden}>
-          {cap_items}
-        </ul>
-      </li>
-      <li><a href="/about"{cur("about")}>About</a></li>
-      <li><a href="/contact"{cur("contact")}>Contact</a></li>
-      <li><a href="/clients">Client login</a></li>
-    </ul>
-    <p class="mail">Or email us at <a href="mailto:{EMAIL}">{EMAIL}</a></p>
-  </nav>
-"""
+def nav(here, sub=None, is_home=False):
+    return studio.header(here, EMAIL, is_home)
 
 
 def foot(here, slim=False, legal_current=None):
-    def a(href, label, key):
-        cur = ' aria-current="page"' if here == key else ""
-        return f'<li><a href="{href}"{cur}>{label}</a></li>'
-
-    links = [
-        a("/work", "Work", "work"),
-        a("/capabilities", "Capabilities", "capabilities"),
-        a("/about", "About", "about"),
-        a("/contact", "Contact", "contact"),
-        '<li><a href="/clients">Client login</a></li>',
-    ]
-    legal_bits = [
-        ("MJL Collective LLC", None),
-        ("Privacy", "/privacy"),
-        ("Terms", "/terms"),
-        ("Cookies", "/cookies"),
-        ("Accessibility", "/accessibility"),
-        ("SMS Alerts", "/sms-alerts"),
-    ]
-    legal = []
-    for label, href in legal_bits:
-        if href is None:
-            legal.append(f"<span>{label}</span>")
-        else:
-            cur = ' aria-current="page"' if legal_current == href else ""
-            legal.append(f'<span><a href="{href}"{cur}>{label}</a></span>')
-    ask = ""
-    if not slim:
-        ask = f"""
-      <div class="ask">
-        <h2>Tell us what the business needs.</h2>
-        <div>
-          <a class="btn" href="/contact">Work With Us</a>
-          <a class="mail" href="mailto:{EMAIL}">{EMAIL}</a>
-        </div>
-      </div>"""
-    klass = "foot slim" if slim else "foot"
-    return f"""
-  <footer class="{klass}">
-    <div class="wrap">{ask}
-      <a class="sign" href="/" aria-label="MJL Collective, home"><img src="{LOCK}" alt="MJL Collective" width="634" height="164" loading="lazy"></a>
-      <div class="rows">
-        <ul>
-          {''.join(links)}
-        </ul>
-        <div class="legal">
-          {''.join(legal)}
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <script src="/assets/site.js?v={V}"></script>
-  <script defer src="/_vercel/insights/script.js"></script>
-</body>
-</html>
-"""
+    return studio.footer(EMAIL, V, legal_current)
 
 
 def page(title, desc, path, here, body, sub=None, slim=False, legal_current=None, jsonld=None):
-    return head(title, desc, path, jsonld) + nav(here, sub) + body + foot(here, slim, legal_current)
+    return head(title, desc, path, jsonld) + nav(here, sub, path == "/") + body + foot(here, slim, legal_current)
 
 
 def discipline_links(ids):
@@ -756,13 +642,6 @@ def also_block():
     </section>"""
 
 
-def hero_panel(kind, src, srcset, width, height, label, eager=False):
-    fetch = ' fetchpriority="high"' if eager else ""
-    loading = "eager" if eager else "lazy"
-    return f"""<a class="hero-col {kind}" href="/{kind}">
-          <img src="{src}" srcset="{srcset}" sizes="(max-width: 700px) 50vw, 25vw" alt="" width="{width}" height="{height}"{fetch} decoding="async" loading="{loading}">
-          <span class="hero-col-name"><span class="hero-col-t">{label}</span></span>
-        </a>"""
 
 
 def render_home():
@@ -778,67 +657,7 @@ def render_home():
         + '/assets/mitchell-square-512.webp"},'
         '"knowsAbout":["digital experiences","email and audience","brand and creative","partnerships and commerce","intelligence and automation","analytics and performance"]}'
     )
-    panels = [
-        hero_panel(
-            "businesses",
-            "/assets/hero/home-businesses-1600.webp?v=20261210t",
-            "/assets/hero/home-businesses-800.webp?v=20261210t 800w, /assets/hero/home-businesses-1600.webp?v=20261210t 1600w",
-            800, 1378, "Businesses", True,
-        ),
-        hero_panel(
-            "creators",
-            "/assets/hero/home-creators-1600.webp?v=20261203j",
-            "/assets/hero/home-creators-800.webp?v=20261203j 800w, /assets/hero/home-creators-1600.webp?v=20261203j 1600w",
-            800, 1320, "Creators", True,
-        ),
-        hero_panel(
-            "athletes",
-            "/assets/hero/home-athletes-1600.webp?v=20261203h",
-            "/assets/hero/home-athletes-800.webp?v=20261203h 720w, /assets/hero/home-athletes-1600.webp?v=20261203h 1200w",
-            720, 900, "Athletes", True,
-        ),
-        hero_panel(
-            "musicians",
-            "/assets/hero/home-musicians-1600.webp?v=20261210t",
-            "/assets/hero/home-musicians-800.webp?v=20261210t 800w, /assets/hero/home-musicians-1600.webp?v=20261210t 1365w",
-            800, 1200, "Musicians", True,
-        ),
-    ]
-    body = f"""
-  <main id="main">
-    <section class="hero-cols" aria-labelledby="hello">
-      <div class="wrap hero-cols-intro">
-        <h1 class="studio-line" id="hello">The infrastructure behind what&rsquo;s next.</h1>
-      </div>
-      <div class="hero-cols-grid">
-        {''.join(panels)}
-      </div>
-    </section>
-    <section class="band" id="how">
-      <div class="wrap two">
-        <h2>How we work</h2>
-        <div>
-          <p>{LEDE}</p>
-          <p>{HOW}</p>
-          <div class="actions">
-            <a class="btn" href="/work">Explore Our Work</a>
-            <a class="link" href="/contact">Work With Us</a>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="band" aria-labelledby="cap-h">
-      <div class="wrap">
-        <h2 id="cap-h">Capabilities</h2>
-        <p class="lede">Six parts of one practice. A relationship can use one of them, or several at once. We build the piece, then stay to manage and improve it when that is the work.</p>
-        {toc()}
-        <a class="link after" href="/capabilities">All capabilities</a>
-      </div>
-    </section>
-    {logo_row()}
-    {portal_block()}
-  </main>
-"""
+    body = studio.home(WORK_GRID, CAPABILITIES, logo_row(), portal_block())
     return page(title, desc, "/", "", body, jsonld=jsonld)
 
 
@@ -883,9 +702,6 @@ def grid_for(keys, label):
     return f'<section class="client-grid wrap" aria-label="{label}">{cards}</section>'
 
 
-def work_grid():
-    cards = "".join(client_card(row, i < 2) for i, row in enumerate(WORK_GRID))
-    return '<section class="client-grid wrap" aria-label="Client work">' + cards + "</section>"
 
 
 def render_work():
@@ -893,13 +709,7 @@ def render_work():
     desc = "Work by MJL Collective: Annie Culbertson, Denise Mercedes, Miranda Parker, Ashley of Sweet Southern Prep, Dr. Jenn Simmons, PerfeQTion Imaging, Loftus Construction, Marie McCool, Aspen, Arden Collective, Lewiston Design and Build, Simo\u2019s Barbering, George Gravenstine Agency, BlueThreadz, and Dorothy\u2019s Flower Shop."
     body = f"""
   <main id="main">
-    <section class="page-hero">
-      <div class="wrap">
-        <h1>The work</h1>
-        <p class="identity">The portfolio is the relationships, and the infrastructure behind them.</p>
-      </div>
-    </section>
-    {work_grid()}
+    {studio.archive(WORK_GRID)}
     {preview_form()}
   </main>
 """
@@ -1355,22 +1165,6 @@ def redirect_page(target, title):
 """
 
 
-def patch_legal(name, path):
-    file = ROOT / name
-    text = file.read_text()
-    text = text.replace("MJL Collective LLC (formerly Lets Link LLC)", "MJL Collective LLC")
-    text = re.sub(r"/assets/site\.css\?v=[^\"]+", f"/assets/site.css?v={V}", text)
-    text = re.sub(r"/assets/site\.js\?v=[^\"]+", f"/assets/site.js?v={V}", text)
-    text = re.sub(
-        r"<header class=\"bar\"[\s\S]*?</nav>\s*",
-        nav("", None).split("<body>\n  ", 1)[1],
-        text,
-        count=1,
-    )
-    # nav() includes the skip link and body open. The file already has body and skip.
-    # The replacement above may have duplicated skip if the regex started at header.
-    # We replaced from header, and nav()[1] starts at skip. Fix by using header-only.
-    file.write_text(text)
 
 
 def chrome_only():
@@ -1402,11 +1196,14 @@ def patch_legal_files():
         text = text.replace("MJL Collective LLC (formerly Lets Link LLC)", "MJL Collective LLC")
         text = re.sub(r"/assets/site\.css\?v=[^\"]+", f"/assets/site.css?v={V}", text)
         text = re.sub(r"/assets/site\.js\?v=[^\"]+", f"/assets/site.js?v={V}", text)
-        text = re.sub(r"<header class=\"bar\"[\s\S]*?<main id=\"main\">", header + "\n  <main id=\"main\">", text, count=1)
+        text = re.sub(r'<header class="(?:bar|topbar studio-pad)"[\s\S]*?<main id="main">', lambda _: header.rstrip() + "\n  <main id=\"main\">", text, count=1)
         footer = footer_only(path)
-        text = re.sub(r"<footer class=\"foot[\s\S]*?</footer>", footer, text, count=1)
+        text = re.sub(r'<footer class="(?:foot|studio-end)[\s\S]*?</footer>', footer, text, count=1)
         if "/_vercel/insights/script.js" not in text:
             text = text.replace("</body>", '  <script defer src="/_vercel/insights/script.js"></script>\n</body>', 1)
+        text = re.sub(r' *<link rel="stylesheet" href="/assets/studio/studio.css[^"]+">\s*', '', text)
+        text = re.sub(r' *<script defer src="/assets/studio/studio.js[^"]+"></script>\s*', '', text)
+        text = text.replace('</head>', studio.links(V) + '</head>', 1)
         file.write_text(text)
         src = ROOT / "tools" / "content" / name.replace(".html", ".head.html")
         if src.exists():
