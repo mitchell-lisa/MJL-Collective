@@ -1,0 +1,105 @@
+<body id="top">
+  <a href="#work" class="skip">Skip to work</a>
+  <main>
+    <section class="entrance" aria-label="MJL Collective">
+      <header class="mast">
+        <nav class="left" aria-label="Main">
+          <a href="#work">Work</a>
+          <a href="#studio">Studio</a>
+        </nav>
+        <button class="menulink" data-pop="menu" aria-haspopup="dialog">Menu</button>
+        <h1><a class="signature" href="#top" aria-label="MJL Collective, home">
+          <img src="/assets/boutique/mjl-collective.svg" alt="MJL Collective" width="570" height="477">
+        </a></h1>
+        <nav class="right" aria-label="Contact">
+          <a class="client" href="/clients" target="_blank" rel="noopener">Client login</a>
+          <button data-pop="contact" aria-haspopup="dialog">Contact</button>
+        </nav>
+      </header>
+      <div id="stage">
+        <a id="home-shot" href="#work" aria-label="Explore selected work">
+          <picture>
+            <source media="(max-aspect-ratio: 9/8) and (max-width: 1100px)" srcset="/assets/boutique/portrait.webp" width="1122" height="1402">
+            <img src="/assets/boutique/staircase.webp" fetchpriority="high" alt="An oxblood spiral staircase between glass blocks and walnut bookshelves, a concept for MJL Collective." width="1881" height="836">
+          </picture>
+          <span class="hint" aria-hidden="true">View work</span>
+        </a>
+        <section id="service" hidden aria-label="Service details">
+          <div id="service-page"></div>
+          <button class="cross" id="reset" aria-label="Close service" title="Close"></button>
+        </section>
+      </div>
+      <nav id="services" aria-label="Services">
+        <button data-service="web" aria-pressed="false">Web Design</button>
+        <button data-service="brand" aria-pressed="false">Branding</button>
+        <button data-service="email" aria-pressed="false">Email Marketing</button>
+        <button data-service="partners" aria-pressed="false">Partnerships</button>
+        <button data-service="ai" aria-pressed="false">AI &amp; Automation</button>
+        <button data-service="analytics" aria-pressed="false">Analytics</button>
+      </nav>
+      <div class="sr" role="status" id="announce"></div>
+    </section>
+    <section id="work" class="section" tabindex="-1">
+      <header class="line">
+        <h2 id="work-title">Selected work</h2>
+        <button class="text-link flip" aria-controls="index" aria-expanded="false">All projects</button>
+      </header>
+      <div id="window">
+        <article class="feature">
+          <button class="spread" data-piece="annie" aria-label="View ABC Styling" aria-haspopup="dialog">
+            <span class="editorial"><img src="/assets/boutique/doorway.webp" alt="Annie Culbertson in front of a tall carved doorway" width="1600" height="2133" loading="lazy"></span>
+            <span class="webpage"><img src="/assets/shots/annie-live-d-1800.webp" alt="ABC Styling website" width="1800" height="1125" loading="lazy"></span>
+          </button>
+          <button class="caption" data-piece="annie" aria-haspopup="dialog"><span>ABC Styling</span><em>Website &amp; lookbook</em></button>
+        </article>
+        <div class="edits">
+          <article>
+            <button class="picture" data-piece="marie" aria-haspopup="dialog" aria-label="View Marie McCool"><img src="/assets/hero/home-athletes-1600.webp" alt="Marie McCool holding a lacrosse stick" width="1200" height="1500" loading="lazy"></button>
+            <button class="caption" data-piece="marie" aria-haspopup="dialog"><span>Marie McCool</span><em>Website</em></button>
+          </article>
+          <article>
+            <button class="picture packaging" data-piece="terrain" aria-haspopup="dialog" aria-label="View PerfeQTion Imaging"><img src="/assets/boutique/terrain.webp" alt="The Terrain Test packaging in soft pink" width="1800" height="1271" loading="lazy"></button>
+            <button class="caption" data-piece="terrain" aria-haspopup="dialog"><span>PerfeQTion Imaging</span><em>Identity &amp; packaging</em></button>
+          </article>
+          <article>
+            <button class="picture" data-piece="denise" aria-haspopup="dialog" aria-label="View Denise Mercedes"><img src="/assets/boutique/denise.jpg" alt="Denise Mercedes under an archway" width="1466" height="2200" loading="lazy"></button>
+            <button class="caption" data-piece="denise" aria-haspopup="dialog"><span>Denise Mercedes</span><em>Website &amp; email</em></button>
+          </article>
+        </div>
+        <div class="more"><button class="text-link flip" aria-expanded="false" aria-controls="index">All projects</button></div>
+      </div>
+      <div id="index" hidden></div>
+    </section>
+    <section id="studio" class="section" aria-labelledby="about-title" tabindex="-1">
+      <div class="intro">
+        <div class="hello">
+          <h2 id="about-title">The studio</h2>
+          <p>I’m Mitchell Lisa. I work directly with creators, athletes and businesses to build their websites, shape their brands and run their campaigns.</p>
+          <button class="text-link" data-pop="contact" aria-haspopup="dialog">Start a project</button>
+        </div>
+      </div>
+      <img class="sign" src="/assets/boutique/sign.webp" alt="A sign concept with sunlight casting the MJL monogram on plaster" loading="lazy" width="1122" height="1402">
+    </section>
+  </main>
+  <footer>
+    <nav aria-label="Footer">
+      <a href="#work">Work</a>
+      <a href="/contact">Contact</a>
+      <a href="/clients" target="_blank" rel="noopener">Client login</a>
+    </nav>
+    <a href="#top" class="mjl" aria-label="MJL Collective, back to top"></a>
+    <a class="direct" href="mailto:mitchell@mjlcollective.com">mitchell@mjlcollective.com</a>
+    <nav class="policy" aria-label="Policies">
+      <span>MJL Collective LLC</span>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/cookies">Cookies</a>
+      <a href="/accessibility">Accessibility</a>
+      <a href="/sms-alerts">SMS Alerts</a>
+    </nav>
+  </footer>
+  <dialog aria-labelledby="dialog-title" id="sheet"></dialog>
+  <noscript><p><a href="/work">Browse MJL’s portfolio</a> or email <a href="mailto:mitchell@mjlcollective.com">Mitchell</a>.</p></noscript>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

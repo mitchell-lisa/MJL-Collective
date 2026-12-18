@@ -1,10 +1,14 @@
 # mjlcollective.com
 
-Static site for MJL Collective. The design puts the client work first: real
-screenshots of the client sites, desktop and phone, laid out like a magazine
-spread, on MJL's own palette (poured dark, plaster, cement, mortar, ink) with
-the lockup set large in the footer. No accent color: the client sites bring the
-color.
+The homepage pairs the MJL monogram with new script lettering. The studio
+images are AI-generated architectural concepts. Client imagery and interface
+captures appear in the portfolio.
+
+Edit the homepage in `tools/partials/home.html`, with project records in
+`assets/boutique/data.js` and service descriptions in `assets/boutique/mjl.js`.
+The homepage uses Instrument Sans and Baskervville. Font licenses are included.
+The inquiry dialog opens an email draft. The footer links to the existing
+contact form, policies and client portal.
 
 ## Editing
 

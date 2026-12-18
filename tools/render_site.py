@@ -346,9 +346,22 @@ def plates(key, href, eager=False):
     )
 
 
-def head(title, desc, path, jsonld=None):
+def head(title, desc, path, jsonld=None, *, studio=False):
     url = SITE + path
     ld = f"\n  <script type=\"application/ld+json\">{jsonld}</script>" if jsonld else ""
+    if studio:
+        resources = """  <link rel="preload" href="/assets/boutique/mjl-collective.svg" as="image">
+  <link rel="preload" href="/assets/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/boutique/book.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/boutique/mjl.css">
+  <script type="module" src="/assets/boutique/mjl.js"></script>
+"""
+    else:
+        resources = f"""  <link rel="preload" href="/assets/fonts/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/SourceSerif4-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v={V}">
+"""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -374,11 +387,7 @@ def head(title, desc, path, jsonld=None):
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=m13">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=m13">
   <link rel="manifest" href="/site.webmanifest">{ld}
-  <link rel="preload" href="/assets/fonts/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/SourceSerif4-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v={V}">
-</head>
+{resources}</head>
 """
 
 
@@ -756,18 +765,10 @@ def also_block():
     </section>"""
 
 
-def hero_panel(kind, src, srcset, width, height, label, eager=False):
-    fetch = ' fetchpriority="high"' if eager else ""
-    loading = "eager" if eager else "lazy"
-    return f"""<a class="hero-col {kind}" href="/{kind}">
-          <img src="{src}" srcset="{srcset}" sizes="(max-width: 700px) 50vw, 25vw" alt="" width="{width}" height="{height}"{fetch} decoding="async" loading="{loading}">
-          <span class="hero-col-name"><span class="hero-col-t">{label}</span></span>
-        </a>"""
-
-
 def render_home():
-    desc = LEDE
-    title = "MJL Collective | The infrastructure behind what\u2019s next"
+    """Use the studio layout with the shared metadata and tracking."""
+    desc = "Web design, branding, email marketing, partnerships, automation and analytics. An independent digital studio led by Mitchell Lisa."
+    title = "MJL Collective · Independent Digital Studio"
     jsonld = (
         '{"@context":"https://schema.org","@type":"ProfessionalService",'
         '"name":"MJL Collective LLC","legalName":"MJL Collective LLC","alternateName":"MJL Collective",'
@@ -778,68 +779,8 @@ def render_home():
         + '/assets/mitchell-square-512.webp"},'
         '"knowsAbout":["digital experiences","email and audience","brand and creative","partnerships and commerce","intelligence and automation","analytics and performance"]}'
     )
-    panels = [
-        hero_panel(
-            "businesses",
-            "/assets/hero/home-businesses-1600.webp?v=20261210t",
-            "/assets/hero/home-businesses-800.webp?v=20261210t 800w, /assets/hero/home-businesses-1600.webp?v=20261210t 1600w",
-            800, 1378, "Businesses", True,
-        ),
-        hero_panel(
-            "creators",
-            "/assets/hero/home-creators-1600.webp?v=20261203j",
-            "/assets/hero/home-creators-800.webp?v=20261203j 800w, /assets/hero/home-creators-1600.webp?v=20261203j 1600w",
-            800, 1320, "Creators", True,
-        ),
-        hero_panel(
-            "athletes",
-            "/assets/hero/home-athletes-1600.webp?v=20261203h",
-            "/assets/hero/home-athletes-800.webp?v=20261203h 720w, /assets/hero/home-athletes-1600.webp?v=20261203h 1200w",
-            720, 900, "Athletes", True,
-        ),
-        hero_panel(
-            "musicians",
-            "/assets/hero/home-musicians-1600.webp?v=20261210t",
-            "/assets/hero/home-musicians-800.webp?v=20261210t 800w, /assets/hero/home-musicians-1600.webp?v=20261210t 1365w",
-            800, 1200, "Musicians", True,
-        ),
-    ]
-    body = f"""
-  <main id="main">
-    <section class="hero-cols" aria-labelledby="hello">
-      <div class="wrap hero-cols-intro">
-        <h1 class="studio-line" id="hello">The infrastructure behind what&rsquo;s next.</h1>
-      </div>
-      <div class="hero-cols-grid">
-        {''.join(panels)}
-      </div>
-    </section>
-    <section class="band" id="how">
-      <div class="wrap two">
-        <h2>How we work</h2>
-        <div>
-          <p>{LEDE}</p>
-          <p>{HOW}</p>
-          <div class="actions">
-            <a class="btn" href="/work">Explore Our Work</a>
-            <a class="link" href="/contact">Work With Us</a>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="band" aria-labelledby="cap-h">
-      <div class="wrap">
-        <h2 id="cap-h">Capabilities</h2>
-        <p class="lede">Six parts of one practice. A relationship can use one of them, or several at once. We build the piece, then stay to manage and improve it when that is the work.</p>
-        {toc()}
-        <a class="link after" href="/capabilities">All capabilities</a>
-      </div>
-    </section>
-    {logo_row()}
-    {portal_block()}
-  </main>
-"""
-    return page(title, desc, "/", "", body, jsonld=jsonld)
+    body = (ROOT / "tools/partials/home.html").read_text()
+    return head(title, desc, "/", jsonld, studio=True) + body
 
 
 # Featured set first, then every other client on the live work page.
