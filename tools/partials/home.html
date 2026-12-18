@@ -1,54 +1,26 @@
   <main id="main">
-    <div class="studio-pad">
-      <section class="studio-opening" aria-label="MJL Collective">
-        <h1 class="masthead" id="hello"><img src="/assets/studio/wordmark.svg" fetchpriority="high" alt="MJL Collective" width="13463" height="1538"></h1>
-        <a class="poster" href="/assets/studio/mjl-reel.mp4" aria-haspopup="dialog" aria-label="Play studio showreel, 24 seconds">
-          <img class="poster-img" src="/assets/studio/pace.webp" alt="" width="1983" height="793" fetchpriority="high">
-          <span class="play-disc"><svg class="play-triangle" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M7 4.12a1.75 1.75 0 0 1 2.66-1.5l19.04 11.86a1.78 1.78 0 0 1 0 3.04L9.66 29.38A1.75 1.75 0 0 1 7 27.88Z"/></svg></span>
-          <span class="poster-meta" aria-hidden="true"><span>Studio Reel <span class="reel-year">(2026)</span></span><span class="poster-time">00:24 {{expand}}</span></span>
-        </a>
-        <dialog class="cinema" aria-label="MJL Collective showreel">
-          <div class="player-shell">
-            <div class="cinema-bar"><span>MJL Collective™ &nbsp; / &nbsp; Studio Reel</span><button class="round" aria-label="Close showreel" data-close>{{close}}</button></div>
-            <div class="screen">
-              <video preload="none" controls playsinline aria-label="Studio reel with instrumental music, featuring ABC Styling, Aspen, Marie McCool, Arden Collective, PerfeQTion Imaging, Denise Mercedes and Dorothy’s Flower Shop.">
-                <source src="/assets/studio/mjl-reel.mp4" type="video/mp4">
-                <source src="/assets/studio/mjl-reel.webm" type="video/webm">
-              </video>
-              <p class="film-fallback" hidden>Playback unavailable. <a href="/assets/studio/mjl-reel.mp4" class="under">Open the film</a></p>
-            </div>
-          </div>
-        </dialog>
-      </section>
-      <section id="how" class="statement">
-        <p>We design and build websites, brand identities and campaigns for businesses, creators, athletes and musicians.</p>
-        <a class="under" href="#studio">Meet the studio</a>
-      </section>
-      <section id="work" aria-labelledby="featured">
-        <div class="section-head"><h2 id="featured">Selected work</h2><a class="outline" href="/work">All work ({{count}}) {{list}}</a></div>
-        <div class="features">{{features}}</div>
-        <div class="center-row"><a class="solid" href="/work">View all {{count}} projects</a></div>
-      </section>
-    </div>
-    {{logos}}
-    <div class="studio-pad">
-      <section id="services" class="services ruled">
-        <div><h2 id="cap-h">Services</h2><a href="/capabilities" class="under see-more">All capabilities</a></div>
-        <div class="service-list">{{services}}</div>
-      </section>
-      <section id="studio" class="studio ruled">
-        <h2>Studio</h2>
-        <div class="bio">
-          <figure><img src="/assets/mitchell-840.webp?v=h2" alt="Mitchell Lisa" width="840" height="1050" loading="lazy"><figcaption>Mitchell Lisa, Founder</figcaption></figure>
-          <div>
-            <p class="lead">MJL Collective is an independent digital and brand studio led by Mitchell Lisa.</p>
-            <p>Some clients come to us for a single launch. Others bring us in to run their store, send their weekly newsletter or manage brand partnerships.</p>
-            <p>You work directly with Mitchell. We agree on the scope and cost up front. Once the work is live, you can request changes in your <a href="/clients" class="under">client portal</a>.</p>
-            <div class="actions"><a class="outline" href="/contact" data-inquiry="project">Get in touch</a><a class="under" href="/about">About Mitchell</a></div>
-          </div>
-        </div>
-      </section>
-      <section class="studio-audiences" aria-labelledby="audiences-h"><h2 id="audiences-h">Who we work with</h2><nav aria-label="Clients by category">{{audiences}}</nav></section>
-    </div>
-    {{portal}}
+    <h1 class="reader" id="hello">MJL Collective</h1>
+    <section class="window" aria-label="Featured websites" aria-roledescription="carousel">
+      <div class="room-photo">
+        <picture>
+          <source media="(max-aspect-ratio: 9/10)" srcset="/assets/studio/desk-phone.webp">
+          <img class="still" src="/assets/studio/desk.webp" width="1536" height="1024" fetchpriority="high" alt="">
+        </picture>
+        <div class="display-surface">{{slides}}</div>
+      </div>
+      <div class="view-controls">
+        <button hidden type="button" aria-label="Previous project" data-step="-1">{{arrow}}</button>
+        <a href="{{first}}" class="project-link quiet-link" aria-label="View project for ABC Styling">View Project</a>
+        <button hidden type="button" aria-label="Next project" data-step="1">{{arrow}}</button>
+      </div>
+      <span class="reader" aria-live="polite" aria-atomic="true" data-status></span>
+    </section>
+    <section class="curation" id="work" aria-label="Selected work">
+      <div id="clients-h" class="portfolio-grid">{{covers}}</div>
+      <a class="quiet-link" href="/work">All Work</a>
+    </section>
+    <section class="intro" id="how">
+      <h2 id="cap-h">Websites, branding and campaigns.</h2>
+      <a class="quiet-link" href="/capabilities">Our Services</a>
+    </section>
   </main>

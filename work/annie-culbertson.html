@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Annie Culbertson | MJL Collective</title>
-  <meta name="description" content="Annie Culbertson. Digital experience and website development.">
+  <title>ABC Styling | MJL Collective</title>
+  <meta name="description" content="A lookbook and booking site for stylist Annie Culbertson.">
   <link rel="canonical" href="https://mjlcollective.com/work/annie-culbertson">
   <meta name="theme-color" content="#ffffff">
-  <meta property="og:title" content="Annie Culbertson | MJL Collective">
-  <meta property="og:description" content="Annie Culbertson. Digital experience and website development.">
+  <meta property="og:title" content="ABC Styling | MJL Collective">
+  <meta property="og:description" content="A lookbook and booking site for stylist Annie Culbertson.">
   <meta property="og:url" content="https://mjlcollective.com/work/annie-culbertson">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MJL Collective">
@@ -24,118 +24,48 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=m13">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/assets/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261217studio1">
-  <link rel="stylesheet" href="/assets/studio/studio.css?v=20261217studio1">
-  <script defer src="/assets/studio/studio.js?v=20261217studio1"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=20261217studio2">
+  <link rel="stylesheet" href="/assets/studio/studio.css?v=20261217studio2">
+  <script defer src="/assets/studio/studio.js?v=20261217studio2"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="topbar studio-pad" id="top">
-    <a href="/" class="brand-home" aria-label="MJL Collective home"><img src="/assets/studio/wordmark.svg" class="small-word" alt="MJL Collective" width="13463" height="1538"></a>
-    <nav aria-label="Main"><a class="line-link" href="/work" aria-current="page">Work</a><a class="line-link" href="/capabilities">Services</a><a class="line-link" href="/about">Studio</a></nav>
-    <div class="right-nav">
-      <a class="line-link login" href="/clients">Client login</a>
-      <a class="solid" href="/contact" aria-haspopup="dialog" data-inquiry="project">Get in touch</a>
-      <button type="button" class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
-    </div>
+    <nav aria-label="Portfolio"><a href="/work" aria-current="page">Work</a><a href="/capabilities">Services</a></nav>
+    <button type="button" class="open-menu" hidden aria-controls="mobile-menu" aria-expanded="false">Menu</button>
+    <a href="/" class="signature" aria-label="MJL Collective home"><img src="/assets/monogram.svg" alt="MJL" width="438" height="328"><span>Collective</span></a>
+    <nav aria-label="Studio"><a href="/about">Studio</a><a href="/contact">Contact</a></nav>
   </header>
-  <dialog id="mobile-menu" class="mobile-menu" aria-label="Site navigation">
-    <div class="panel-top"><a href="/" aria-label="MJL Collective home"><img src="/assets/studio/wordmark.svg" class="small-word" alt="MJL Collective" width="13463" height="1538"></a><button class="round" aria-label="Close menu" data-close><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
-    <nav><a class="line-link" href="/work" aria-current="page">Work</a><a class="line-link" href="/capabilities">Services</a><a class="line-link" href="/about">Studio</a><a href="/contact">Contact</a></nav>
-    <div class="menu-bottom"><a class="under" href="/clients">Client login</a><span class="email"><a href="mailto:mitchell@mjlcollective.com">mitchell@mjlcollective.com</a>
-        <button type="button" class="copy" aria-label="Copy email address"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h13v13H8zM4 16H2V2h14v2"/></svg><span role="status" class="copy-feedback"></span></button></span></div>
-  </dialog>
-  <dialog class="panel" aria-labelledby="contact-heading" id="quick-inquiry">
-    <div class="panel-inner">
-      <div class="panel-top"><img src="/assets/studio/orbit.svg" class="orbit" alt="" width="42" height="42"><button class="round" aria-label="Close contact form" data-close><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
-      <h2 id="contact-heading">Get in touch</h2>
-      <span class="email"><a href="mailto:mitchell@mjlcollective.com">mitchell@mjlcollective.com</a>
-        <button type="button" class="copy" aria-label="Copy email address"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h13v13H8zM4 16H2V2h14v2"/></svg><span role="status" class="copy-feedback"></span></button></span>
-      <div class="contact-tabs" role="group" aria-label="Type of inquiry">
-        <button type="button" data-kind="project" aria-pressed="true">Project inquiry</button>
-        <button type="button" data-kind="preview" aria-pressed="false">Free site preview</button>
-      </div>
-      <p class="preview-copy" hidden>Send a link or an Instagram handle. We’ll put together a free website preview within a day.</p>
-      <form method="post" action="/api/contact">
-        <input class="honeypot" tabindex="-1" name="company" autocomplete="off" aria-hidden="true">
-        <label>Name<input name="name" required autocomplete="name" placeholder="Your full name" maxlength="200" pattern=".*\S.*"></label>
-        <label>Email<input name="email" required type="email" autocomplete="email" placeholder="you@example.com" maxlength="200"></label>
-        <label data-field="project">Business <span>(optional)</span><input name="business" autocomplete="organization" placeholder="Your company or brand" maxlength="200"></label>
-        <label data-field="project">Phone <span>(optional)</span><input name="phone" type="tel" autocomplete="tel" placeholder="Your phone number" maxlength="60"></label>
-        <label class="wide" data-field="project">What do you need help with?<textarea name="message" rows="3" maxlength="4000" placeholder="A little about your project" required></textarea></label>
-        <label data-field="preview" hidden>Who is the site for?<select name="division" disabled>
-          <option value="work">Not sure yet</option>
-          <option value="businesses">A business</option>
-          <option value="creators">A creator</option>
-          <option value="athletes">An athlete</option>
-          <option value="musicians">A musician</option>
-        </select></label>
-        <label data-field="preview" hidden>Website or Instagram<input name="handle" required maxlength="200" placeholder="URL or @handle" pattern=".*\S.*" autocapitalize="off" disabled></label>
-        <div class="form-actions wide"><button type="submit" class="solid">Send message</button><a href="/clients" class="under">Client login</a></div>
-        <p class="wide form-error" hidden role="alert">We couldn’t confirm delivery. <a class="under" href="mailto:mitchell@mjlcollective.com">Send by email</a> or use <a class="under" href="/contact">our contact page</a>.</p>
-      </form>
-      <div class="success" role="status" hidden><p>Thank you. Your message reached the studio. We’ll be in touch by email.</p><button class="solid" data-close>Close</button></div>
-    </div>
+  <dialog id="mobile-menu" aria-label="Navigation">
+    <div class="menu-head"><a href="/" class="signature" aria-label="MJL Collective home"><img src="/assets/monogram.svg" alt="MJL" width="438" height="328"><span>Collective</span></a><button type="button" data-close>Close</button></div>
+    <nav><a href="/work" aria-current="page">Work</a><a href="/capabilities">Services</a><a href="/about">Studio</a><a href="/contact">Contact</a></nav>
+    <a class="quiet-link" href="/clients">Client login</a>
   </dialog>
 
-  <main id="main">
-    <section class="page-hero case-hero">
-      <div class="wrap">
-        <p class="kicker">Digital experience and website development.</p>
-        <h1>Annie Culbertson</h1>
-      </div>
+  <main id="main" class="study-page editor-pad">
+    <section class="opening">
+      <h1>ABC Styling</h1>
+      <p>A lookbook and booking site for stylist Annie Culbertson.</p>
+      <a class="quiet-link" href="https://www.anniebculbertson.com" target="_blank" rel="noopener">Visit Website</a>
     </section>
-    <div class="wrap case-layout">
-      <div><div class="room-art has-p"><a class="plate d focus" href="https://www.anniebculbertson.com" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="/assets/shots/annie-live-d-1200.avif 1200w, /assets/shots/annie-live-d-1800.avif 1800w, /assets/shots/annie-live-d-2880.avif 2880w" sizes="(min-width: 901px) min(60vw, 1000px), 100vw"><img src="/assets/shots/annie-live-d-1800.webp" srcset="/assets/shots/annie-live-d-1200.webp 1200w, /assets/shots/annie-live-d-1800.webp 1800w, /assets/shots/annie-live-d-2880.webp 2880w" sizes="(min-width: 901px) min(60vw, 1000px), 100vw" alt="The ABC Styling home page: Annie in a black coat beside the ABC Styling wordmark and her services on oxblood" width="1440" height="900" loading="eager" decoding="async" fetchpriority="high"></picture></a><a class="plate p focus" href="https://www.anniebculbertson.com" target="_blank" rel="noopener" tabindex="-1"><picture><source type="image/avif" srcset="/assets/shots/annie-services-p-360.avif 360w, /assets/shots/annie-services-p-720.avif 720w, /assets/shots/annie-services-p-1080.avif 1080w" sizes="(min-width: 901px) 240px, calc(0.6 * (100vw - 2 * clamp(20px, 5vw, 72px)))"><img src="/assets/shots/annie-services-p-720.webp" srcset="/assets/shots/annie-services-p-360.webp 360w, /assets/shots/annie-services-p-720.webp 720w, /assets/shots/annie-services-p-1080.webp 1080w" sizes="(min-width: 901px) 240px, calc(0.6 * (100vw - 2 * clamp(20px, 5vw, 72px)))" alt="The ABC Styling services page on a phone: Services, then her menu of styling sessions" width="390" height="844" loading="eager" decoding="async"></picture></a></div></div>
-      <div>
-        <dl class="facts">
-          <div>
-            <dt>The client</dt>
-            <dd>Annie Culbertson is the stylist behind ABC Styling. The site is anniebculbertson.com.</dd>
-          </div>
-          <div>
-            <dt>The opportunity</dt>
-            <dd>A site for the looks and the services.</dd>
-          </div>
-          <div>
-            <dt>Our involvement</dt>
-            <dd>We designed and built the digital experience.</dd>
-          </div>
-          <div>
-            <dt>Disciplines</dt>
-            <dd><a class="inline" href="/capabilities/digital">Digital experiences</a></dd>
-          </div>
-          <div>
-            <dt>What it holds</dt>
-            <dd>The site holds a lookbook of styled looks and a menu of styling services. The home page places Annie in a black coat beside the ABC Styling wordmark, with services set on oxblood. On a phone, the site opens on Annie in a black cape and the offer of 8 to 10 new looks from your own closet.</dd>
-          </div>
-        </dl>
-        <p><a class="link" href="https://www.anniebculbertson.com" target="_blank" rel="noopener">See the site</a></p>
-        <div class="case-next"><p class="kicker">Also in the work</p><p><a class="inline" href="/work/denise-mercedes">Denise Mercedes</a></p></div>
-      </div>
-    </div>
-    <div class="wrap">
-        <div class="spread">
-          <div class="room-art has-p"><a class="plate d focus" href="https://www.anniebculbertson.com" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="/assets/shots/annie-work-d-1200.avif 1200w, /assets/shots/annie-work-d-1800.avif 1800w, /assets/shots/annie-work-d-2880.avif 2880w" sizes="(min-width: 901px) min(60vw, 1000px), 100vw"><img src="/assets/shots/annie-work-d-1800.webp" srcset="/assets/shots/annie-work-d-1200.webp 1200w, /assets/shots/annie-work-d-1800.webp 1800w, /assets/shots/annie-work-d-2880.webp 2880w" sizes="(min-width: 901px) min(60vw, 1000px), 100vw" alt="The ABC Styling lookbook: Annie’s styled looks, one beside the next" width="1440" height="900" loading="lazy" decoding="async"></picture></a><a class="plate p focus" href="https://www.anniebculbertson.com" target="_blank" rel="noopener" tabindex="-1"><picture><source type="image/avif" srcset="/assets/shots/annie-home-p-360.avif 360w, /assets/shots/annie-home-p-720.avif 720w, /assets/shots/annie-home-p-1080.avif 1080w" sizes="(min-width: 901px) 240px, calc(0.6 * (100vw - 2 * clamp(20px, 5vw, 72px)))"><img src="/assets/shots/annie-home-p-720.webp" srcset="/assets/shots/annie-home-p-360.webp 360w, /assets/shots/annie-home-p-720.webp 720w, /assets/shots/annie-home-p-1080.webp 1080w" sizes="(min-width: 901px) 240px, calc(0.6 * (100vw - 2 * clamp(20px, 5vw, 72px)))" alt="The ABC Styling home page on a phone: the wordmark, Annie in a black cape, and 8 to 10 new looks from your own closet" width="390" height="844" loading="lazy" decoding="async"></picture></a></div>
-          <p class="case-note">The lookbook, and the home page on a phone.</p>
-        </div></div>
+    <div class="case-art"><div class="room-art has-p"><a class="plate d" href="https://www.anniebculbertson.com" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="/assets/shots/annie-live-d-1200.avif 1200w, /assets/shots/annie-live-d-1800.avif 1800w, /assets/shots/annie-live-d-2880.avif 2880w" sizes="(min-width: 901px) min(60vw, 1000px), 100vw"><img src="/assets/shots/annie-live-d-1800.webp" srcset="/assets/shots/annie-live-d-1200.webp 1200w, /assets/shots/annie-live-d-1800.webp 1800w, /assets/shots/annie-live-d-2880.webp 2880w" sizes="(min-width: 901px) min(60vw, 1000px), 100vw" alt="The ABC Styling home page: Annie in a black coat beside the ABC Styling wordmark and her services on oxblood" width="1440" height="900" loading="eager" decoding="async" fetchpriority="high"></picture></a><a class="plate p" href="https://www.anniebculbertson.com" target="_blank" rel="noopener" tabindex="-1"><picture><source type="image/avif" srcset="/assets/shots/annie-services-p-360.avif 360w, /assets/shots/annie-services-p-720.avif 720w, /assets/shots/annie-services-p-1080.avif 1080w" sizes="(min-width: 901px) 240px, calc(0.6 * (100vw - 2 * clamp(20px, 5vw, 72px)))"><img src="/assets/shots/annie-services-p-720.webp" srcset="/assets/shots/annie-services-p-360.webp 360w, /assets/shots/annie-services-p-720.webp 720w, /assets/shots/annie-services-p-1080.webp 1080w" sizes="(min-width: 901px) 240px, calc(0.6 * (100vw - 2 * clamp(20px, 5vw, 72px)))" alt="The ABC Styling services page on a phone: Services, then her menu of styling sessions" width="390" height="844" loading="eager" decoding="async"></picture></a></div></div>
+    <div class="case-art"><div class="room-art has-p"><a class="plate d" href="https://www.anniebculbertson.com" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="/assets/shots/annie-work-d-1200.avif 1200w, /assets/shots/annie-work-d-1800.avif 1800w, /assets/shots/annie-work-d-2880.avif 2880w" sizes="(min-width: 901px) min(60vw, 1000px), 100vw"><img src="/assets/shots/annie-work-d-1800.webp" srcset="/assets/shots/annie-work-d-1200.webp 1200w, /assets/shots/annie-work-d-1800.webp 1800w, /assets/shots/annie-work-d-2880.webp 2880w" sizes="(min-width: 901px) min(60vw, 1000px), 100vw" alt="The ABC Styling lookbook: Annie’s styled looks, one beside the next" width="1440" height="900" loading="lazy" decoding="async"></picture></a><a class="plate p" href="https://www.anniebculbertson.com" target="_blank" rel="noopener" tabindex="-1"><picture><source type="image/avif" srcset="/assets/shots/annie-home-p-360.avif 360w, /assets/shots/annie-home-p-720.avif 720w, /assets/shots/annie-home-p-1080.avif 1080w" sizes="(min-width: 901px) 240px, calc(0.6 * (100vw - 2 * clamp(20px, 5vw, 72px)))"><img src="/assets/shots/annie-home-p-720.webp" srcset="/assets/shots/annie-home-p-360.webp 360w, /assets/shots/annie-home-p-720.webp 720w, /assets/shots/annie-home-p-1080.webp 1080w" sizes="(min-width: 901px) 240px, calc(0.6 * (100vw - 2 * clamp(20px, 5vw, 72px)))" alt="The ABC Styling home page on a phone: the wordmark, Annie in a black cape, and 8 to 10 new looks from your own closet" width="390" height="844" loading="lazy" decoding="async"></picture></a></div></div>
+    <nav class="study-tail" aria-label="Other projects">
+      <a href="/work">All Work</a><a href="/work/denise-mercedes">Denise Mercedes <svg aria-hidden="true" viewBox="0 0 30 20" width="30" height="20" stroke="currentColor" fill="none" stroke-width="1.25"><path d="M1 10H28M20 2l8 8-8 8"/></svg></a>
+    </nav>
   </main>
   <footer class="studio-end" id="contact">
-    <div class="studio-pad">
-      <div class="outro">
-        <a href="/contact" class="foot-title" data-inquiry="project">Start a project<span class="big-plus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></span></a>
-        <div class="foot-links"><span class="email"><a href="mailto:mitchell@mjlcollective.com">mitchell@mjlcollective.com</a>
-        <button type="button" class="copy" aria-label="Copy email address"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h13v13H8zM4 16H2V2h14v2"/></svg><span role="status" class="copy-feedback"></span></button></span><a class="under" href="/work#preview-h" data-inquiry="preview">Request a free site preview</a></div>
-      </div>
-      <div class="foot-middle">
-        <a href="/#top" aria-label="MJL Collective home" class="foot-home"><img src="/assets/studio/orbit.svg" class="orbit" alt="" width="42" height="42"><img src="/assets/studio/wordmark.svg" class="small-word" alt="MJL Collective" width="13463" height="1538"></a>
-        <nav aria-label="Footer"><a href="/work" class="line-link">Work</a><a href="/capabilities" class="line-link">Services</a><a href="/about" class="line-link">Studio</a><a href="/clients" class="line-link">Client login</a></nav>
-        <a class="under backtop" href="#top">Back to top</a>
-      </div>
-      <div class="studio-legal"><span>© 2026 MJL Collective LLC</span><div><a href="/privacy" class="line-link">Privacy</a><a href="/terms" class="line-link">Terms</a><a href="/cookies" class="line-link">Cookies</a><a href="/accessibility" class="line-link">Accessibility</a><a href="/sms-alerts" class="line-link">SMS Alerts</a></div></div>
+    <div class="foot-row">
+      <a href="/" class="mjl-name">MJL Collective</a>
+      <a href="mailto:mitchell@mjlcollective.com" class="studio-email">mitchell@mjlcollective.com</a>
+      <nav aria-label="Client services"><a href="/work#preview-h">Free site preview</a><a id="portal-h" href="/clients">Client login</a></nav>
+    </div>
+    <div class="foot-row fine">
+      <span>© 2026 MJL Collective LLC</span>
+      <nav aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/cookies">Cookies</a><a href="/accessibility">Accessibility</a><a href="/sms-alerts">SMS Alerts</a></nav>
     </div>
   </footer>
-  <script src="/assets/site.js?v=20261217studio1"></script>
+  <script src="/assets/site.js?v=20261217studio2"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

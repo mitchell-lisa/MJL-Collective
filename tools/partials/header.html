@@ -1,47 +1,13 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="topbar studio-pad" id="top">
-    <a href="/" class="brand-home" aria-label="MJL Collective home">{{brand}}</a>
-    <nav aria-label="Main">{{links}}</nav>
-    <div class="right-nav">
-      <a class="line-link login" href="/clients">Client login</a>
-      <a class="solid" href="/contact" aria-haspopup="dialog" data-inquiry="project">Get in touch</a>
-      <button type="button" class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">{{menu}}</button>
-    </div>
+    <nav aria-label="Portfolio">{{left}}</nav>
+    <button type="button" class="open-menu" hidden aria-controls="mobile-menu" aria-expanded="false">Menu</button>
+    <a href="/" class="signature" aria-label="MJL Collective home">{{brand}}</a>
+    <nav aria-label="Studio">{{right}}</nav>
   </header>
-  <dialog id="mobile-menu" class="mobile-menu" aria-label="Site navigation">
-    <div class="panel-top"><a href="/" aria-label="MJL Collective home">{{word}}</a><button class="round" aria-label="Close menu" data-close>{{close}}</button></div>
-    <nav>{{links}}<a href="/contact">Contact</a></nav>
-    <div class="menu-bottom"><a class="under" href="/clients">Client login</a>{{email_link}}</div>
-  </dialog>
-  <dialog class="panel" aria-labelledby="contact-heading" id="quick-inquiry">
-    <div class="panel-inner">
-      <div class="panel-top">{{orbit}}<button class="round" aria-label="Close contact form" data-close>{{close}}</button></div>
-      <h2 id="contact-heading">Get in touch</h2>
-      {{email_link}}
-      <div class="contact-tabs" role="group" aria-label="Type of inquiry">
-        <button type="button" data-kind="project" aria-pressed="true">Project inquiry</button>
-        <button type="button" data-kind="preview" aria-pressed="false">Free site preview</button>
-      </div>
-      <p class="preview-copy" hidden>Send a link or an Instagram handle. We’ll put together a free website preview within a day.</p>
-      <form method="post" action="/api/contact">
-        <input class="honeypot" tabindex="-1" name="company" autocomplete="off" aria-hidden="true">
-        <label>Name<input name="name" required autocomplete="name" placeholder="Your full name" maxlength="200" pattern=".*\S.*"></label>
-        <label>Email<input name="email" required type="email" autocomplete="email" placeholder="you@example.com" maxlength="200"></label>
-        <label data-field="project">Business <span>(optional)</span><input name="business" autocomplete="organization" placeholder="Your company or brand" maxlength="200"></label>
-        <label data-field="project">Phone <span>(optional)</span><input name="phone" type="tel" autocomplete="tel" placeholder="Your phone number" maxlength="60"></label>
-        <label class="wide" data-field="project">What do you need help with?<textarea name="message" rows="3" maxlength="4000" placeholder="A little about your project" required></textarea></label>
-        <label data-field="preview" hidden>Who is the site for?<select name="division" disabled>
-          <option value="work">Not sure yet</option>
-          <option value="businesses">A business</option>
-          <option value="creators">A creator</option>
-          <option value="athletes">An athlete</option>
-          <option value="musicians">A musician</option>
-        </select></label>
-        <label data-field="preview" hidden>Website or Instagram<input name="handle" required maxlength="200" placeholder="URL or @handle" pattern=".*\S.*" autocapitalize="off" disabled></label>
-        <div class="form-actions wide"><button type="submit" class="solid">Send message</button><a href="/clients" class="under">Client login</a></div>
-        <p class="wide form-error" hidden role="alert">We couldn’t confirm delivery. <a class="under" href="mailto:{{email}}">Send by email</a> or use <a class="under" href="/contact">our contact page</a>.</p>
-      </form>
-      <div class="success" role="status" hidden><p>Thank you. Your message reached the studio. We’ll be in touch by email.</p><button class="solid" data-close>Close</button></div>
-    </div>
+  <dialog id="mobile-menu" aria-label="Navigation">
+    <div class="menu-head"><a href="/" class="signature" aria-label="MJL Collective home">{{brand}}</a><button type="button" data-close>Close</button></div>
+    <nav>{{left}}{{right}}</nav>
+    <a class="quiet-link" href="/clients">Client login</a>
   </dialog>

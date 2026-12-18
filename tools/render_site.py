@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """Generate the public MJL Collective pages.
 
-Edit WORK, CAPABILITIES, or ALSO, then run from the repo root:
+Edit WORK, WORK_GRID or CAPABILITIES, then run from the repo root:
 
     python3 tools/render_site.py
 
-A published client with a slug gets /work/<slug>. An upcoming client is listed
-under Upcoming and does not get a page. Leave images empty until the work is
-approved for public release. tools/ is not deployed.
+A published client with a slug gets /work/<slug>. Reserve images for
+work approved for public release. tools/ is not deployed.
 """
 
 from pathlib import Path
@@ -17,214 +16,121 @@ import studio
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://mjlcollective.com"
-V = "20261217studio1"
-LOCK = "/assets/lockup-ink.svg?v=m11"
+V = "20261217studio2"
 EMAIL = "mitchell@mjlcollective.com"
 
-# status: "published" builds a case study. "upcoming" is named only, with no page and no images.
+# A published entry builds a case study.
 WORK = [
     {
         "slug": "annie-culbertson",
-        "name": "Annie Culbertson",
-        "summary": "Digital experience and website development.",
-        "client": "Annie Culbertson is the stylist behind ABC Styling. The site is anniebculbertson.com.",
-        "opportunity": "A site for the looks and the services.",
-        "involvement": "We designed and built the digital experience.",
-        "holds": "The site holds a lookbook of styled looks and a menu of styling services. The home page places Annie in a black coat beside the ABC Styling wordmark, with services set on oxblood. On a phone, the site opens on Annie in a black cape and the offer of 8 to 10 new looks from your own closet.",
+        "name": "ABC Styling",
+        "summary": "A lookbook and booking site for stylist Annie Culbertson.",
         "url": "https://www.anniebculbertson.com",
-        "url_label": "See the site",
         "shots": "annie",
         "extra": "annie-lookbook",
-        "extra_note": "The lookbook, and the home page on a phone.",
         "status": "published",
-        "disciplines": ["digital"],
     },
     {
         "slug": "denise-mercedes",
         "name": "Denise Mercedes",
-        "summary": "Digital experience, website development, and weekly email infrastructure.",
-        "client": "Denise Mercedes. The site is denisemmercedes.com.",
-        "opportunity": "A site, a way to shop the looks, and a weekly email.",
-        "involvement": "We built the site and the weekly email infrastructure that runs with it.",
-        "holds": "The home page shows Denise in an olive dress on a city street at night, beside her name, with Shop my looks. The weekly email is part of the same infrastructure.",
+        "summary": "A website, shoppable outfits and a weekly email.",
         "url": "https://www.denisemmercedes.com",
-        "url_label": "See the site",
         "shots": "denise",
         "extra": None,
-        "extra_note": "",
         "status": "published",
-        "disciplines": ["digital", "email"],
     },
     {
         "slug": "miranda-parker",
         "name": "Miranda Parker",
-        "summary": "Ongoing strategy and execution of her weekly shoppable email newsletter.",
-        "client": "Miranda Parker.",
-        "opportunity": "A weekly shoppable email, carried as an ongoing engagement.",
-        "involvement": "We handle the strategy and the execution of the newsletter, week by week.",
-        "holds": "One issue is titled What I wore, Oct 28 to 31. The first look is a black leather jacket and light jeans. The same email is built for the desktop and the phone.",
+        "summary": "We design and send Miranda’s weekly shopping newsletter.",
         "url": "https://www.instagram.com/mirandaparker/",
-        "url_label": "Instagram",
         "shots": "miranda",
         "extra": None,
-        "extra_note": "",
         "status": "published",
-        "anchor": "weekly",
-        "disciplines": ["email"],
     },
     {
         "slug": "sweet-southern-prep",
-        "name": "Ashley, Sweet Southern Prep",
-        "summary": "Brand partnership sourcing, management, and strategic commercial opportunities.",
-        "client": "Ashley, of Sweet Southern Prep.",
-        "opportunity": "",
-        "involvement": "",
-        "holds": "Her site, sweetsouthernprep.com, is the public home of the brand.",
+        "name": "Sweet Southern Prep",
+        "summary": "We find and manage paid brand partnerships for Ashley.",
         "url": "https://sweetsouthernprep.com/",
-        "url_label": "See the site",
         "still": "ashley-home-d-1800.webp",
         "still_alt": "The Sweet Southern Prep home page",
         "shots": None,
         "extra": None,
-        "extra_note": "",
         "status": "published",
-        "disciplines": ["partnerships"],
     },
     {
         "slug": "jenn-simmons",
         "name": "Dr. Jenn Simmons",
-        "summary": "Brand redevelopment and product packaging.",
-        "client": "Dr. Jenn Simmons.",
-        "opportunity": "",
-        "involvement": "",
-        "holds": "",
-        "still_fit": "portrait",
+        "summary": "A new visual identity and product packaging for Dr. Simmons.",
         "url": "https://www.perfeqtionimaging.com/",
-        "url_label": "See PerfeQTion Imaging",
         "still": "jenn-portrait-d-1800.webp",
         "still_alt": "Dr. Jenn Simmons",
         "shots": None,
         "extra": None,
-        "extra_note": "",
         "status": "published",
-        "disciplines": ["brand"],
     },
     {
         "slug": "perfeqtion-imaging",
         "name": "PerfeQTion Imaging",
-        "summary": "Brand redevelopment and product packaging.",
-        "client": "PerfeQTion Imaging.",
-        "opportunity": "",
-        "involvement": "",
-        "holds": "The homepage and the Terrain Test box. The homepage carries the PerfeQTion name and the portrait of Dr. Jenn Simmons.",
+        "summary": "A new identity and packaging for the Terrain Test.",
         "url": "https://www.perfeqtionimaging.com/",
-        "url_label": "See the site",
         "still": "perfeqtion-newest-hero-d-1800.webp",
-        "still_fit": "hero",
         "still_alt": "The newest PerfeQTion Imaging homepage",
         "still2": "terrain-test-new-version.png",
         "still2_alt": "The Terrain Test box",
         "shots": None,
         "extra": None,
-        "extra_note": "",
         "status": "published",
-        "disciplines": ["brand"],
     },
 ]
+
 
 CAPABILITIES = [
     {
         "id": "digital",
-        "num": "01",
-        "title": "Digital experiences",
-        "nav": "Digital experiences",
+        "title": "Web Design",
+        "items": "We design, build and maintain websites and online stores.",
         "also": ["websites", "commerce"],
-        "visual": "annie-work-d-1800.webp",
-        "visual_alt": "The ABC Styling lookbook",
-        "gloss": "For the site, the store, and the platform a business runs on.",
-        "items": "We design and develop websites, build online stores, and make custom digital platforms. We also manage and optimize the site once it is up.",
         "seen": ["annie-culbertson", "denise-mercedes"],
     },
     {
         "id": "email",
-        "num": "02",
-        "title": "Email and audience",
-        "nav": "Email and audience",
+        "title": "Email Marketing",
+        "items": "We plan, write and send newsletters, launches and automated emails.",
         "also": [],
-        "visual": "miranda-email-d-1800.webp?v=20261103",
-        "visual_alt": "Miranda Parker\u2019s weekly email",
-        "gloss": "For the newsletter, the campaigns, and the audience around them.",
-        "items": "We handle newsletter strategy and management, email campaigns, and shoppable newsletters, along with audience development and marketing automation.",
         "seen": ["denise-mercedes", "miranda-parker"],
     },
     {
         "id": "brand",
-        "num": "03",
-        "title": "Brand and creative",
-        "nav": "Brand and creative",
+        "title": "Brand Identity",
+        "items": "We design logos, packaging and brand guidelines.",
         "also": ["brand-identity"],
-        "visual": "perfeqtion-newest-hero-d-1800.webp",
-        "visual_alt": "The newest PerfeQTion Imaging homepage",
-        "visual_fit": "contain",
-        "visuals": [
-            ("perfeqtion-newest-hero-d-1800.webp", "The newest PerfeQTion Imaging homepage", "hero"),
-            ("terrain-test-new-version.png", "The Terrain Test box", "contain"),
-        ],
-        "gloss": "For the identity, the art direction, the packaging, and the guidelines.",
-        "items": "Come for brand strategy, visual identity, and art direction, and for product packaging, brand guidelines, and creative development.",
         "seen": ["jenn-simmons", "perfeqtion-imaging"],
     },
     {
         "id": "partnerships",
-        "num": "04",
-        "title": "Partnerships and commerce",
-        "nav": "Partnerships",
+        "title": "Partnerships",
+        "items": "We pitch brands, negotiate deals and manage campaigns.",
         "also": ["affiliate"],
-        "visual": "ashley-home-d-1800.webp",
-        "visual_alt": "The Sweet Southern Prep home page",
-        "gloss": "For partnerships, sponsorships, and commercial opportunities.",
-        "items": "We source brand partnerships and manage them. The same practice covers sponsorship opportunities, creator monetization, affiliate commerce, and strategic collaborations.",
         "seen": ["sweet-southern-prep"],
     },
     {
         "id": "intelligence",
-        "num": "05",
-        "title": "Intelligence and automation",
-        "nav": "Intelligence",
+        "title": "Automation",
+        "items": "We connect your tools and automate routine tasks.",
         "also": [],
-        "visual": "portal-thread-d-1800.webp?v=20261015w",
-        "visual_alt": "An edit thread in the client portal",
-        "gloss": "For the systems, the workflows, and the software behind the operation.",
-        "items": "We build custom AI workflows, automate business processes, and set up internal operating systems. That includes custom software, integrations, and the operational infrastructure.",
         "seen": [],
     },
     {
         "id": "analytics",
-        "num": "06",
-        "title": "Analytics and performance",
-        "nav": "Analytics",
+        "title": "Analytics",
+        "items": "We track visits, sales and signups so you can see what works.",
         "also": [],
-        "visual": None,
-        "visual_card": True,
-        "visual_alt": "A sample client card with made up traffic figures",
-        "gloss": "For reporting on the site, the audience, and the campaigns.",
-        "items": "The reporting covers website analytics, audience insights, and campaign performance, plus custom reporting and revenue and conversion optimization.",
         "seen": [],
     },
 ]
 
-# Published clients already on the live site, outside the selected studies.
-ALSO = [
-    ("Marie McCool", "https://mariemccool.com", "Looks, the game, and partnerships."),
-    ("Aspen", "https://www.aspen-music.com", "Miami based DJ and producer."),
-    ("Arden Collective", "https://ardencollective.co", "Boutique talent management for social media creators."),
-    ("Loftus Construction", "https://loftus-direction-b-dark.vercel.app", "A preview of the site."),
-    ("Lewiston Design & Build", "https://lewistondesignbuild.com", "Custom homes, with the projects on the page."),
-    ("Simo\u2019s Barbering", "https://www.simosbarbering.com", "The menu, and a way to book a chair."),
-    ("George Gravenstine Agency", "https://georgeinsurance.agency", "Auto, home, and business insurance."),
-    ("BlueThreadz", "https://www.bluethreadz.com", "Embroidery, screen print, and custom apparel."),
-    ("Dorothy\u2019s Flower Shop", "https://www.dorothysflower.shop", ""),
-]
 
 LOGOS = [
     ("/work/annie-culbertson", "/assets/logos/abc-styling.svg?v=20261010", 1011, 174, "wide", "ABC Styling", False),
@@ -272,13 +178,7 @@ SHOTS = {
     },
 }
 
-IDENTITY = "MJL Collective is a digital and brand studio for creators, founders, and ambitious businesses."
-LEDE = IDENTITY + " We build and run the systems behind your brand, from digital experiences and creative identity to partnerships, marketing, and intelligent operations."
-HOW = (
-    "We work as an extension of the business. We find what needs to be built, we build it, and we keep managing and improving it when the relationship calls for that. "
-    "Some work is a single project. Some is ongoing management. Some is a longer partnership. "
-    "The aim is a lighter operation, so the client can stay with the work they do best."
-)
+LEDE = "MJL Collective designs websites, builds brands and manages campaigns."
 
 
 def published():
@@ -318,11 +218,11 @@ def plate(kind, spec, href, eager=False):
     if kind == "d":
         widths = (1200, 1800, 2880)
         sizes = "(min-width: 901px) min(60vw, 1000px), 100vw"
-        klass = "plate d focus"
+        klass = "plate d"
     else:
         widths = (360, 720, 1080)
         sizes = "(min-width: 901px) 240px, calc(0.6 * (100vw - 2 * clamp(20px, 5vw, 72px)))"
-        klass = "plate p focus"
+        klass = "plate p"
     webp = srcset(stem, widths, "webp", q)
     avif = srcset(stem, widths, "avif", q)
     fallback = f"/assets/shots/{stem}-{widths[1]}.webp{q}"
@@ -382,16 +282,8 @@ def head(title, desc, path, jsonld=None):
 """
 
 
-def current_attr(here, name, page=False):
-    if here != name:
-        return ""
-    if page:
-        return ' aria-current="page"'
-    return ""
-
-
 def nav(here, sub=None, is_home=False):
-    return studio.header(here, EMAIL, is_home)
+    return studio.header(here)
 
 
 def foot(here, slim=False, legal_current=None):
@@ -402,195 +294,19 @@ def page(title, desc, path, here, body, sub=None, slim=False, legal_current=None
     return head(title, desc, path, jsonld) + nav(here, sub, path == "/") + body + foot(here, slim, legal_current)
 
 
-def discipline_links(ids):
-    parts = []
-    for cid in ids:
-        c = cap_by_id(cid)
-        parts.append(f'<a class="inline" href="/capabilities/{c["id"]}">{c["title"]}</a>')
-    if len(parts) == 1:
-        return parts[0]
-    if len(parts) == 2:
-        return f"{parts[0]} and {parts[1]}"
-    return ", ".join(parts[:-1]) + ", and " + parts[-1]
+def studio_clients():
+    marks = []
+    for href,src,w,h,kind,alt,external in LOGOS[:3] + NAMES + LOGOS[3:]:
+        target = ' target="_blank" rel="noopener"' if external else ''
+        marks.append(f'<li><a href="{href}"{target}><img src="{src}" alt="{attr(alt)}" width="{w}" height="{h}" loading="lazy"></a></li>')
+    return '<ul aria-label="Clients" class="brand-index">' + "".join(marks) + '</ul>'
 
 
-def study_article(w, index, eager=False):
-    num = f"{index:02d}"
-    anchor = w.get("anchor")
-    idattr = f' id="{anchor}"' if anchor else ""
-    flip = " flip" if index % 2 == 0 else ""
-    links = [f'<a class="link" href="/work/{w["slug"]}">Read the case</a>']
-    if w["url"]:
-        links.append(
-            f'<a class="link" href="{attr(w["url"])}" target="_blank" rel="noopener">{w["url_label"]}</a>'
-        )
-    art = ""
-    quiet = " quiet"
-    if w["shots"]:
-        quiet = ""
-        art = plates(w["shots"], f'/work/{w["slug"]}', eager=eager)
-    return f"""
-    <article class="study{flip}{quiet}"{idattr}>
-      <div class="wrap study-in">
-        <div class="study-copy">
-          <p class="num">{num}</p>
-          <h2>{w["name"]}</h2>
-          <p>{w["summary"]}</p>
-          <div class="study-links">{''.join(links)}</div>
-        </div>
-        {art}
-      </div>
-    </article>"""
-
-
-def studies_block(eager_first=False):
-    items = published()
-    out = ['<section class="studies" aria-label="Selected work">']
-    for i, w in enumerate(items, start=1):
-        out.append(study_article(w, i, eager=(eager_first and i == 1)))
-    out.append("</section>")
-    return "\n".join(out)
-
-
-def upcoming_block():
-    w = next(x for x in WORK if x["status"] == "upcoming")
-    return f"""
-    <section class="upcoming" id="upcoming">
-      <div class="wrap">
-        <p class="label">Upcoming</p>
-        <h2>{w["name"]}</h2>
-        <p>{w["note"]}</p>
-      </div>
-    </section>"""
-
-
-def sample_card(extra=""):
-    """The analytics visual. Sample figures only. No client name, no payments."""
-    klass = "sample-card" + (f" {extra}" if extra else "")
-    return f"""<div class="{klass}">
-      <div class="sample-head">
-        <span class="sample-mark" aria-hidden="true"><svg viewBox="0 0 36 36" width="36" height="36" focusable="false"><rect width="36" height="36" rx="6" fill="#1c1a17"/><circle cx="18" cy="16" r="5.5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M12.5 26.5c1.6-3.4 3.6-5 5.5-5s3.9 1.6 5.5 5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-        <div>
-          <p class="sample-name">Sample client</p>
-          <p class="sample-site">sample.example</p>
-        </div>
-        <span class="sample-pill">Sample</span>
-      </div>
-      <p class="sample-kicker">Website traffic</p>
-      <p class="sample-note">Sample figures. Not a client report.</p>
-      <table>
-        <thead>
-          <tr><th scope="col">Month</th><th scope="col">Visitors</th><th scope="col">Page views</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Oct 2026<span>partial month</span></th><td>100</td><td>160</td></tr>
-          <tr><th scope="row">Nov 2026</th><td>240</td><td>380</td></tr>
-          <tr><th scope="row">Dec 2026<span>month to date</span></th><td>80</td><td>120</td></tr>
-        </tbody>
-      </table>
-      <div class="sample-actions">
-        <span class="sample-btn">Download report</span>
-        <span class="sample-task">Tasks</span>
-      </div>
-    </div>"""
-
-
-def toc():
-    rows = []
-    for c in CAPABILITIES:
-        if c.get("visual_card"):
-            media = sample_card("toc-still")
-        else:
-            fit = " contain-shot" if c.get("visual_fit") == "contain" else ""
-            media = f'<img class="toc-still{fit}" src="/assets/shots/{c["visual"]}" alt="{attr(c["visual_alt"])}" width="1440" height="900">'
-        rows.append(
-            f"""<li><a href="/capabilities/{c["id"]}"><span class="num">{c["num"]}</span><span><strong>{c["title"]}</strong><p>{c["gloss"]}</p></span>{media}</a></li>"""
-        )
-    return '<ol class="toc">' + "".join(rows) + "</ol>"
-
-
-def logo_row():
-    def li(item, hidden):
-        href, src, w, h, kind, alt, external = item
-        extra = ' target="_blank" rel="noopener"' if external else ""
-        tab = ' tabindex="-1"' if hidden else ""
-        alt_attr = "" if hidden else f' alt="{attr(alt)}"'
-        if not hidden:
-            alt_attr = f' alt="{attr(alt)}"'
-        else:
-            alt_attr = ' alt=""'
-        klass = "mark-stack" if kind == "stack" else "mark-wide"
-        return (
-            f'<li><a href="{href}"{extra}{tab}>'
-            f'<img class="{klass}" src="{src}" width="{w}" height="{h}"{alt_attr} loading="lazy"></a></li>'
-        )
-
-    def name_li(item, hidden):
-        if len(item) > 2:
-            return li(item, hidden)
-        href, label = item
-        tab = ' tabindex="-1"' if hidden else ""
-        return f'<li><a class="mark-name" href="{href}"{tab}>{esc(label)}</a></li>'
-
-    # Featured case studies first, then the clients that already have logo files.
-    marks = [li(item, False) for item in LOGOS[:3]]
-    marks += [name_li(item, False) for item in NAMES]
-    marks += [li(item, False) for item in LOGOS[3:]]
-    hidden_marks = [li(item, True) for item in LOGOS[:3]]
-    hidden_marks += [name_li(item, True) for item in NAMES]
-    hidden_marks += [li(item, True) for item in LOGOS[3:]]
-    first = "".join(marks)
-    second = "".join(hidden_marks)
-    return f"""
-    <section class="clients" aria-labelledby="clients-h">
-      <div class="wrap">
-        <div class="clients-head">
-          <h2 id="clients-h">People we work with.</h2>
-          <a class="link" href="/work">See the work</a>
-        </div>
-        <div class="trusted-row">
-          <div class="trusted-view">
-            <div class="trusted-track">
-              <ul>{first}</ul>
-              <ul aria-hidden="true">{second}</ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>"""
-
-
-def portal_block():
-    return f"""
-    <section class="portal-feature" aria-labelledby="portal-h">
-      <div class="wrap portal-in">
-        <div class="room-words">
-          <h2 id="portal-h">Your own client portal.</h2>
-          <p>Send a change in a sentence. We reply in the same thread.</p>
-          <a class="link" href="/clients">Client login</a>
-        </div>
-        {plates("portal", "/clients")}
-      </div>
-    </section>"""
-
-
-def how_block(anchor="how"):
-    return f"""
-    <section class="band" id="{anchor}">
-      <div class="wrap two">
-        <h2>How we work</h2>
-        <div>
-          <p>{HOW}</p>
-        </div>
-      </div>
-    </section>"""
-
-
-def preview_form(division=None, handle_label="Instagram or site"):
+def preview_form(division=None, handle_label="Website or Instagram"):
     if division:
         who = f'<input type="hidden" name="division" value="{division}">'
     else:
-        who = """<label class="full"><span>Who it is for</span>
+        who = """<label class="full"><span>For</span>
               <select name="division">
                 <option value="work">Not sure yet</option>
                 <option value="businesses">A business</option>
@@ -600,10 +316,10 @@ def preview_form(division=None, handle_label="Instagram or site"):
               </select>
             </label>"""
     return f"""
-    <section class="band preview" aria-labelledby="preview-h">
+    <section class="preview studio-preview" aria-labelledby="preview-h">
       <div class="wrap">
-        <h2 id="preview-h">See a site first</h2>
-        <p class="line">Send a handle and we will build a free preview within a day.</p>
+        <h2 id="preview-h">Free website preview</h2>
+        <p class="line">Send your link. We’ll email a preview within a day.</p>
         <form class="cf preview-form" novalidate>
           <input type="hidden" name="kind" value="preview">
           <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
@@ -614,39 +330,21 @@ def preview_form(division=None, handle_label="Instagram or site"):
             <label class="full"><span>{handle_label}</span><input name="handle" required maxlength="200" autocapitalize="off" spellcheck="false" placeholder="@name"></label>
           </div>
           <div class="cf-foot">
-            <button class="btn" type="submit">Request my preview</button>
+            <button class="btn" type="submit">Request preview</button>
             <p class="cf-note" hidden>Something went wrong. <a href="mailto:{EMAIL}?subject=Preview%20request">Email the studio instead</a>.</p>
           </div>
-          <div class="cf-sent" hidden>
+          <div class="cf-sent" role="status" hidden>
             <p class="big">Got it.</p>
-            <p>We will send your preview within a day.</p>
+            <p>Check your inbox tomorrow.</p>
           </div>
         </form>
       </div>
     </section>"""
 
 
-def also_block():
-    items = []
-    for name, href, note in ALSO:
-        items.append(
-            f'<li><a href="{href}" target="_blank" rel="noopener"><strong>{esc(name)}</strong><span>{esc(note)}</span></a></li>'
-        )
-    return f"""
-    <section class="band" aria-labelledby="also-h">
-      <div class="wrap">
-        <h2 id="also-h">Other clients</h2>
-        <p class="lede">Published sites and brands, beyond the selected work.</p>
-        <ul class="also-list">{''.join(items)}</ul>
-      </div>
-    </section>"""
-
-
-
-
 def render_home():
     desc = LEDE
-    title = "MJL Collective | The infrastructure behind what\u2019s next"
+    title = "MJL Collective | Digital Studio"
     jsonld = (
         '{"@context":"https://schema.org","@type":"ProfessionalService",'
         '"name":"MJL Collective LLC","legalName":"MJL Collective LLC","alternateName":"MJL Collective",'
@@ -657,7 +355,7 @@ def render_home():
         + '/assets/mitchell-square-512.webp"},'
         '"knowsAbout":["digital experiences","email and audience","brand and creative","partnerships and commerce","intelligence and automation","analytics and performance"]}'
     )
-    body = studio.home(WORK_GRID, CAPABILITIES, logo_row(), portal_block())
+    body = studio.home(WORK_GRID)
     return page(title, desc, "/", "", body, jsonld=jsonld)
 
 
@@ -682,459 +380,171 @@ WORK_GRID = [
 ]
 
 
-def client_card(row, eager=False):
-    key, name, href, external, image, alt, line, anchor = row
-    extra = ' target="_blank" rel="noopener"' if external else ""
-    idattr = f' id="{anchor}"' if anchor else ""
-    loading = "eager" if eager else "lazy"
-    if image:
-        fit = " contain-shot" if key == "perfeqtion" else ""
-        media = f'<img class="{fit.strip()}" src="/assets/shots/{image}" alt="{attr(alt)}" width="1440" height="900" loading="{loading}" decoding="async">' if fit else f'<img src="/assets/shots/{image}" alt="{attr(alt)}" width="1440" height="900" loading="{loading}" decoding="async">'
-    else:
-        media = f'<span class="type-tile">{esc(name)}</span>'
-    caption = f" {esc(line)}" if line else ""
-    return f'<a class="client" href="{href}"{extra}{idattr}>{media}<span><strong>{esc(name)}</strong>{caption}</span></a>'
-
-
-def grid_for(keys, label):
-    by = {row[0]: row for row in WORK_GRID}
-    cards = "".join(client_card(by[key], i < 2) for i, key in enumerate(keys))
-    return f'<section class="client-grid wrap" aria-label="{label}">{cards}</section>'
-
-
-
-
 def render_work():
     title = "Work | MJL Collective"
-    desc = "Work by MJL Collective: Annie Culbertson, Denise Mercedes, Miranda Parker, Ashley of Sweet Southern Prep, Dr. Jenn Simmons, PerfeQTion Imaging, Loftus Construction, Marie McCool, Aspen, Arden Collective, Lewiston Design and Build, Simo\u2019s Barbering, George Gravenstine Agency, BlueThreadz, and Dorothy\u2019s Flower Shop."
+    desc = "Web design, branding, email and partnerships by MJL Collective."
     body = f"""
   <main id="main">
-    {studio.archive(WORK_GRID)}
-    {preview_form()}
+{studio.archive(WORK_GRID)}{preview_form()}
   </main>
 """
     return page(title, desc, "/work", "work", body)
 
 
-def pitch_page(path, title, desc, kicker, headline, lede, body_rest, here="", sub=None):
+AUDIENCES = {
+    "businesses": ("Websites, online stores and ongoing support.", ["arden","loftus","lewiston","simos","blue","dorothy"]),
+    "creators": ("Shoppable sites, newsletters and paid partnerships.", ["annie","miranda","denise","ashley"]),
+    "athletes": ("A home for your highlights, story and sponsors.", ["marie"]),
+    "musicians": ("Your music, tour dates and booking details in one place.", ["aspen"]),
+}
+
+
+def render_audience(group):
+    summary, keys = AUDIENCES[group]
+    entries = {row[0]:row for row in WORK_GRID}
+    extra = ""
+    if group == "creators":
+        extra = """
+      <div id="brand-partnerships" class="paired-note">
+        <p>Keep your domain. Sync Instagram, LTK, ShopMy and Substack.</p>
+        <p>We also pitch and manage <a href="/capabilities/partnerships" class="quiet-link">brand partnerships</a> on commission.</p>
+      </div>"""
     body = f"""
   <main id="main">
-    <section class="page-hero">
-      <div class="wrap">
-        <p class="kicker">{kicker}</p>
-        <h1>{headline}</h1>
-        <p class="identity">{lede}</p>
-      </div>
-    </section>
-    {body_rest}
+    <section class="editor-pad audience">
+      <div class="opening"><h1>{group.title()}</h1><p>{summary}</p></div>
+      <div class="portfolio-grid">{studio.grid([entries[k] for k in keys],True)}</div>{extra}
+    </section>{preview_form(group)}
   </main>
 """
-    return page(title, desc, path, here, body, sub=sub)
-
-
-def render_businesses():
-    rest = f"""
-    <div class="wrap pitch-actions">
-      <div class="actions">
-        <a class="btn" href="/contact">Start a project</a>
-        <a class="link" href="/contact#cost">Before anyone signs</a>
-      </div>
-    </div>
-    {grid_for(["arden", "loftus", "lewiston", "simos", "blue", "dorothy"], "Business work")}
-    <div class="wrap more-work"><a class="link" href="/work">See all the work</a></div>
-    {portal_block()}
-    {preview_form("businesses", "Website or Instagram")}
-"""
-    return pitch_page(
-        "/businesses",
-        "Businesses | MJL Collective",
-        "For businesses. A site and brand that look like the work. Brand, site, and upkeep, from the first build through after launch.",
-        "For businesses",
-        "A site and brand that look like the work.",
-        "Brand, site, and upkeep, from the first build through after launch.",
-        rest,
-    )
-
-
-def render_creators():
-    rest = f"""
-    <div class="wrap pitch-actions">
-      <a class="btn" href="/contact">Start your site</a>
-    </div>
-    {grid_for(["annie", "miranda", "denise"], "Creator work")}
-    <section class="band">
-      <div class="wrap">
-        <h2>How it works</h2>
-        <ol class="pitch-steps">
-          <li><strong>Send your handle</strong><p>We take it from there.</p></li>
-          <li><strong>We build your site</strong><p>Custom, on your own domain.</p></li>
-          <li><strong>It stays current</strong><p>Request an edit anytime in the client portal.</p></li>
-        </ol>
-      </div>
-    </section>
-    <section class="band" id="brand-partnerships">
-      <div class="wrap two">
-        <h2>Brand partnership management</h2>
-        <div>
-          <p>We pitch brands for you, build and keep the relationships, and secure paid campaigns. We work on commission.</p>
-          <p>In the work: <a class="inline" href="/work/sweet-southern-prep">Ashley, Sweet Southern Prep</a>.</p>
-          <a class="link" href="/contact">Ask about brand partnerships</a>
-        </div>
-      </div>
-    </section>
-    <section class="band">
-      <div class="wrap">
-        <h2>Questions</h2>
-        <div class="qa">
-          <article>
-            <h3>How is this different from Linktree or Coreli?</h3>
-            <p>A custom site built for you, on your own domain, changed whenever you ask, with a client portal for edits.</p>
-          </article>
-          <article>
-            <h3>Do I have to update it?</h3>
-            <p>No. It syncs.</p>
-          </article>
-          <article>
-            <h3>Can I keep my current site or domain?</h3>
-            <p>Yes. We move it over.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-    {preview_form("creators", "Instagram")}
-"""
-    return pitch_page(
-        "/creators",
-        "Creators | MJL Collective",
-        "For creators. Built from your Instagram. It stays current on its own. Instagram, LTK, ShopMy, and Substack sync automatically.",
-        "For creators",
-        "Built from your Instagram.",
-        "It stays current on its own. Instagram, LTK, ShopMy, and Substack sync automatically.",
-        rest,
-    )
-
-
-def render_athletes():
-    rest = f"""
-    <div class="wrap pitch-actions">
-      <a class="btn" href="/contact">Start your site</a>
-    </div>
-    {grid_for(["marie"], "Athlete work")}
-    <div class="wrap more-work"><a class="link" href="/work">See all the work</a></div>
-    {portal_block()}
-    {preview_form("athletes", "Instagram")}
-"""
-    return pitch_page(
-        "/athletes",
-        "Athletes | MJL Collective",
-        "For athletes. A site that looks like the career. Highlights, the story, and the partners. We keep it current.",
-        "For athletes",
-        "A site that looks like the career.",
-        "Highlights, the story, and the partners. We keep it current.",
-        rest,
-    )
-
-
-def render_musicians():
-    rest = f"""
-    <div class="wrap pitch-actions">
-      <a class="btn" href="/contact">Start your site</a>
-    </div>
-    {grid_for(["aspen"], "Musician work")}
-    <div class="wrap more-work"><a class="link" href="/work">See all the work</a></div>
-    {portal_block()}
-    {preview_form("musicians", "Instagram")}
-"""
-    return pitch_page(
-        "/musicians",
-        "Musicians | MJL Collective",
-        "For musicians. A site that holds the music. The music, the calendar, and the story. We keep it current.",
-        "For musicians",
-        "A site that holds the music.",
-        "The music, the calendar, and the story. We keep it current.",
-        rest,
-    )
+    return page(f"{group.title()} | MJL Collective", summary, "/" + group, "capabilities", body)
 
 
 def render_case(w, index, items):
-    title = f"{w['name']} | MJL Collective"
-    desc = f"{w['name']}. {w['summary']}"
-    art = ""
-    if w.get("still"):
-        fit = w.get("still_fit")
-        if fit == "hero":
-            art = f'<img class="offer-hero" src="/assets/shots/{w["still"]}" alt="{attr(w.get("still_alt") or w["name"])}" width="1440" height="760">'
-        elif fit == "portrait":
-            art = f'<img class="offer-portrait" src="/assets/shots/{w["still"]}" alt="{attr(w.get("still_alt") or w["name"])}" width="1100" height="1375">'
-        else:
-            art = f'<img class="offer-still" src="/assets/shots/{w["still"]}" alt="{attr(w.get("still_alt") or w["name"])}" width="1440" height="900">'
-        if w.get("still2"):
-            art += f'<img class="offer-still offer-contain" src="/assets/shots/{w["still2"]}" alt="{attr(w.get("still2_alt") or w["name"])}" width="1800" height="1271">'
-    elif w["shots"]:
-        href = w["url"] or f"/work/{w['slug']}"
-        art = plates(w["shots"], href, eager=True)
+    slug, name = w["slug"], w["name"]
+    if w["shots"]:
+        art = plates(w["shots"], w["url"], eager=True)
+    else:
+        art = f'<img class="case-still" src="/assets/shots/{w["still"]}" alt="{attr(w["still_alt"])}" fetchpriority="high">'
     extra = ""
     if w.get("extra"):
-        href = w["url"] or f"/work/{w['slug']}"
-        extra = f"""
-        <div class="spread">
-          {plates(w["extra"], href)}
-          <p class="case-note">{w["extra_note"]}</p>
-        </div>"""
-    external = ""
-    if w["url"]:
-        external = f'<p><a class="link" href="{attr(w["url"])}" target="_blank" rel="noopener">{w["url_label"]}</a></p>'
-    nxt = items[index + 1] if index < len(items) - 1 else None
-    prev = items[index - 1] if index else None
-    trail = []
-    if prev:
-        trail.append(f'<a class="inline" href="/work/{prev["slug"]}">{prev["name"]}</a>')
-    if nxt:
-        trail.append(f'<a class="inline" href="/work/{nxt["slug"]}">{nxt["name"]}</a>')
-    trail_html = ""
-    if trail:
-        label = "Also in the work"
-        trail_html = f'<div class="case-next"><p class="kicker">{label}</p><p>{"<br>".join(trail)}</p></div>'
-    art_col = f"<div>{art}</div>" if art else ""
-    layout = "case-layout" if art else "case-layout solo"
-    extra_block = f'<div class="wrap">{extra}</div>' if extra else ""
-
-    def fact(label, text):
-        if not text:
-            return ""
-        return f"""
-          <div>
-            <dt>{label}</dt>
-            <dd>{text}</dd>
-          </div>"""
-
-    facts = (
-        fact("The client", w["client"])
-        + fact("The opportunity", w.get("opportunity") or "")
-        + fact("Our involvement", w.get("involvement") or "")
-        + fact("Disciplines", discipline_links(w["disciplines"]))
-        + fact("What it holds", w.get("holds") or "")
-    )
+        extra = f'<div class="case-art">{plates(w["extra"], w["url"])}</div>'
+    elif w.get("still2"):
+        extra = f'<div class="case-art"><img class="case-still" loading="lazy" src="/assets/shots/{w["still2"]}" alt="{attr(w["still2_alt"])}"></div>'
+    link = "Instagram" if "instagram.com" in w["url"] else "Visit Website"
+    nxt = items[(index+1) % len(items)]
     body = f"""
-  <main id="main">
-    <section class="page-hero case-hero">
-      <div class="wrap">
-        <p class="kicker">{w["summary"]}</p>
-        <h1>{w["name"]}</h1>
-      </div>
+  <main id="main" class="study-page editor-pad">
+    <section class="opening">
+      <h1>{name}</h1>
+      <p>{w["summary"]}</p>
+      <a class="quiet-link" href="{w["url"]}" target="_blank" rel="noopener">{link}</a>
     </section>
-    <div class="wrap {layout}">
-      {art_col}
-      <div>
-        <dl class="facts">{facts}
-        </dl>
-        {external}
-        {trail_html}
-      </div>
-    </div>
-    {extra_block}
+    <div class="case-art">{art}</div>
+    {extra}
+    <nav class="study-tail" aria-label="Other projects">
+      <a href="/work">All Work</a><a href="/work/{nxt['slug']}">{nxt["name"]} {studio.ARROW}</a>
+    </nav>
   </main>
 """
-    return page(title, desc, f"/work/{w['slug']}", "work", body, sub=w["slug"])
+    return page(f"{name} | MJL Collective",w["summary"],"/work/"+slug,"work",body)
 
 
 def render_capabilities():
-    title = "Capabilities | MJL Collective"
-    desc = "Six parts of one practice: digital experiences, email and audience, brand and creative, partnerships and commerce, intelligence and automation, and analytics and performance."
     rows = []
     for c in CAPABILITIES:
-        jumps = "".join(f'<span id="{a}" class="jump"></span>' for a in c["also"])
-        seen_links = []
-        for slug in c["seen"]:
-            w = by_slug(slug)
-            if w["status"] != "published":
-                continue
-            seen_links.append(f'<a class="inline" href="/work/{slug}">{w["name"]}</a>')
-        seen = ""
-        if seen_links:
-            seen = '<p class="seen">In the work: ' + ", ".join(seen_links) + ".</p>"
-        if c.get("visual_card"):
-            visual = f'<a href="/capabilities/{c["id"]}">{sample_card("offer-thumb")}</a>'
-        else:
-            thumb_fit = " contain-shot" if c.get("visual_fit") == "contain" else ""
-            visual = f'<a href="/capabilities/{c["id"]}"><img class="offer-thumb{thumb_fit}" src="/assets/shots/{c["visual"]}" alt="{attr(c["visual_alt"])}" width="1440" height="900"></a>'
-        rows.append(
-            f"""
-      <section class="ledger" id="{c["id"]}">
-        <div>
-          {jumps}
-          <p class="num">{c["num"]}</p>
-          <h2><a class="inline" href="/capabilities/{c["id"]}">{c["title"]}</a></h2>
-        </div>
-        <div>
-          {visual}
-          <p class="body">{c["items"]}</p>
-          {seen}
-        </div>
-      </section>"""
-        )
+        jumps = "".join(f'<span id="{a}"></span>' for a in c["also"])
+        rows.append(f"""<a id="{c["id"]}" href="/capabilities/{c["id"]}">
+          <h2>{jumps}{c["title"]}</h2><p>{c["items"]}</p>{studio.ARROW}
+        </a>""")
+    groups = "".join(f'<a class="quiet-link" href="/{k}">{k.title()}</a>' for k in AUDIENCES)
     body = f"""
-  <main id="main">
-    <section class="page-hero">
-      <div class="wrap">
-        <h1>Capabilities</h1>
-        <p class="identity">These six disciplines are one practice. A client may need one of them, or several at once.</p>
-      </div>
-    </section>
-    <div class="wrap">
-      {''.join(rows)}
-    </div>
-    {how_block("ongoing")}
+  <main id="main" class="service-page editor-pad">
+    <h1>Services</h1>
+    <div class="offerings">{''.join(rows)}</div>
+    <nav class="groups" id="ongoing" aria-label="Who we work with">{groups}</nav>
   </main>
 """
-    return page(title, desc, "/capabilities", "capabilities", body)
+    return page("Services | MJL Collective", LEDE, "/capabilities", "capabilities", body)
 
 
 def render_capability(c):
-    seen_links = []
-    for slug in c["seen"]:
-        w = by_slug(slug)
-        if w["status"] == "published":
-            seen_links.append(f'<a class="inline" href="/work/{slug}">{w["name"]}</a>')
-    seen = ""
-    if seen_links:
-        seen = "<p>In the work: " + ", ".join(seen_links) + ".</p>"
-    if c.get("visual_card"):
-        figures = [sample_card("offer-still")]
-    else:
-        shots = c.get("visuals") or [(c["visual"], c["visual_alt"])]
-        figures = []
-        for item in shots:
-            src, alt = item[0], item[1]
-            fit = item[2] if len(item) > 2 else ""
-            if fit == "contain" or "terrain" in src:
-                figures.append(f'<img class="offer-still offer-contain" src="/assets/shots/{src}" alt="{attr(alt)}" width="1800" height="1271">')
-            elif fit == "hero":
-                figures.append(f'<img class="offer-hero" src="/assets/shots/{src}" alt="{attr(alt)}" width="1440" height="760">')
-            else:
-                figures.append(f'<img class="offer-still" src="/assets/shots/{src}" alt="{attr(alt)}" width="1440" height="900">')
-    rest = f"""
-    <div class="wrap offer-pitch">
-      {''.join(figures)}
+    rows = [row for row in WORK_GRID if row[2].split("/")[-1] in c["seen"]]
+    art = ""
+    if rows:
+        art = f'<div class="portfolio-grid">{studio.grid(rows, True)}</div>'
+    elif c["id"] == "intelligence":
+        art = f'<div class="case-art">{plates("portal","/clients",True)}</div>'
+    body = f"""
+  <main id="main" class="single-service editor-pad">
+    <section class="opening">
+      <h1>{c["title"]}</h1>
       <p>{c["items"]}</p>
-      {seen}
-      <div class="actions">
-        <a class="btn" href="/contact">Work With Us</a>
-        <a class="link" href="/capabilities">All capabilities</a>
-      </div>
-    </div>
+      <a href="/contact" class="quiet-link">Start a Project</a>
+    </section>
+    {art}
+    <a class="quiet-link" href="/capabilities">All Services</a>
+  </main>
 """
-    return pitch_page(
-        f"/capabilities/{c['id']}",
-        f"{c['title']} | MJL Collective",
-        f"{c['title']}. {c['gloss']} {c['items']}",
-        c["num"],
-        c["title"],
-        c["gloss"],
-        rest,
-        here="capabilities",
-        sub=c["id"],
-    )
+    return page(c["title"]+" | MJL Collective",c["items"],"/capabilities/"+c["id"],"capabilities",body)
 
 
 def render_about():
-    title = "About Mitchell Lisa | MJL Collective"
-    desc = "Mitchell Lisa runs the studio."
+    desc = "MJL Collective is an independent digital studio led by Mitchell Lisa."
     body = f"""
-  <main id="main">
-    <section class="page-hero">
-      <div class="wrap">
-        <h1>Mitchell Lisa</h1>
-        <p class="identity">Mitchell Lisa runs the studio.</p>
+  <main id="main" class="about-studio editor-pad">
+    <section class="portrait-spread">
+      <img src="/assets/mitchell-840.webp" srcset="/assets/mitchell-560.webp 560w, /assets/mitchell-840.webp 840w, /assets/mitchell-1122.webp 1122w" sizes="(max-width:700px) 90vw,40vw" alt="Mitchell Lisa" width="840" height="1050">
+      <div>
+        <h1>Studio</h1>
+        <p>{desc}</p>
+        <p>We build websites, design identities and manage campaigns. You work directly with Mitchell, from the first call through launch.</p>
+        <a class="quiet-link" href="/contact">Contact</a>
       </div>
     </section>
-    <section class="founder-body">
-      <div class="wrap founder">
-        <div class="portrait"><picture><source type="image/avif" srcset="/assets/mitchell-560.avif?v=h2 560w, /assets/mitchell-840.avif?v=h2 840w, /assets/mitchell-1122.avif?v=h2 1122w" sizes="(min-width: 901px) 38vw, min(460px, 100vw)"><img src="/assets/mitchell-840.webp?v=h2" srcset="/assets/mitchell-560.webp?v=h2 560w, /assets/mitchell-840.webp?v=h2 840w, /assets/mitchell-1122.webp?v=h2 1122w" sizes="(min-width: 901px) 38vw, min(460px, 100vw)" alt="Mitchell Lisa in a black MJL Collective cap and a cream sweater" width="1122" height="1402" loading="lazy" decoding="async"></picture></div>
-        <div class="text">
-          <p>The studio builds, manages, and optimizes the infrastructure behind a client&rsquo;s business. That is the site, the brand, the marketing, the partnerships, and the systems the work runs on.</p>
-          <p>{HOW}</p>
-          <p>Current clients send a change through the client portal and get a reply in the same thread.</p>
-          <div class="actions">
-            <a class="btn" href="/work">Explore Our Work</a>
-            <a class="link" href="/contact">Work With Us</a>
-          </div>
-        </div>
-      </div>
-    </section>
+    {studio_clients()}
   </main>
 """
-    return page(title, desc, "/about", "about", body)
+    return page("Studio | MJL Collective",desc,"/about","about",body)
 
 
 def render_contact():
-    title = "Contact | MJL Collective"
-    desc = "Tell MJL Collective what the business needs. We will say what it needs, and what it costs, before anyone signs anything."
     body = f"""
-  <main id="main">
-    <section class="page-hero">
-      <div class="wrap">
-        <h1>Work with us</h1>
-        <p class="identity" id="cost">Tell us what the business needs. We will say what it needs, and what it costs, before anyone signs anything.</p>
+  <main id="main" class="contact-page editor-pad">
+    <section class="correspondence">
+      <div>
+        <h1>Contact</h1>
+        <a class="quiet-link" href="mailto:{EMAIL}">{EMAIL}</a>
+        <p id="cost">Tell us about your project. We’ll reply with scope and pricing.</p>
       </div>
-    </section>
-    <section class="meet on-light">
-      <div class="wrap grid">
-        <form class="cf" id="cf" novalidate>
-          <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-          <div class="cf-grid">
-            <label><span>Name</span><input name="name" required maxlength="200" autocomplete="name"></label>
-            <label><span>Business</span><input name="business" maxlength="200" autocomplete="organization"></label>
-            <label><span>Email</span><input name="email" type="email" required maxlength="200" autocomplete="email"></label>
-            <label><span>Phone <em>(optional)</em></span><input name="phone" type="tel" maxlength="60" autocomplete="tel"></label>
-            <label class="full"><span>What do you need help with?</span><textarea name="message" required rows="6" maxlength="4000" placeholder="A site, a brand, a newsletter, partnerships, or the systems behind the business."></textarea></label>
-          </div>
-          <div class="cf-foot">
-            <button class="btn" type="submit">Send message</button>
-            <p class="cf-note" hidden>Something went wrong. <a href="mailto:{EMAIL}?subject=MJL%20Collective%20meeting%20request">Email the studio instead</a>.</p>
-          </div>
-          <div class="cf-sent" hidden>
-            <p class="big">Got it.</p>
-            <p>Your message is in the studio inbox. We will write back soon.</p>
-          </div>
-        </form>
-        <aside>
-          <div class="block">
-            <h2>Email</h2>
-            <p>Your message goes to the studio inbox. We write back.</p>
-            <a class="link" href="mailto:{EMAIL}">{EMAIL}</a>
-          </div>
-          <div class="block">
-            <h2>Already a client?</h2>
-            <p>Send changes through the client portal.</p>
-            <a class="link" href="/clients">Client login</a>
-          </div>
-        </aside>
-      </div>
+      <form class="cf" id="cf" novalidate>
+        <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+        <div class="cf-grid">
+          <label><span>Name</span><input name="name" required maxlength="200" autocomplete="name"></label>
+          <label><span>Email</span><input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+          <label><span>Business <em>(optional)</em></span><input name="business" maxlength="200" autocomplete="organization"></label>
+          <label><span>Phone <em>(optional)</em></span><input name="phone" type="tel" maxlength="60" autocomplete="tel"></label>
+          <label class="full"><span>Message</span><textarea name="message" required rows="4" maxlength="4000"></textarea></label>
+        </div>
+        <div class="cf-foot">
+          <button class="btn" type="submit">Send</button>
+          <p role="alert" class="cf-note" hidden>Couldn’t send. <a href="mailto:{EMAIL}">Email us</a>.</p>
+        </div>
+        <div class="cf-sent" role="status" hidden><p>Thank you. We’ll be in touch.</p></div>
+      </form>
     </section>
   </main>
 """
-    return page(title, desc, "/contact", "contact", body, slim=True)
+    return page("Contact | MJL Collective","Contact Mitchell Lisa about a project.","/contact","contact",body)
 
 
 def render_404():
-    title = "Page not found | MJL Collective"
-    desc = "This page is not on the MJL Collective site."
     body = """
-  <main id="main">
-    <section class="page-hero">
-      <div class="wrap">
-        <h1>This page is not here.</h1>
-        <p class="identity">The page you asked for is not on this site.</p>
-        <div class="actions">
-          <a class="btn" href="/">Back home</a>
-          <a class="link" href="/work">Explore Our Work</a>
-        </div>
-      </div>
-    </section>
+  <main id="main" class="opening">
+    <h1>Page not found</h1><a class="quiet-link" href="/">Return Home</a>
   </main>
 """
-    return page(title, desc, "/404", "", body, slim=True)
+    return page("Page not found | MJL Collective","Page not found.","/404","",body)
 
 
 def render_sitemap():
@@ -1163,8 +573,6 @@ def redirect_page(target, title):
 </body>
 </html>
 """
-
-
 
 
 def chrome_only():
@@ -1271,10 +679,8 @@ def main():
     (ROOT / "work").mkdir(exist_ok=True)
     for i, w in enumerate(items):
         outputs[f"work/{w['slug']}.html"] = render_case(w, i, items)
-    outputs["businesses.html"] = render_businesses()
-    outputs["creators.html"] = render_creators()
-    outputs["athletes.html"] = render_athletes()
-    outputs["musicians.html"] = render_musicians()
+    for group in AUDIENCES:
+        outputs[group + ".html"] = render_audience(group)
     for c in CAPABILITIES:
         outputs[f"capabilities/{c['id']}.html"] = render_capability(c)
     redirects = {

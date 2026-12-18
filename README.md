@@ -1,8 +1,8 @@
 # mjlcollective.com
 
-Static site for MJL Collective. The studio homepage pairs the existing MJL
-monogram with a large wordmark and a 24 second reel. The film only loads when
-a visitor presses play.
+The home page pairs the original MJL monogram with six website projects.
+Visitors can use the arrows, their keyboard or a swipe to change the screen.
+Each project links to its case study or the client’s website.
 
 ## Editing
 
@@ -13,8 +13,8 @@ regenerated HTML. The renderer uses the following files.
   capabilities, client logos, audience pages and contact page.
 - `tools/studio.py` sets the six homepage features and project categories.
   A project without a custom cover falls back to its entry in `WORK_GRID`.
-- `tools/partials/` holds the navigation, inquiry panel, homepage and footer.
-- `assets/studio/` holds the new graphics, film, font license, CSS and
+- `tools/partials/` holds the navigation, homepage and footer.
+- `assets/studio/` holds the studio stills, CSS and
   interactions. Shared styles and existing page behavior are in
   `assets/site.css` and `assets/site.js`. Bump `V` in the renderer on changes
   to cached styles and scripts.
@@ -23,11 +23,16 @@ regenerated HTML. The renderer uses the following files.
 The renderer rewraps the legal pages without editing their policy text.
 The `tools/` directory is excluded from Vercel deployments.
 
-## Typography
+## Images and type
 
-The site uses self hosted Instrument Sans. The large display wordmark is
-outlined from Inter, licensed under the SIL Open Font License included in
-`assets/studio/inter-license.txt`.
+The two AI-generated desk settings in `assets/studio/` are backdrops for real
+website captures from `assets/shots/`. The capture is an HTML image on top of
+the laptop display. Set its position for both image ratios in `studio.css` if
+the backdrop changes. The current screen order lives in `tools/studio.py`.
+
+The stills for ABC Styling, Denise Mercedes and Aspen come from the clients’
+public sites. The Marie McCool photograph and all logo files come from MJL’s
+existing site. The page uses the existing Instrument fonts.
 
 ## Deploying
 
@@ -47,8 +52,7 @@ branch create preview deployments.
 ## Brand
 
 The original logo files remain in `brand/`. The homepage uses
-`assets/monogram.svg`. The digital studio wordmark and orbit graphic live in
-`assets/studio/`. The existing email mark, social card and favicons are unchanged.
+`assets/monogram.svg`. The existing email mark, social card and favicons are unchanged.
 
 `logo-directions.html` is the comparison page the mark was chosen from. It is
 listed in `.vercelignore` and is not deployed.
