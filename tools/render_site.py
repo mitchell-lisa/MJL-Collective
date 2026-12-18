@@ -133,6 +133,7 @@ WORK = [
 CAPABILITIES = [
     {
         "id": "digital",
+        "intro": "Websites, online stores and client portals.",
         "num": "01",
         "title": "Digital experiences",
         "nav": "Digital experiences",
@@ -145,6 +146,7 @@ CAPABILITIES = [
     },
     {
         "id": "email",
+        "intro": "Newsletters, campaigns and automated email.",
         "num": "02",
         "title": "Email and audience",
         "nav": "Email and audience",
@@ -157,6 +159,7 @@ CAPABILITIES = [
     },
     {
         "id": "brand",
+        "intro": "Visual identity, art direction and packaging.",
         "num": "03",
         "title": "Brand and creative",
         "nav": "Brand and creative",
@@ -174,6 +177,7 @@ CAPABILITIES = [
     },
     {
         "id": "partnerships",
+        "intro": "Brand deals, sponsorships and product collaborations.",
         "num": "04",
         "title": "Partnerships and commerce",
         "nav": "Partnerships",
@@ -186,6 +190,7 @@ CAPABILITIES = [
     },
     {
         "id": "intelligence",
+        "intro": "Custom software, AI tools and connected workflows.",
         "num": "05",
         "title": "Intelligence and automation",
         "nav": "Intelligence",
@@ -198,6 +203,7 @@ CAPABILITIES = [
     },
     {
         "id": "analytics",
+        "intro": "Site traffic, audience growth and campaign reporting.",
         "num": "06",
         "title": "Analytics and performance",
         "nav": "Analytics",
@@ -349,6 +355,11 @@ def plates(key, href, eager=False):
 def head(title, desc, path, jsonld=None):
     url = SITE + path
     ld = f"\n  <script type=\"application/ld+json\">{jsonld}</script>" if jsonld else ""
+    index_assets = ""
+    if path in ("/capabilities", "/work"):
+        index_assets = """
+  <link rel="stylesheet" href="/assets/indices.css?v=20261218a">
+  <script defer src="/assets/indices.js?v=20261218a"></script>"""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -377,7 +388,7 @@ def head(title, desc, path, jsonld=None):
   <link rel="preload" href="/assets/fonts/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/SourceSerif4-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v={V}">
+  <link rel="stylesheet" href="/assets/site.css?v={V}">{index_assets}
 </head>
 """
 
@@ -883,9 +894,37 @@ def grid_for(keys, label):
     return f'<section class="client-grid wrap" aria-label="{label}">{cards}</section>'
 
 
-def work_grid():
-    cards = "".join(client_card(row, i < 2) for i, row in enumerate(WORK_GRID))
-    return '<section class="client-grid wrap" aria-label="Client work">' + cards + "</section>"
+def work_index():
+    labels = {
+        "annie": "Website & lookbook",
+        "denise": "Website & email",
+        "miranda": "Email",
+        "ashley": "Partnerships",
+        "jenn": "Identity & packaging",
+        "perfeqtion": "Identity & packaging",
+        "loftus": "Website concept",
+        "simos": "Website & booking",
+        "blue": "Website & catalog",
+    }
+    # On the index, show the full home page and the uncropped portrait.
+    shots = {"annie": "annie-live-d-1800.webp", "jenn": "jenn-portrait-d-1800.webp"}
+    rows = []
+    for key, name, href, external, image, _, _, anchor in WORK_GRID:
+        extra = ' target="_blank" rel="noopener"' if external else ""
+        idattr = f' id="{anchor}"' if anchor else ""
+        loading = "lazy" if rows else "eager"
+        rows.append(f"""
+          <li><a href="{attr(href)}"{extra}{idattr}>
+            <img src="/assets/shots/{attr(shots.get(key, image))}" alt="" loading="{loading}" decoding="async">
+            <span>{esc(name)}</span><small>{esc(labels.get(key, "Website"))}</small>
+          </a></li>""")
+    return f"""
+    <section class="wrap index-layout work-index" aria-labelledby="work-h">
+      <h1 class="index-title" id="work-h">Work</h1>
+      <div class="work-preview" aria-hidden="true"></div>
+      <ul class="work-list">{''.join(rows)}
+      </ul>
+    </section>"""
 
 
 def render_work():
@@ -893,13 +932,7 @@ def render_work():
     desc = "Work by MJL Collective: Annie Culbertson, Denise Mercedes, Miranda Parker, Ashley of Sweet Southern Prep, Dr. Jenn Simmons, PerfeQTion Imaging, Loftus Construction, Marie McCool, Aspen, Arden Collective, Lewiston Design and Build, Simo\u2019s Barbering, George Gravenstine Agency, BlueThreadz, and Dorothy\u2019s Flower Shop."
     body = f"""
   <main id="main">
-    <section class="page-hero">
-      <div class="wrap">
-        <h1>The work</h1>
-        <p class="identity">The portfolio is the relationships, and the infrastructure behind them.</p>
-      </div>
-    </section>
-    {work_grid()}
+    {work_index()}
     {preview_form()}
   </main>
 """
@@ -1134,46 +1167,32 @@ def render_capabilities():
     rows = []
     for c in CAPABILITIES:
         jumps = "".join(f'<span id="{a}" class="jump"></span>' for a in c["also"])
-        seen_links = []
+        links = [f'<a href="/capabilities/{c["id"]}">Explore service</a>']
         for slug in c["seen"]:
             w = by_slug(slug)
-            if w["status"] != "published":
-                continue
-            seen_links.append(f'<a class="inline" href="/work/{slug}">{w["name"]}</a>')
-        seen = ""
-        if seen_links:
-            seen = '<p class="seen">In the work: ' + ", ".join(seen_links) + ".</p>"
-        if c.get("visual_card"):
-            visual = f'<a href="/capabilities/{c["id"]}">{sample_card("offer-thumb")}</a>'
-        else:
-            thumb_fit = " contain-shot" if c.get("visual_fit") == "contain" else ""
-            visual = f'<a href="/capabilities/{c["id"]}"><img class="offer-thumb{thumb_fit}" src="/assets/shots/{c["visual"]}" alt="{attr(c["visual_alt"])}" width="1440" height="900"></a>'
-        rows.append(
-            f"""
-      <section class="ledger" id="{c["id"]}">
-        <div>
+            if w["status"] == "published":
+                links.append(f'<a href="/work/{slug}">{esc(w["name"])}</a>')
+        links.append('<a href="/contact">Start a project</a>')
+        name = esc(c["title"].replace(" and ", " & "))
+        rows.append(f"""
+        <div class="offering" id="{c["id"]}">
           {jumps}
-          <p class="num">{c["num"]}</p>
-          <h2><a class="inline" href="/capabilities/{c["id"]}">{c["title"]}</a></h2>
-        </div>
-        <div>
-          {visual}
-          <p class="body">{c["items"]}</p>
-          {seen}
-        </div>
-      </section>"""
-        )
+          <details name="capabilities">
+            <summary>
+              <span class="offering-title">{name}</span>
+              <span class="offering-intro">{esc(c["intro"])}</span>
+            </summary>
+            <div class="offering-links">{' '.join(links)}</div>
+          </details>
+        </div>""")
     body = f"""
   <main id="main">
-    <section class="page-hero">
-      <div class="wrap">
-        <h1>Capabilities</h1>
-        <p class="identity">These six disciplines are one practice. A client may need one of them, or several at once.</p>
+    <section class="wrap index-layout service-index" aria-labelledby="cap-h">
+      <h1 class="index-title" id="cap-h">Capabilities</h1>
+      <div class="service-study" aria-hidden="true"><svg fill="currentColor"></svg></div>
+      <div class="offerings">{''.join(rows)}
       </div>
     </section>
-    <div class="wrap">
-      {''.join(rows)}
-    </div>
     {how_block("ongoing")}
   </main>
 """
