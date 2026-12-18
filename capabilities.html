@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Capabilities | MJL Collective</title>
-  <meta name="description" content="Six parts of one practice: digital experiences, email and audience, brand and creative, partnerships and commerce, intelligence and automation, and analytics and performance.">
+  <meta name="description" content="Websites, email campaigns, brand identity, partnerships, automation and analytics.">
   <link rel="canonical" href="https://mjlcollective.com/capabilities">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="Capabilities | MJL Collective">
-  <meta property="og:description" content="Six parts of one practice: digital experiences, email and audience, brand and creative, partnerships and commerce, intelligence and automation, and analytics and performance.">
+  <meta property="og:description" content="Websites, email campaigns, brand identity, partnerships, automation and analytics.">
   <meta property="og:url" content="https://mjlcollective.com/capabilities">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MJL Collective">
@@ -26,7 +26,8 @@
   <link rel="preload" href="/assets/fonts/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/SourceSerif4-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261217i">
+  <link rel="stylesheet" href="/assets/site.css?v=20261218b">
+  <link rel="stylesheet" href="/assets/indices.css?v=20261218b">
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -37,7 +38,7 @@
         <ul>
           <li><a href="/work">Work</a></li>
           <li class="has-sub current-section">
-            <a href="/capabilities" aria-haspopup="true" aria-expanded="false" aria-current="page">Capabilities</a>
+            <a href="/capabilities" aria-current="page">Capabilities</a>
             <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="nav-cap-sub" aria-label="Capability sections"></button>
             <ul class="sub" id="nav-cap-sub">
               <li><a href="/capabilities">All capabilities</a></li><li><a href="/capabilities/digital">Digital experiences</a></li><li><a href="/capabilities/email">Email and audience</a></li><li><a href="/capabilities/brand">Brand and creative</a></li><li><a href="/capabilities/partnerships">Partnerships and commerce</a></li><li><a href="/capabilities/intelligence">Intelligence and automation</a></li><li><a href="/capabilities/analytics">Analytics and performance</a></li>
@@ -57,12 +58,12 @@
   <nav class="drawer" id="drawer" aria-label="Menu">
     <ul>
       <li><a href="/work">Work</a></li>
-      <li class="has-sub open">
+      <li class="has-sub">
         <div class="drawer-row">
           <a href="/capabilities" aria-current="page">Capabilities</a>
-          <button class="sub-toggle" type="button" aria-expanded="true" aria-controls="drawer-cap-sub" aria-label="Capability sections"></button>
+          <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="drawer-cap-sub" aria-label="Capability sections"></button>
         </div>
-        <ul class="sub" id="drawer-cap-sub">
+        <ul class="sub" id="drawer-cap-sub" hidden>
           <li><a href="/capabilities">All capabilities</a></li><li><a href="/capabilities/digital">Digital experiences</a></li><li><a href="/capabilities/email">Email and audience</a></li><li><a href="/capabilities/brand">Brand and creative</a></li><li><a href="/capabilities/partnerships">Partnerships and commerce</a></li><li><a href="/capabilities/intelligence">Intelligence and automation</a></li><li><a href="/capabilities/analytics">Analytics and performance</a></li>
         </ul>
       </li>
@@ -74,118 +75,53 @@
   </nav>
 
   <main id="main">
-    <section class="page-hero">
-      <div class="wrap">
-        <h1>Capabilities</h1>
-        <p class="identity">These six disciplines are one practice. A client may need one of them, or several at once.</p>
-      </div>
+    <section class="wrap services-page" aria-labelledby="cap-h">
+      <h1 class="index-title" id="cap-h">Capabilities</h1>
+      <ul class="service-list">
+        <li id="digital"><span id="websites" class="jump"></span><span id="commerce" class="jump"></span>
+          <a href="/capabilities/digital">
+            <span class="service-name">Digital experiences</span>
+            <span class="service-summary">Websites, online stores and client portals.</span>
+          </a>
+        </li>
+        <li id="email">
+          <a href="/capabilities/email">
+            <span class="service-name">Email &amp; audience</span>
+            <span class="service-summary">Newsletters, campaigns and automated email.</span>
+          </a>
+        </li>
+        <li id="brand"><span id="brand-identity" class="jump"></span>
+          <a href="/capabilities/brand">
+            <span class="service-name">Brand &amp; creative</span>
+            <span class="service-summary">Visual identity, art direction and packaging.</span>
+          </a>
+        </li>
+        <li id="partnerships"><span id="affiliate" class="jump"></span>
+          <a href="/capabilities/partnerships">
+            <span class="service-name">Partnerships &amp; commerce</span>
+            <span class="service-summary">Brand deals, sponsorships and product collaborations.</span>
+          </a>
+        </li>
+        <li id="intelligence">
+          <a href="/capabilities/intelligence">
+            <span class="service-name">Intelligence &amp; automation</span>
+            <span class="service-summary">Custom software, AI tools and connected workflows.</span>
+          </a>
+        </li>
+        <li id="analytics">
+          <a href="/capabilities/analytics">
+            <span class="service-name">Analytics &amp; performance</span>
+            <span class="service-summary">Site traffic, audience growth and campaign reporting.</span>
+          </a>
+        </li></ul>
     </section>
-    <div class="wrap">
-      
-      <section class="ledger" id="digital">
-        <div>
-          <span id="websites" class="jump"></span><span id="commerce" class="jump"></span>
-          <p class="num">01</p>
-          <h2><a class="inline" href="/capabilities/digital">Digital experiences</a></h2>
-        </div>
-        <div>
-          <a href="/capabilities/digital"><img class="offer-thumb" src="/assets/shots/annie-work-d-1800.webp" alt="The ABC Styling lookbook" width="1440" height="900"></a>
-          <p class="body">We design and develop websites, build online stores, and make custom digital platforms. We also manage and optimize the site once it is up.</p>
-          <p class="seen">In the work: <a class="inline" href="/work/annie-culbertson">Annie Culbertson</a>, <a class="inline" href="/work/denise-mercedes">Denise Mercedes</a>.</p>
-        </div>
-      </section>
-      <section class="ledger" id="email">
-        <div>
-          
-          <p class="num">02</p>
-          <h2><a class="inline" href="/capabilities/email">Email and audience</a></h2>
-        </div>
-        <div>
-          <a href="/capabilities/email"><img class="offer-thumb" src="/assets/shots/miranda-email-d-1800.webp?v=20261103" alt="Miranda Parker’s weekly email" width="1440" height="900"></a>
-          <p class="body">We handle newsletter strategy and management, email campaigns, and shoppable newsletters, along with audience development and marketing automation.</p>
-          <p class="seen">In the work: <a class="inline" href="/work/denise-mercedes">Denise Mercedes</a>, <a class="inline" href="/work/miranda-parker">Miranda Parker</a>.</p>
-        </div>
-      </section>
-      <section class="ledger" id="brand">
-        <div>
-          <span id="brand-identity" class="jump"></span>
-          <p class="num">03</p>
-          <h2><a class="inline" href="/capabilities/brand">Brand and creative</a></h2>
-        </div>
-        <div>
-          <a href="/capabilities/brand"><img class="offer-thumb contain-shot" src="/assets/shots/perfeqtion-newest-hero-d-1800.webp" alt="The newest PerfeQTion Imaging homepage" width="1440" height="900"></a>
-          <p class="body">Come for brand strategy, visual identity, and art direction, and for product packaging, brand guidelines, and creative development.</p>
-          <p class="seen">In the work: <a class="inline" href="/work/jenn-simmons">Dr. Jenn Simmons</a>, <a class="inline" href="/work/perfeqtion-imaging">PerfeQTion Imaging</a>.</p>
-        </div>
-      </section>
-      <section class="ledger" id="partnerships">
-        <div>
-          <span id="affiliate" class="jump"></span>
-          <p class="num">04</p>
-          <h2><a class="inline" href="/capabilities/partnerships">Partnerships and commerce</a></h2>
-        </div>
-        <div>
-          <a href="/capabilities/partnerships"><img class="offer-thumb" src="/assets/shots/ashley-home-d-1800.webp" alt="The Sweet Southern Prep home page" width="1440" height="900"></a>
-          <p class="body">We source brand partnerships and manage them. The same practice covers sponsorship opportunities, creator monetization, affiliate commerce, and strategic collaborations.</p>
-          <p class="seen">In the work: <a class="inline" href="/work/sweet-southern-prep">Ashley, Sweet Southern Prep</a>.</p>
-        </div>
-      </section>
-      <section class="ledger" id="intelligence">
-        <div>
-          
-          <p class="num">05</p>
-          <h2><a class="inline" href="/capabilities/intelligence">Intelligence and automation</a></h2>
-        </div>
-        <div>
-          <a href="/capabilities/intelligence"><img class="offer-thumb" src="/assets/shots/portal-thread-d-1800.webp?v=20261015w" alt="An edit thread in the client portal" width="1440" height="900"></a>
-          <p class="body">We build custom AI workflows, automate business processes, and set up internal operating systems. That includes custom software, integrations, and the operational infrastructure.</p>
-          
-        </div>
-      </section>
-      <section class="ledger" id="analytics">
-        <div>
-          
-          <p class="num">06</p>
-          <h2><a class="inline" href="/capabilities/analytics">Analytics and performance</a></h2>
-        </div>
-        <div>
-          <a href="/capabilities/analytics"><div class="sample-card offer-thumb">
-      <div class="sample-head">
-        <span class="sample-mark" aria-hidden="true"><svg viewBox="0 0 36 36" width="36" height="36" focusable="false"><rect width="36" height="36" rx="6" fill="#1c1a17"/><circle cx="18" cy="16" r="5.5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M12.5 26.5c1.6-3.4 3.6-5 5.5-5s3.9 1.6 5.5 5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-        <div>
-          <p class="sample-name">Sample client</p>
-          <p class="sample-site">sample.example</p>
-        </div>
-        <span class="sample-pill">Sample</span>
-      </div>
-      <p class="sample-kicker">Website traffic</p>
-      <p class="sample-note">Sample figures. Not a client report.</p>
-      <table>
-        <thead>
-          <tr><th scope="col">Month</th><th scope="col">Visitors</th><th scope="col">Page views</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Oct 2026<span>partial month</span></th><td>100</td><td>160</td></tr>
-          <tr><th scope="row">Nov 2026</th><td>240</td><td>380</td></tr>
-          <tr><th scope="row">Dec 2026<span>month to date</span></th><td>80</td><td>120</td></tr>
-        </tbody>
-      </table>
-      <div class="sample-actions">
-        <span class="sample-btn">Download report</span>
-        <span class="sample-task">Tasks</span>
-      </div>
-    </div></a>
-          <p class="body">The reporting covers website analytics, audience insights, and campaign performance, plus custom reporting and revenue and conversion optimization.</p>
-          
-        </div>
-      </section>
-    </div>
     
     <section class="band" id="ongoing">
       <div class="wrap two">
         <h2>How we work</h2>
         <div>
-          <p>We work as an extension of the business. We find what needs to be built, we build it, and we keep managing and improving it when the relationship calls for that. Some work is a single project. Some is ongoing management. Some is a longer partnership. The aim is a lighter operation, so the client can stay with the work they do best.</p>
+          <p>We take on individual projects and ongoing work. We agree on the scope and cost before we begin.</p>
+          <a class="link" href="/contact">Start a project</a>
         </div>
       </div>
     </section>
@@ -212,7 +148,7 @@
     </div>
   </footer>
 
-  <script src="/assets/site.js?v=20261217i"></script>
+  <script src="/assets/site.js?v=20261218b"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
