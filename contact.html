@@ -26,7 +26,7 @@
   <link rel="preload" href="/assets/fonts/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/SourceSerif4-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261217i">
+  <link rel="stylesheet" href="/assets/site.css?v=20261218b">
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -37,7 +37,7 @@
         <ul>
           <li><a href="/work">Work</a></li>
           <li class="has-sub">
-            <a href="/capabilities" aria-haspopup="true" aria-expanded="false">Capabilities</a>
+            <a href="/capabilities">Capabilities</a>
             <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="nav-cap-sub" aria-label="Capability sections"></button>
             <ul class="sub" id="nav-cap-sub">
               <li><a href="/capabilities">All capabilities</a></li><li><a href="/capabilities/digital">Digital experiences</a></li><li><a href="/capabilities/email">Email and audience</a></li><li><a href="/capabilities/brand">Brand and creative</a></li><li><a href="/capabilities/partnerships">Partnerships and commerce</a></li><li><a href="/capabilities/intelligence">Intelligence and automation</a></li><li><a href="/capabilities/analytics">Analytics and performance</a></li>
@@ -89,7 +89,10 @@
             <label><span>Business</span><input name="business" maxlength="200" autocomplete="organization"></label>
             <label><span>Email</span><input name="email" type="email" required maxlength="200" autocomplete="email"></label>
             <label><span>Phone <em>(optional)</em></span><input name="phone" type="tel" maxlength="60" autocomplete="tel"></label>
-            <label class="full"><span>What do you need help with?</span><textarea name="message" required rows="6" maxlength="4000" placeholder="A site, a brand, a newsletter, partnerships, or the systems behind the business."></textarea></label>
+            <label class="full"><span>Service <em>(optional)</em></span>
+              <select name="service"><option value="">Not sure yet</option><option value="digital">Digital experiences</option><option value="email">Email and audience</option><option value="brand">Brand and creative</option><option value="partnerships">Partnerships and commerce</option><option value="intelligence">Intelligence and automation</option><option value="analytics">Analytics and performance</option></select>
+            </label>
+            <label class="full"><span>What do you need help with?</span><textarea name="message" required rows="6" maxlength="3960" placeholder="A site, a brand, a newsletter, partnerships, or the systems behind the business."></textarea></label>
           </div>
           <div class="cf-foot">
             <button class="btn" type="submit">Send message</button>
@@ -130,7 +133,7 @@
     </div>
   </footer>
 
-  <script src="/assets/site.js?v=20261217i"></script>
+  <script src="/assets/site.js?v=20261218b"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

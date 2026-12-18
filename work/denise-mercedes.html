@@ -26,7 +26,8 @@
   <link rel="preload" href="/assets/fonts/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/SourceSerif4-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261217i">
+  <link rel="stylesheet" href="/assets/site.css?v=20261218b">
+  <link rel="stylesheet" href="/assets/indices.css?v=20261218b">
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -37,7 +38,7 @@
         <ul>
           <li><a href="/work" aria-current="page">Work</a></li>
           <li class="has-sub">
-            <a href="/capabilities" aria-haspopup="true" aria-expanded="false">Capabilities</a>
+            <a href="/capabilities">Capabilities</a>
             <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="nav-cap-sub" aria-label="Capability sections"></button>
             <ul class="sub" id="nav-cap-sub">
               <li><a href="/capabilities">All capabilities</a></li><li><a href="/capabilities/digital">Digital experiences</a></li><li><a href="/capabilities/email">Email and audience</a></li><li><a href="/capabilities/brand">Brand and creative</a></li><li><a href="/capabilities/partnerships">Partnerships and commerce</a></li><li><a href="/capabilities/intelligence">Intelligence and automation</a></li><li><a href="/capabilities/analytics">Analytics and performance</a></li>
@@ -73,11 +74,12 @@
     <p class="mail">Or email us at <a href="mailto:mitchell@mjlcollective.com">mitchell@mjlcollective.com</a></p>
   </nav>
 
-  <main id="main">
+  <main id="main" class="project-page">
     <section class="page-hero case-hero">
       <div class="wrap">
-        <p class="kicker">Digital experience, website development, and weekly email infrastructure.</p>
+        <a class="index-back" href="/work">All work</a>
         <h1>Denise Mercedes</h1>
+        <p class="case-summary">Digital experience, website development, and weekly email infrastructure.</p>
       </div>
     </section>
     <div class="wrap case-layout">
@@ -105,7 +107,10 @@
             <dd>The home page shows Denise in an olive dress on a city street at night, beside her name, with Shop my looks. The weekly email is part of the same infrastructure.</dd>
           </div>
         </dl>
-        <p><a class="link" href="https://www.denisemmercedes.com" target="_blank" rel="noopener">See the site</a></p>
+        <div class="project-actions">
+          <p><a class="link" href="https://www.denisemmercedes.com" target="_blank" rel="noopener">See the site</a></p>
+          <a class="link" href="/contact?service=digital">Start a project</a>
+        </div>
         <div class="case-next"><p class="kicker">Also in the work</p><p><a class="inline" href="/work/annie-culbertson">Annie Culbertson</a><br><a class="inline" href="/work/miranda-parker">Miranda Parker</a></p></div>
       </div>
     </div>
@@ -133,7 +138,7 @@
     </div>
   </footer>
 
-  <script src="/assets/site.js?v=20261217i"></script>
+  <script src="/assets/site.js?v=20261218b"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
