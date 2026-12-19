@@ -342,8 +342,9 @@ def plates(key, href, eager=False):
     )
 
 
-def head(title, desc, path, jsonld=None):
+def head(title, desc, path, jsonld=None, css_v=None):
     url = SITE + path
+    ver = css_v or V
     ld = f"\n  <script type=\"application/ld+json\">{jsonld}</script>" if jsonld else ""
     index_assets = ""
     if path in ("/", "/work", "/capabilities") or path.startswith(("/capabilities/", "/work/")):
@@ -378,7 +379,7 @@ def head(title, desc, path, jsonld=None):
   <link rel="preload" href="/assets/fonts/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/SourceSerif4-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v={V}">{index_assets}
+  <link rel="stylesheet" href="/assets/site.css?v={ver}">{index_assets}
 </head>
 """
 
@@ -709,18 +710,67 @@ def preview_form(division=None, handle_label="Instagram or site"):
     </section>"""
 
 
-def hero_panel(kind, src, srcset, width, height, label, eager=False):
-    fetch = ' fetchpriority="high"' if eager else ""
-    loading = "eager" if eager else "lazy"
-    return f"""<a class="hero-col {kind}" href="/{kind}">
-          <img src="{src}" srcset="{srcset}" sizes="(max-width: 700px) 50vw, 25vw" alt="" width="{width}" height="{height}"{fetch} decoding="async" loading="{loading}">
-          <span class="hero-col-name"><span class="hero-col-t">{label}</span></span>
-        </a>"""
+HOME_V = "20261218c"
+
+
+def home_nav():
+    return f"""<body class="home">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="bar" id="top">
+    <div class="wrap">
+      <a class="home" href="/" aria-label="MJL Collective, home"><img src="{LOCK}" alt="MJL Collective" width="634" height="164"></a>
+      <nav class="nav" aria-label="Main">
+        <ul>
+          <li><a href="/work">Work</a></li>
+          <li><a href="/capabilities">Capabilities</a></li>
+          <li><a href="/clients">Client Portal</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="tools">
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer">Menu</button>
+      </div>
+    </div>
+  </header>
+  <nav class="drawer" id="drawer" aria-label="Menu">
+    <ul>
+      <li><a href="/work">Work</a></li>
+      <li><a href="/capabilities">Capabilities</a></li>
+      <li><a href="/clients">Client Portal</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+  </nav>
+"""
+
+
+def home_foot():
+    return f"""
+  <footer class="studio-foot">
+    <div class="wrap">
+      <a class="studio-sign" href="/" aria-label="MJL Collective, home"><img src="{LOCK}" alt="MJL Collective" width="634" height="164" loading="lazy"></a>
+      <div class="studio-legal">
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/cookies">Cookies</a>
+        <a href="/accessibility">Accessibility</a>
+        <a href="/sms-alerts">SMS Alerts</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/site.js?v={V}"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
+"""
 
 
 def render_home():
-    desc = LEDE
-    title = "MJL Collective | The infrastructure behind what\u2019s next"
+    desc = (
+        "MJL Collective builds websites, digital platforms, and ongoing care "
+        "for founders, creators, and businesses."
+    )
+    title = "MJL Collective | Websites, platforms, and ongoing care"
     jsonld = (
         '{"@context":"https://schema.org","@type":"ProfessionalService",'
         '"name":"MJL Collective LLC","legalName":"MJL Collective LLC","alternateName":"MJL Collective",'
@@ -729,69 +779,105 @@ def render_home():
         '"founder":{"@type":"Person","name":"Mitchell Lisa","image":"'
         + SITE
         + '/assets/mitchell-square-512.webp"},'
-        '"knowsAbout":["digital experiences","email and audience","brand and creative","partnerships and commerce","intelligence and automation","analytics and performance"]}'
+        '"knowsAbout":["websites and rebuilds","creator and brand platforms","portals and automation","ongoing hosting and care"]}'
     )
-    panels = [
-        hero_panel(
-            "businesses",
-            "/assets/hero/home-businesses-1600.webp?v=20261210t",
-            "/assets/hero/home-businesses-800.webp?v=20261210t 800w, /assets/hero/home-businesses-1600.webp?v=20261210t 1600w",
-            800, 1378, "Businesses", True,
-        ),
-        hero_panel(
-            "creators",
-            "/assets/hero/home-creators-1600.webp?v=20261203j",
-            "/assets/hero/home-creators-800.webp?v=20261203j 800w, /assets/hero/home-creators-1600.webp?v=20261203j 1600w",
-            800, 1320, "Creators", True,
-        ),
-        hero_panel(
-            "athletes",
-            "/assets/hero/home-athletes-1600.webp?v=20261203h",
-            "/assets/hero/home-athletes-800.webp?v=20261203h 720w, /assets/hero/home-athletes-1600.webp?v=20261203h 1200w",
-            720, 900, "Athletes", True,
-        ),
-        hero_panel(
-            "musicians",
-            "/assets/hero/home-musicians-1600.webp?v=20261210t",
-            "/assets/hero/home-musicians-800.webp?v=20261210t 800w, /assets/hero/home-musicians-1600.webp?v=20261210t 1365w",
-            800, 1200, "Musicians", True,
-        ),
-    ]
-    body = f"""
+    body = """
   <main id="main">
-    <section class="hero-cols" aria-labelledby="hello">
-      <div class="wrap hero-cols-intro">
-        <h1 class="studio-line" id="hello">The infrastructure behind what&rsquo;s next.</h1>
-      </div>
-      <div class="hero-cols-grid">
-        {''.join(panels)}
-      </div>
-    </section>
-    <section class="band" id="how">
-      <div class="wrap two">
-        <h2>How we work</h2>
-        <div>
-          <p>{LEDE}</p>
-          <p>{HOW}</p>
-          <div class="actions">
-            <a class="btn" href="/work">Explore Our Work</a>
-            <a class="link" href="/contact">Work With Us</a>
+    <section class="studio-hero" aria-labelledby="hello">
+      <div class="wrap">
+        <h1 id="hello">MJL Collective builds websites, digital platforms, and ongoing care for founders, creators, and businesses.</h1>
+        <div class="studio-hero-row">
+          <a class="studio-cta" href="/contact">Start a project</a>
+          <div class="studio-float">
+            <a class="frame frame-annie" href="/work/annie-culbertson">
+              <img src="/assets/shots/annie-live-d-1800.webp" alt="ABC Styling home page, with Annie in a black coat beside the wordmark" width="1800" height="1125" fetchpriority="high" decoding="async" loading="eager">
+            </a>
+            <a class="frame frame-annie-phone" href="/work/annie-culbertson">
+              <img src="/assets/shots/annie-home-p-720.webp" alt="ABC Styling on a phone, Annie in a black cape" width="720" height="1558" decoding="async" loading="eager">
+            </a>
+            <a class="frame frame-denise" href="/work/denise-mercedes">
+              <img src="/assets/shots/denise-home-p-720.webp" alt="Denise Mercedes home page on a phone, Denise in an olive dress at night" width="720" height="1558" decoding="async" loading="eager">
+            </a>
           </div>
         </div>
       </div>
     </section>
-    <section class="band" aria-labelledby="cap-h">
+
+    <section class="studio-work" aria-labelledby="work-h">
       <div class="wrap">
-        <h2 id="cap-h">Capabilities</h2>
-        {service_list()}
-        <a class="link after" href="/capabilities">All capabilities</a>
+        <div class="studio-work-head">
+          <h2 id="work-h" class="studio-kicker">Selected work</h2>
+          <a class="studio-quiet" href="/work">All work</a>
+        </div>
+        <article class="piece piece-a">
+          <a class="frame" href="/work/annie-culbertson">
+            <img src="/assets/shots/annie-work-d-1800.webp" alt="The ABC Styling lookbook" width="1800" height="1125" decoding="async" loading="lazy">
+          </a>
+          <dl class="meta">
+            <div><dt>Client</dt><dd><a href="/work/annie-culbertson">Annie Culbertson</a></dd></div>
+            <div><dt>Type</dt><dd>Website</dd></div>
+            <div><dt>Year</dt><dd>2026</dd></div>
+          </dl>
+        </article>
+        <article class="piece piece-b">
+          <a class="frame" href="/work/denise-mercedes">
+            <img src="/assets/shots/denise-home-d-1800.webp" alt="Denise Mercedes home page, Denise in an olive dress on a city street at night" width="1800" height="1125" decoding="async" loading="lazy">
+          </a>
+          <dl class="meta">
+            <div><dt>Client</dt><dd><a href="/work/denise-mercedes">Denise Mercedes</a></dd></div>
+            <div><dt>Type</dt><dd>Website and email</dd></div>
+            <div><dt>Year</dt><dd>2026</dd></div>
+          </dl>
+        </article>
+        <article class="piece piece-c">
+          <a class="frame" href="/work/sweet-southern-prep">
+            <img src="/assets/shots/ashley-home-d-1800.webp" alt="Sweet Southern Prep home page" width="1440" height="900" decoding="async" loading="lazy">
+          </a>
+          <dl class="meta">
+            <div><dt>Client</dt><dd><a href="/work/sweet-southern-prep">Sweet Southern Prep</a></dd></div>
+            <div><dt>Type</dt><dd>Website</dd></div>
+            <div><dt>Year</dt><dd>2026</dd></div>
+          </dl>
+        </article>
       </div>
     </section>
-    {logo_row()}
-    {portal_block()}
+
+    <section class="studio-caps" aria-labelledby="cap-h">
+      <div class="wrap">
+        <h2 id="cap-h" class="studio-kicker">Capabilities</h2>
+        <div class="cap-index">
+          <a class="cap-row" href="/capabilities/digital">
+            <span class="num">01</span>
+            <strong>Websites &amp; Rebuilds</strong>
+            <p>A new site, or a rebuild of the one a business already runs.</p>
+          </a>
+          <a class="cap-row" href="/capabilities/brand">
+            <span class="num">02</span>
+            <strong>Creator &amp; Brand Platforms</strong>
+            <p>Sites and brand systems for founders and creators whose name is the practice.</p>
+          </a>
+          <a class="cap-row" href="/capabilities/intelligence">
+            <span class="num">03</span>
+            <strong>Portals &amp; Automation</strong>
+            <p>A private client portal, and the workflows that carry a request through to a finished change.</p>
+          </a>
+          <a class="cap-row" href="/contact">
+            <span class="num">04</span>
+            <strong>Ongoing Hosting &amp; Care</strong>
+            <p>Hosting, edits, and the steady care that keeps a site current after it launches.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="studio-contact" aria-labelledby="invite">
+      <div class="wrap">
+        <h2 id="invite"><a href="/contact">Tell us what you want built.</a></h2>
+      </div>
+    </section>
   </main>
 """
-    return page(title, desc, "/", "", body, jsonld=jsonld)
+    return head(title, desc, "/", jsonld, css_v=HOME_V) + home_nav() + body + home_foot()
 
 
 def client_card(row, eager=False):
