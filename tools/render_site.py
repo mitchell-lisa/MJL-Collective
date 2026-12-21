@@ -15,7 +15,7 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://mjlcollective.com"
-V = "20261218b"
+V = "20261221a"
 LOCK = "/assets/lockup-ink.svg?v=m11"
 EMAIL = "mitchell@mjlcollective.com"
 
@@ -196,7 +196,7 @@ WORK_GRID = [
     ("ashley", "sweet-southern-prep", "Sweet Southern Prep", None, "ashley-home-d-1800.webp", "The Sweet Southern Prep home page", "", None),
     ("jenn", "jenn-simmons", "Dr. Jenn Simmons", None, "jenn-portrait-tile-d-1800.webp", "Dr. Jenn Simmons", "Brand redevelopment and product packaging.", None),
     ("perfeqtion", "perfeqtion-imaging", "PerfeQTion Imaging", None, "perfeqtion-newest-hero-d-1800.webp", "The newest PerfeQTion Imaging homepage", "Brand redevelopment and product packaging.", None),
-    ("loftus", "loftus-construction", "Loftus Construction", "https://loftus-direction-b-dark.vercel.app", "loftus-live-d-1800.webp", "The Loftus Construction site", "A website concept for a heavy civil contractor, with a focus on the projects and the people who build them.", None),
+    ("loftus", "loftus-construction", "Loftus Construction", "https://www.loftusconstruction.com", "loftus-live-d-1800.webp", "The Loftus Construction site", "The live site for a heavy civil contractor, built around the projects and the people who build them.", None),
     ("marie", "marie-mccool", "Marie McCool", "https://mariemccool.com", "marie-home-d-1800.webp", "The Marie McCool home page", "A website for Marie’s lacrosse career, coaching and brand partnerships.", None),
     ("aspen", "aspen", "Aspen", "https://www.aspen-music.com", "aspen-home-d-1800.webp?v=20261116", "The Aspen home page", "Music, shows and booking information for Miami DJ and producer Aspen.", None),
     ("arden", "arden-collective", "Arden Collective", "https://ardencollective.co", "arden-home-d-1800.webp", "The Arden Collective home page", "A website for a talent agency representing digital creators.", None),
@@ -214,7 +214,7 @@ for key, slug, name, url, image, alt, line, _ in WORK_GRID:
         WORK.append({
             "name": name, "slug": slug, "status": "published",
             "summary": line, "url": url,
-            "url_label": "View concept" if key == "loftus" else "Visit site",
+            "url_label": "Visit site",
             "still": image, "still_alt": alt, "shots": None,
             "disciplines": ["digital"],
         })
@@ -266,8 +266,20 @@ SHOTS = {
     },
 }
 
-IDENTITY = "MJL Collective is a digital and brand studio for creators, founders, and ambitious businesses."
-LEDE = IDENTITY + " We build and run the systems behind your brand, from digital experiences and creative identity to partnerships, marketing, and intelligent operations."
+HOME_TITLE = "MJL Collective | We build the storefront. We keep it running."
+HOME_DESC = (
+    "MJL Collective builds custom storefronts and stays on to run them. "
+    "A portal for edits in a sentence, automatic Instagram, ShopMy, LTK, and Substack sync, "
+    "a weekly shoppable email, and a monthly site report."
+)
+HOME_LEAD = (
+    "We build a custom storefront, then we stay on and run it. "
+    "You get a portal where a change is one sentence. We do the edit. You do not have to touch the site."
+)
+HOME_MORE = (
+    "Creators get Instagram, ShopMy, LTK, and Substack syncing on their own, plus a weekly shoppable email and list growth. "
+    "Businesses get the site kept current and a monthly report on how it is doing. The work continues after launch."
+)
 HOW = (
     "We work as an extension of the business. We find what needs to be built, we build it, and we keep managing and improving it when the relationship calls for that. "
     "Some work is a single project. Some is ongoing management. Some is a longer partnership. "
@@ -699,7 +711,6 @@ def preview_form(division=None, handle_label="Instagram or site"):
           </div>
           <div class="cf-foot">
             <button class="btn" type="submit">Request my preview</button>
-            <p class="cf-note" hidden>Something went wrong. <a href="mailto:{EMAIL}?subject=Preview%20request">Email the studio instead</a>.</p>
           </div>
           <div class="cf-sent" hidden>
             <p class="big">Got it.</p>
@@ -710,7 +721,34 @@ def preview_form(division=None, handle_label="Instagram or site"):
     </section>"""
 
 
-HOME_V = "20261218c"
+def inquiry_form(source, account_label, line, placeholder):
+    """Studio inquiry. Posts to the existing contact API. No error copy until a send fails."""
+    return f"""
+    <section class="band inquiry" id="inquiry" aria-labelledby="inquiry-h">
+      <div class="wrap">
+        <h2 id="inquiry-h">Work with us</h2>
+        <p class="line">{esc(line)}</p>
+        <form class="cf inquiry-form" data-from="{attr(source)}" novalidate>
+          <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+          <div class="cf-grid">
+            <label><span>Name</span><input name="name" required maxlength="200" autocomplete="name"></label>
+            <label><span>Email</span><input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+            <label class="full"><span>{esc(account_label)}</span><input name="business" maxlength="200" autocomplete="organization"></label>
+            <label class="full"><span>What do you need help with?</span><textarea name="message" required rows="5" maxlength="3800" placeholder="{attr(placeholder)}"></textarea></label>
+          </div>
+          <div class="cf-foot">
+            <button class="btn" type="submit">Send message</button>
+          </div>
+          <div class="cf-sent" hidden>
+            <p class="big">Got it.</p>
+            <p>Your message is in the studio inbox. We will write back soon.</p>
+          </div>
+        </form>
+      </div>
+    </section>"""
+
+
+HOME_V = "20261221a"
 
 
 def home_nav():
@@ -907,7 +945,7 @@ def work_index():
         "ashley": "Partnerships",
         "jenn": "Identity & packaging",
         "perfeqtion": "Identity & packaging",
-        "loftus": "Website concept",
+        "loftus": "Live site",
         "simos": "Website & booking",
         "blue": "Website & catalog",
     }
@@ -962,23 +1000,35 @@ def pitch_page(path, title, desc, kicker, headline, lede, body_rest, here="", su
 def render_businesses():
     rest = f"""
     <div class="wrap pitch-actions">
-      <div class="actions">
-        <a class="btn" href="/contact">Start a project</a>
-        <a class="link" href="/contact#cost">Before anyone signs</a>
-      </div>
+      <a class="btn" href="#inquiry">Work with us</a>
     </div>
     {grid_for(["arden", "loftus", "lewiston", "simos", "blue", "dorothy"], "Business work")}
     <div class="wrap more-work"><a class="link" href="/work">See all the work</a></div>
+    <section class="band">
+      <div class="wrap">
+        <h2>What stays with us</h2>
+        <ol class="pitch-steps">
+          <li><strong>The storefront</strong><p>Custom, on its own domain, for the work the business already does.</p></li>
+          <li><strong>The portal</strong><p>Request an edit in a sentence. We reply in the same thread.</p></li>
+          <li><strong>The upkeep</strong><p>We keep the site current and send a monthly report. You never have to touch it.</p></li>
+        </ol>
+      </div>
+    </section>
     {portal_block()}
-    {preview_form("businesses", "Website or Instagram")}
+    {inquiry_form(
+        "Businesses",
+        "Business",
+        "Tell us what the business needs. We will say what it takes, and what it costs, before anyone starts.",
+        "The storefront, the email, the upkeep, or all of it.",
+    )}
 """
     return pitch_page(
         "/businesses",
         "Businesses | MJL Collective",
-        "For businesses. A site and brand that look like the work. Brand, site, and upkeep, from the first build through after launch.",
+        "For businesses. A custom storefront, then the upkeep: edits in a sentence, a monthly site report, and you never have to touch it.",
         "For businesses",
-        "A site and brand that look like the work.",
-        "Brand, site, and upkeep, from the first build through after launch.",
+        "A storefront you do not have to run.",
+        "We build it for the business, then we keep it. Edits in a sentence, a monthly report, and the site stays current without you.",
         rest,
     )
 
@@ -986,16 +1036,16 @@ def render_businesses():
 def render_creators():
     rest = f"""
     <div class="wrap pitch-actions">
-      <a class="btn" href="/contact">Start your site</a>
+      <a class="btn" href="#inquiry">Work with us</a>
     </div>
     {grid_for(["annie", "miranda", "denise"], "Creator work")}
     <section class="band">
       <div class="wrap">
         <h2>How it works</h2>
         <ol class="pitch-steps">
-          <li><strong>Send your handle</strong><p>We take it from there.</p></li>
-          <li><strong>We build your site</strong><p>Custom, on your own domain.</p></li>
-          <li><strong>It stays current</strong><p>Request an edit anytime in the client portal.</p></li>
+          <li><strong>The storefront</strong><p>Custom, on your domain.</p></li>
+          <li><strong>It stays in sync</strong><p>Instagram, ShopMy, LTK, and Substack update on their own.</p></li>
+          <li><strong>We keep running it</strong><p>Weekly shoppable email, list growth, and a monthly report. Other edits go through your portal.</p></li>
         </ol>
       </div>
     </section>
@@ -1015,28 +1065,33 @@ def render_creators():
         <div class="qa">
           <article>
             <h3>How is this different from Linktree or Coreli?</h3>
-            <p>A custom site built for you, on your own domain, changed whenever you ask, with a client portal for edits.</p>
+            <p>A custom storefront on your domain. The shop and the weekly email keep running. You do not update it yourself.</p>
           </article>
           <article>
             <h3>Do I have to update it?</h3>
-            <p>No. It syncs.</p>
+            <p>No. The accounts sync, and anything else is one sentence in your portal.</p>
           </article>
           <article>
             <h3>Can I keep my current site or domain?</h3>
-            <p>Yes. We move it over.</p>
+            <p>Yes. We move it over, then we keep it.</p>
           </article>
         </div>
       </div>
     </section>
-    {preview_form("creators", "Instagram")}
+    {inquiry_form(
+        "Creators",
+        "Instagram or site",
+        "Tell us about the account and what you want running. We will say what it takes, and what it costs, before anyone starts.",
+        "The storefront, the weekly email, the sync, or all of it.",
+    )}
 """
     return pitch_page(
         "/creators",
         "Creators | MJL Collective",
-        "For creators. Built from your Instagram. It stays current on its own. Instagram, LTK, ShopMy, and Substack sync automatically.",
+        "For creators. A custom storefront that stays current: Instagram, ShopMy, LTK, and Substack sync on their own, with a weekly shoppable email and list growth.",
         "For creators",
-        "Built from your Instagram.",
-        "It stays current on its own. Instagram, LTK, ShopMy, and Substack sync automatically.",
+        "A storefront that stays current.",
+        "Instagram, ShopMy, LTK, and Substack sync on their own. We run the weekly shoppable email and grow the list. Any other change is one sentence in your portal.",
         rest,
     )
 
@@ -1272,7 +1327,6 @@ def render_contact():
           </div>
           <div class="cf-foot">
             <button class="btn" type="submit">Send message</button>
-            <p class="cf-note" hidden>Something went wrong. <a href="mailto:{EMAIL}?subject=MJL%20Collective%20meeting%20request">Email the studio instead</a>.</p>
           </div>
           <div class="cf-sent" hidden>
             <p class="big">Got it.</p>
@@ -1324,7 +1378,12 @@ def render_sitemap():
     urls += [f"/work/{w['slug']}" for w in published()]
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
-        modified = "2026-12-18" if u.startswith(("/work", "/capabilities")) or u in ("/", "/contact", "/businesses", "/athletes", "/musicians") else "2026-12-17"
+        if u in ("/", "/work", "/businesses", "/creators", "/contact", "/work/loftus-construction"):
+            modified = "2026-12-21"
+        elif u.startswith(("/work", "/capabilities")) or u in ("/athletes", "/musicians"):
+            modified = "2026-12-18"
+        else:
+            modified = "2026-12-17"
         lines.append(f"  <url><loc>{SITE}{u}</loc><lastmod>{modified}</lastmod></url>")
     lines.append("</urlset>")
     return "\n".join(lines) + "\n"
@@ -1454,6 +1513,16 @@ def check_banned(path, html):
             raise SystemExit(f"Banned phrase {phrase!r} in {path}")
 
 
+def check_forefront(path, html):
+    if "Something went wrong" in html:
+        raise SystemExit(f"Error fallback is in the initial HTML for {path}")
+    if path in ("index.html", "businesses.html", "creators.html"):
+        low = html.lower()
+        for phrase in ("free preview", "see a site first", "website concept", "request my preview"):
+            if phrase in low:
+                raise SystemExit(f"{phrase!r} still in {path}")
+
+
 def main():
     items = published()
     outputs = {
@@ -1482,6 +1551,7 @@ def main():
     for rel, html in outputs.items():
         check_dashes(rel, html)
         check_banned(rel, html)
+        check_forefront(rel, html)
         dest = ROOT / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(html)
