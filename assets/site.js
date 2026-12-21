@@ -206,60 +206,96 @@
   });
 })();
 
-// The contact form posts to /api/contact, which emails the submission
-// straight to Mitchell's inbox and a confirmation to the visitor.
+// Inquiry and contact forms post to /api/contact. The error line is added
+// only after a failed send, so the first render is a clean idle form.
 (function () {
-  var form = document.getElementById("cf");
-  if (!form) return;
-  var service = form.elements.namedItem("service");
-  var requested = new URLSearchParams(window.location.search).get("service");
-  if (service && requested && !service.value) {
-    service.value = requested;
-    if (!service.value) service.selectedIndex = 0;
-  }
-  var button = form.querySelector("button");
-  var note = form.querySelector(".cf-note");
-  var sent = form.querySelector(".cf-sent");
-  var grid = form.querySelector(".cf-grid");
-  var foot = form.querySelector(".cf-foot");
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (!form.reportValidity()) return;
-    var payload = {};
-    new FormData(form).forEach(function (v, k) { payload[k] = v; });
-    // Keep the existing contact API. Send the visible selection with the inquiry.
-    if (service && service.value) {
-      payload.message = service.selectedOptions[0].textContent + "\n\n" + payload.message;
-    }
-    delete payload.service;
-    button.disabled = true; button.textContent = "Sending"; note.hidden = true;
-    fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
-      .then(function (r) { if (!r.ok) throw new Error("send failed"); grid.hidden = true; foot.hidden = true; sent.hidden = false; form.reset(); })
-      .catch(function () { note.hidden = false; })
-      .then(function () { button.disabled = false; button.textContent = "Send message"; });
-  });
-})();
+  var STUDIO = "mitchell@mjlcollective.com";
 
-// Preview request. Same endpoint as the contact form. Every preview form on the page is wired.
-(function () {
-  [].slice.call(document.querySelectorAll(".preview-form")).forEach(function (form) {
-    var button = form.querySelector("button");
+  function showFormError(form) {
+    var foot = form.querySelector(".cf-foot");
+    if (!foot) return;
     var note = form.querySelector(".cf-note");
+    if (!note) {
+      note = document.createElement("p");
+      note.className = "cf-note";
+      note.appendChild(document.createTextNode("Something went wrong. "));
+      var link = document.createElement("a");
+      link.href = "mailto:" + STUDIO + "?subject=" + encodeURIComponent("MJL Collective inquiry");
+      link.textContent = "Email the studio instead";
+      note.appendChild(link);
+      note.appendChild(document.createTextNode("."));
+      foot.appendChild(note);
+    }
+    note.hidden = false;
+  }
+
+  function postForm(form, payload, button, label) {
     var sent = form.querySelector(".cf-sent");
     var grid = form.querySelector(".cf-grid");
     var foot = form.querySelector(".cf-foot");
+    var note = form.querySelector(".cf-note");
+    if (note) note.hidden = true;
+    button.disabled = true;
+    button.textContent = "Sending";
+    fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    })
+      .then(function (r) {
+        if (!r.ok) throw new Error("send failed");
+        grid.hidden = true;
+        foot.hidden = true;
+        sent.hidden = false;
+        form.reset();
+      })
+      .catch(function () {
+        showFormError(form);
+        button.disabled = false;
+        button.textContent = label;
+      });
+  }
+
+  function wireInquiry(form) {
+    var service = form.elements.namedItem("service");
+    var requested = new URLSearchParams(window.location.search).get("service");
+    if (service && requested && !service.value) {
+      service.value = requested;
+      if (!service.value) service.selectedIndex = 0;
+    }
+    var button = form.querySelector("button");
     var label = button.textContent;
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!form.reportValidity()) return;
       var payload = {};
       new FormData(form).forEach(function (v, k) { payload[k] = v; });
-      button.disabled = true;
-      button.textContent = "Sending";
-      note.hidden = true;
-      fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
-        .then(function (r) { if (!r.ok) throw new Error("send failed"); grid.hidden = true; foot.hidden = true; sent.hidden = false; })
-        .catch(function () { note.hidden = false; button.disabled = false; button.textContent = label; });
+      // Keep the existing contact API. Send the visible selection with the inquiry.
+      if (service && service.value) {
+        payload.message = service.selectedOptions[0].textContent + "\n\n" + payload.message;
+      }
+      delete payload.service;
+      if (form.dataset.from) {
+        payload.message = "Page: " + form.dataset.from + "\n\n" + payload.message;
+      }
+      postForm(form, payload, button, label);
+    });
+  }
+
+  var forms = [].slice.call(document.querySelectorAll("form.inquiry-form"));
+  var contact = document.getElementById("cf");
+  if (contact && forms.indexOf(contact) === -1) forms.push(contact);
+  forms.forEach(wireInquiry);
+
+  [].slice.call(document.querySelectorAll(".preview-form")).forEach(function (form) {
+    var button = form.querySelector("button");
+    var label = button.textContent;
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      var payload = {};
+      new FormData(form).forEach(function (v, k) { payload[k] = v; });
+      postForm(form, payload, button, label);
     });
   });
 })();
