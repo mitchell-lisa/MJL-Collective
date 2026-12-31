@@ -1,18 +1,5 @@
 /* Work and capabilities share a typeface and spacing across their entry points. */
-@font-face {
-  font-family: Baskervville;
-  src: url("/assets/fonts/Baskervville-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: Baskervville;
-  src: url("/assets/fonts/Baskervville-Italic.woff2") format("woff2");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-:root { --book: Baskervville, "Times New Roman", serif; }
+:root { --book: var(--serif); }
 .index-layout {
   --space: clamp(30px, 5.5vh, 80px);
   padding-block: var(--space) calc(var(--space) * 1.4);
@@ -168,15 +155,15 @@
 }
 .index-back:hover, .service-links div a:hover, .project-actions .link:hover { text-decoration: none; }
 .service-page h1, .project-page .case-hero h1 {
-  font: 400 clamp(2.55rem, 5.4vw, 5.2rem)/1.06 var(--book);
-  letter-spacing: -.059em;
+  font: 400 clamp(2.55rem, 5.4vw, 5.2rem)/1.04 var(--display);
+  letter-spacing: -.03em;
   max-width: 100%;
   margin: clamp(26px, 4svh, 56px) 0 20px;
 }
 .service-page > p, .project-page .case-summary {
   max-width: 57ch;
-  font: 400 clamp(1.1rem, 1.5vw, 1.35rem)/1.45 var(--sans);
-  letter-spacing: -.02em;
+  font: italic 400 clamp(1.15rem, 1.55vw, 1.4rem)/1.4 var(--serif);
+  letter-spacing: 0;
   color: #383838;
   margin: 0;
 }

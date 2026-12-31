@@ -15,7 +15,7 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://mjlcollective.com"
-V = "20261221a"
+V = "20261231a"
 LOCK = "/assets/lockup-ink.svg?v=m11"
 EMAIL = "mitchell@mjlcollective.com"
 
@@ -388,8 +388,9 @@ def head(title, desc, path, jsonld=None):
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=m13">
   <link rel="manifest" href="/site.webmanifest">{ld}
   <link rel="preload" href="/assets/fonts/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/Baskervville-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/Baskervville-Italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/SourceSerif4-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css?v={V}">{index_assets}
 </head>
 """
@@ -1368,6 +1369,15 @@ def patch_legal_files():
         text = text.replace("MJL Collective LLC (formerly Lets Link LLC)", "MJL Collective LLC")
         text = re.sub(r"/assets/site\.css\?v=[^\"]+", f"/assets/site.css?v={V}", text)
         text = re.sub(r"/assets/site\.js\?v=[^\"]+", f"/assets/site.js?v={V}", text)
+        text = text.replace(
+            '  <link rel="preload" href="/assets/fonts/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>\n'
+            '  <link rel="preload" href="/assets/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>\n'
+            '  <link rel="preload" href="/assets/fonts/SourceSerif4-latin.woff2" as="font" type="font/woff2" crossorigin>',
+            '  <link rel="preload" href="/assets/fonts/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>\n'
+            '  <link rel="preload" href="/assets/fonts/Baskervville-Regular.woff2" as="font" type="font/woff2" crossorigin>\n'
+            '  <link rel="preload" href="/assets/fonts/Baskervville-Italic.woff2" as="font" type="font/woff2" crossorigin>\n'
+            '  <link rel="preload" href="/assets/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>',
+        )
         text = re.sub(r"<header class=\"bar\"[\s\S]*?<main id=\"main\">", header + "\n  <main id=\"main\">", text, count=1)
         footer = footer_only(path)
         text = re.sub(r"<footer class=\"foot[\s\S]*?</footer>", footer, text, count=1)

@@ -25,9 +25,10 @@ changes, so phones don't keep a cached stylesheet.
 
 ## Type and color
 
-- Instrument Sans (the wordmark's face) for headlines, nav, buttons and captions.
-- Source Serif 4 for anything you read.
-- Both are self-hosted in `assets/fonts/`.
+- Instrument Serif for main titles: page headings, the homepage line, and the closing ask.
+- Baskervville, with its italic, for section headings, card titles, and subtitles.
+- Instrument Sans for body, eyebrows, buttons, and nav.
+- All three are self-hosted in `assets/fonts/`.
 - Palette, used on every page and nowhere else: poured `#2b2825`, ink `#1c1a17`,
   plaster `#f4f0e9`, cement `#ebe6dc`, mortar `#d5cec2`, ink 2 `#565047`.
 
